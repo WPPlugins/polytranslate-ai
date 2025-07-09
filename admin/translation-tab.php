@@ -1,0 +1,93 @@
+<?php
+if (!defined('ABSPATH')) exit;
+
+
+function polytranslate_ai_translation_settings_page()
+{
+  // Get current settings
+  $post_status = ptai_get_option('polytranslate_ai_options', 'post_status', 'publish');
+  $translate_seo_meta_descriptions = ptai_get_option('polytranslate_ai_options', 'translate_seo_meta_descriptions', 0);
+  $enable_bulk_translation = ptai_get_option('polytranslate_ai_options', 'enable_bulk_translation', 0);
+  $translate_categories = ptai_get_option('polytranslate_ai_options', 'translate_categories', 0);
+  $translate_tags = ptai_get_option('polytranslate_ai_options', 'translate_tags', 0);
+  $translate_custom_taxonomies = ptai_get_option('polytranslate_ai_options', 'translate_custom_taxonomies', 0);
+  $premium = ptai_fs()->can_use_premium_code__premium_only() ? true : false;
+?>
+
+  <form method="post" action="options.php" class="polytranslate-ai-settings-form">
+    <?php settings_fields('polytranslate_ai_settings'); ?>
+    <?php do_settings_sections('polytranslate_ai_settings'); ?>
+
+    <table class="form-table">
+      <!-- Translated Post Status -->
+      <tr>
+        <th scope="row">
+          <label for="polytranslate_ai_post_status"><?php esc_html_e('Translated Post Status', 'polytranslate-ai'); ?></label>
+        </th>
+        <td>
+          <select id="polytranslate_ai_post_status" name="polytranslate_ai_options[post_status]">
+            <option value="publish" <?php selected($post_status, 'publish'); ?>><?php esc_html_e('Publish', 'polytranslate-ai'); ?></option>
+            <option value="pending" <?php selected($post_status, 'pending'); ?>><?php esc_html_e('Pending Review', 'polytranslate-ai'); ?></option>
+            <option value="draft" <?php selected($post_status, 'draft'); ?>><?php esc_html_e('Draft', 'polytranslate-ai'); ?></option>
+          </select>
+          <p class="description"><?php esc_html_e('Status for newly translated posts', 'polytranslate-ai'); ?></p>
+        </td>
+      </tr>
+      <!-- Enable Features -->
+      <tr>
+        <th scope="row">
+          <label><?php esc_html_e('Enable Features', 'polytranslate-ai'); ?></label>
+        </th>
+        <td>
+          <!-- Enable Bulk Translation -->
+          <p>
+            <label>
+              <input <?php if (!$premium) echo 'disabled'; ?> type="checkbox" id="polytranslate_ai_enable_bulk_translation" name="polytranslate_ai_options[enable_bulk_translation]" <?php checked($enable_bulk_translation, 1); ?> />
+              <?php esc_html_e('Bulk Translation', 'polytranslate-ai'); ?>
+            </label>
+            <span style="vertical-align: middle;" title="<?php esc_html_e('When using Bulk Translation for Categories, Tags, or Custom Taxonomies, you must translate parent terms first before translating their child terms.', 'polytranslate-ai'); ?>" class="dashicons dashicons-info"></span>
+            <?php if (!$premium) echo '<span class="polytranslate-ai-pro-icon">' . esc_html('Pro') . '</span>'; ?>
+
+          </p>
+          <!-- Translate SEO Meta Descriptions -->
+          <p>
+            <label>
+              <input <?php if (!$premium) echo 'disabled'; ?> type="checkbox" id="polytranslate_ai_translate_seo_meta_descriptions" name="polytranslate_ai_options[translate_seo_meta_descriptions]" <?php checked($translate_seo_meta_descriptions, 1); ?> />
+              <?php esc_html_e('SEO Meta Descriptions Translation', 'polytranslate-ai'); ?>
+            </label>
+            <?php if (!$premium) echo '<span class="polytranslate-ai-pro-icon">' . esc_html('Pro') . '</span>'; ?>
+          </p>
+          <!-- Translate Categories -->
+          <p>
+            <label>
+              <input <?php if (!$premium) echo 'disabled'; ?> type="checkbox" id="polytranslate_ai_translate_categories" name="polytranslate_ai_options[translate_categories]" <?php checked($translate_categories, 1); ?> />
+              <?php esc_html_e('Translate Categories', 'polytranslate-ai'); ?>
+            </label>
+            <?php if (!$premium) echo '<span class="polytranslate-ai-pro-icon">' . esc_html('Pro') . '</span>'; ?>
+          </p>
+          <!-- Translate Tags -->
+          <p>
+            <label>
+              <input <?php if (!$premium) echo 'disabled'; ?> type="checkbox" id="polytranslate_ai_translate_tags" name="polytranslate_ai_options[translate_tags]" <?php checked($translate_tags, 1); ?> />
+              <?php esc_html_e('Translate Tags', 'polytranslate-ai'); ?>
+            </label>
+            <?php if (!$premium) echo '<span class="polytranslate-ai-pro-icon">' . esc_html('Pro') . '</span>'; ?>
+          </p>
+          <!-- Translate Custom Taxonomies -->
+          <p>
+            <label>
+              <input <?php if (!$premium) echo 'disabled'; ?> type="checkbox" id="polytranslate_ai_translate_custom_taxonomies" name="polytranslate_ai_options[translate_custom_taxonomies]" <?php checked($translate_custom_taxonomies, 1); ?> />
+              <?php esc_html_e('Translate Custom Taxonomies', 'polytranslate-ai'); ?>
+            </label>
+            <?php if (!$premium) echo '<span class="polytranslate-ai-pro-icon">' . esc_html('Pro') . '</span>'; ?>
+          </p>
+        </td>
+      </tr>
+
+    </table>
+
+
+    <?php submit_button(); ?>
+  </form>
+<?php
+}

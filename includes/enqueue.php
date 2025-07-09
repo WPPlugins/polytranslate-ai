@@ -1,0 +1,28 @@
+<?php
+
+if ( !defined( 'ABSPATH' ) ) {
+    exit;
+}
+// Enqueue admin JS
+add_action( 'admin_enqueue_scripts', function () {
+    wp_enqueue_script(
+        'polytranslate-ai-script',
+        plugin_dir_url( __DIR__ ) . 'assets/js/admin.js',
+        array('jquery'),
+        PTAI_PLUGIN_VERSION,
+        true
+    );
+    // Enqueue CSS
+    wp_enqueue_style(
+        'polytranslate-ai-style',
+        plugin_dir_url( __DIR__ ) . 'assets/css/admin.css',
+        array(),
+        PTAI_PLUGIN_VERSION
+    );
+} );
+// Enqueue Loader
+if ( is_admin() ) {
+    add_action( 'admin_footer', function () {
+        echo '<div class="polytranslate-ai-loader-overlay-container" style="display:none;"><svg class="loader-overlay" width="60" height="60" viewBox="0 0 50 50"><defs><linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#000"></stop><stop offset="100%" stop-color="#000"></stop></linearGradient></defs><circle cx="25" cy="25" r="20" fill="none" stroke="url(#gradient)" stroke-width="4" stroke-dasharray="31.4 31.4"><animateTransform attributeName="transform" type="rotate" from="0 25 25" to="360 25 25" dur="1s" repeatCount="indefinite"></animateTransform></circle><text x="25" y="28" text-anchor="middle" font-size="10" fill="#000" font-weight="bold"></text></svg></div>';
+    } );
+}

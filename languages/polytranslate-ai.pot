@@ -1,0 +1,202 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PolyTranslate AI for Polylang\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-07-06 23:18+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: \n"
+"Language: \n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Loco https://localise.biz/\n"
+"X-Loco-Version: 2.8.0; wp-6.8.1; php-8.2.0\n"
+"X-Domain: polytranslate-ai"
+
+#: admin/api-tab.php:146
+msgid "A DeepL API Pro account is required - the free API won’t work for this."
+msgstr ""
+
+#: admin/api-tab.php:65 admin/api-tab.php:112
+msgid "Add the AI model for translations."
+msgstr ""
+
+#: admin/api-tab.php:59 admin/api-tab.php:106
+msgid "AI Model"
+msgstr ""
+
+#. Author of the plugin
+msgid "Almhdy"
+msgstr ""
+
+#: admin/settings.php:80
+msgid "API Settings"
+msgstr ""
+
+#: admin/bulk-actions.php:26
+msgid "Bulk Translate"
+msgstr ""
+
+#: admin/translation-tab.php:46
+msgid "Bulk Translation"
+msgstr ""
+
+#: admin/bulk-actions.php:73
+msgid "Cancel"
+msgstr ""
+
+#: admin/api-tab.php:27
+msgid "Choose API Engine"
+msgstr ""
+
+#: admin/api-tab.php:136
+msgid "DeepL API Key"
+msgstr ""
+
+#: admin/translation-tab.php:31
+msgid "Draft"
+msgstr ""
+
+#: admin/translation-tab.php:39
+msgid "Enable Features"
+msgstr ""
+
+#: admin/api-tab.php:63 admin/api-tab.php:110
+msgid "Get AI Model"
+msgstr ""
+
+#: admin/api-tab.php:52 admin/api-tab.php:99 admin/api-tab.php:145
+#: admin/api-tab.php:162
+msgid "Get API Key"
+msgstr ""
+
+#: admin/api-tab.php:153
+msgid "Google Translate API Key"
+msgstr ""
+
+#. Author URI of the plugin
+msgid "https://github.com/almhdy"
+msgstr ""
+
+#. Description of the plugin
+msgid ""
+"Instantly auto-translate Polylang posts and pages using AI. Fix missing "
+"translations with powerful machine translation tools like OpenAI and DeepL."
+msgstr ""
+
+#: admin/api-tab.php:90
+msgid "OpenAi API Key"
+msgstr ""
+
+#: admin/api-tab.php:43
+msgid "OpenRouter API Key"
+msgstr ""
+
+#: admin/translation-tab.php:30
+msgid "Pending Review"
+msgstr ""
+
+#: admin/bulk-actions.php:53
+msgid "Please select at least one item to translate."
+msgstr ""
+
+#: admin/settings.php:10 admin/settings.php:11 admin/settings.php:76
+msgid "Polytranslate AI"
+msgstr ""
+
+#. Name of the plugin
+msgid "PolyTranslate AI for Polylang"
+msgstr ""
+
+#: admin/settings.php:19
+msgid "Polytranslate AI Settings"
+msgstr ""
+
+#: admin/translation-tab.php:29
+msgid "Publish"
+msgstr ""
+
+#: admin/translation-tab.php:56
+msgid "SEO Meta Descriptions Translation"
+msgstr ""
+
+#. page title
+#: polytranslate-ai.php:118 admin/settings.php:20
+msgid "Settings"
+msgstr ""
+
+#: admin/translation-tab.php:33
+msgid "Status for newly translated posts"
+msgstr ""
+
+#: admin/bulk-actions.php:74
+msgid "Submit"
+msgstr ""
+
+#: admin/bulk-actions.php:63
+msgid "Target language:"
+msgstr ""
+
+#: admin/api-tab.php:72 admin/api-tab.php:119
+msgid "Temperature"
+msgstr ""
+
+#: admin/row-actions.php:92
+msgid "Translate"
+msgstr ""
+
+#: admin/translation-tab.php:64
+msgid "Translate Categories"
+msgstr ""
+
+#: admin/translation-tab.php:80
+msgid "Translate Custom Taxonomies"
+msgstr ""
+
+#: admin/translation-tab.php:72
+msgid "Translate Tags"
+msgstr ""
+
+#: admin/translation-tab.php:25
+msgid "Translated Post Status"
+msgstr ""
+
+#: admin/settings.php:83
+msgid "Translation Settings"
+msgstr ""
+
+#: admin/translation-tab.php:48
+msgid ""
+"When using Bulk Translation for Categories, Tags, or Custom Taxonomies, you "
+"must translate parent terms first before translating their child terms."
+msgstr ""
+
+#: admin/api-tab.php:100
+msgid "Your OpenAI API key (starts with sk-...)"
+msgstr ""
+
+#: admin/api-tab.php:53
+msgid "Your OpenRouter.ai API key (starts with sk-or-v1-...)"
+msgstr ""
+
+#: admin/api-tab.php:78
+msgid ""
+"• 0 - Zero creativity; strict terminology adherence (Legal/Medical/Financial)"
+msgstr ""
+
+#: admin/api-tab.php:79
+msgid ""
+"• 0.1 - Very low variation; literal translations (Technical docs, UI text)"
+msgstr ""
+
+#: admin/api-tab.php:80
+msgid ""
+"• 0.2 - Balanced accuracy + readability (General content, news articles)"
+msgstr ""
+
+#: admin/api-tab.php:81
+msgid "• 0.3 - Natural flow; contextual adaptation (Blog posts, narratives)"
+msgstr ""
