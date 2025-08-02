@@ -45,7 +45,14 @@ function polytranslate_ai_translate_content_ajax_handler() {
             if ( isset( $translatedTitle['success'] ) && $translatedTitle['success'] === false ) {
                 wp_send_json_error( 'Translation failed: ' . $translatedTitle['error'], 500 );
             }
-            $translatedContent = ( !empty( $sourceContent ) ? ptai_call_translation_ai( $sourceContent, $targetLang, $sourceLang ) : '' );
+            // Check if this is an Elementor page
+            $is_elementor_page = get_post_meta( $id, '_elementor_edit_mode', true ) === 'builder';
+            if ( $is_elementor_page ) {
+                $translatedContent = '';
+            } else {
+                // For regular posts/pages, use the standard translation method
+                $translatedContent = ( !empty( $sourceContent ) ? ptai_call_translation_ai( $sourceContent, $targetLang, $sourceLang ) : '' );
+            }
             $translatedExcerpt = ( !empty( $sourceExcerpt ) ? ptai_call_translation_ai( $sourceExcerpt, $targetLang, $sourceLang ) : '' );
             $postStatus = ptai_get_option( 'polytranslate_ai_options', 'post_status', 'publish' );
             // Create a new post with the translated content
@@ -88,7 +95,7 @@ function polytranslate_ai_translate_content_ajax_handler() {
             $translate_seo_meta_descriptions = ptai_get_option( 'polytranslate_ai_options', 'translate_seo_meta_descriptions', 0 );
             if ( $translate_seo_meta_descriptions ) {
             }
-            // 2. Copy featured image
+            // Copy featured image
             $thumbnail_id = get_post_thumbnail_id( $id );
             if ( $thumbnail_id && get_post( $thumbnail_id ) ) {
                 // Make sure the image exists before setting

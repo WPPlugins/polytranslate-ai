@@ -3,7 +3,7 @@
 /**
  * Plugin Name: PolyTranslate AI for Polylang
  * Description: Instantly auto-translate Polylang posts and pages using AI. Fix missing translations with powerful machine translation tools like OpenAI and DeepL.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: Almhdy
  * Text Domain: polytranslate-ai
  * Domain Path: /languages
@@ -60,23 +60,23 @@ if ( function_exists( 'ptai_fs' ) ) {
     add_action( 'admin_init', 'polytranslate_ai_check_polylang_dependency' );
     function polytranslate_ai_check_polylang_dependency() {
         if ( !function_exists( 'pll_languages_list' ) ) {
-            // Deactivate the plugin
-            deactivate_plugins( plugin_basename( __FILE__ ) );
             // Show error notice
             add_action( 'admin_notices', function () {
                 echo '<div class="notice notice-error is-dismissible">';
                 echo '<p><strong>PolyTranslate AI</strong> requires <a href="https://wordpress.org/plugins/polylang/" target="_blank">Polylang</a> or Polylang Pro to function. Please install and activate Polylang first.</p>';
                 echo '</div>';
             } );
+            // Deactivate the plugin
+            // deactivate_plugins(plugin_basename(__FILE__));
             // Hide "Plugin activated" notice if polylang is not active
             // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-            if ( isset( $_GET['activate'] ) ) {
-                unset($_GET['activate']);
-            }
+            // if (isset($_GET['activate'])) {
+            //   unset($_GET['activate']);
+            // }
         }
     }
 
-    define( 'PTAI_PLUGIN_VERSION', '1.0.0' );
+    define( 'PTAI_PLUGIN_VERSION', '1.1.0' );
     define( 'PTAI_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
     define( 'PTAI_INCLUDES_DIR', PTAI_PLUGIN_DIR . 'includes/' );
     define( 'PTAI_ADMIN_DIR', PTAI_PLUGIN_DIR . 'admin/' );

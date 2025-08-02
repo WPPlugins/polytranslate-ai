@@ -4,6 +4,9 @@ if ( !defined( 'ABSPATH' ) ) {
     exit;
 }
 require_once PTAI_ADMIN_DIR . 'helper.php';
+/**
+ * Add missing translation flag to row actions for posts, pages, categories, tags, and custom taxonomies
+ */
 $translate_categories = ptai_get_option( 'polytranslate_ai_options', 'translate_categories', 0 );
 $translate_tags = ptai_get_option( 'polytranslate_ai_options', 'translate_tags', 0 );
 $translate_custom_taxonomies = ptai_get_option( 'polytranslate_ai_options', 'translate_custom_taxonomies', 0 );
@@ -60,6 +63,10 @@ function polytranslate_ai_add_missing_translation_flag_to_row_actions(  $actions
             // Work on posts
             $sourceLang = pll_get_post_language( $post->ID );
             // Get default language slug
+            if ( !$sourceLang ) {
+                return $actions;
+            }
+            // If no source language, return actions
             foreach ( $languages as $lang ) {
                 // Check if the translation is missing
                 if ( !pll_get_post( $post->ID, $lang['slug'] ) ) {
@@ -74,6 +81,10 @@ function polytranslate_ai_add_missing_translation_flag_to_row_actions(  $actions
             // Work on Taxonomies
             $sourceLang = pll_get_term_language( $post->term_id );
             // Get default language slug
+            if ( !$sourceLang ) {
+                return $actions;
+            }
+            // If no source language, return actions
             foreach ( $languages as $lang ) {
                 // Check if the translation is missing
                 if ( !pll_get_term( $post->term_id, $lang['slug'] ) ) {
@@ -96,5 +107,8 @@ function polytranslate_ai_add_missing_translation_flag_to_row_actions(  $actions
         $actions['missing_translation'] = '<span class="missing-translation-flag"><a>' . esc_html__( 'Translate', 'polytranslate-ai' ) . ':</a> ' . $finalLang . '</span>';
     }
     //-------------------------
+    // $elementor_data = get_post_meta($post->ID, '_elementor_data', true);
+    //  print_r (json_decode($elementor_data));
+    // echo $elementor_data;
     return $actions;
 }

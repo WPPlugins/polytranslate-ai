@@ -4,7 +4,7 @@ Tags: polylang, multilingual, translation, woocommerce, ai translation
 Requires at least: 5.5
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -27,19 +27,12 @@ PolyTranslate AI includes both free and premium features. See below for the brea
 - Translate WordPress **posts** and **pages** instantly
 - Translate **WooCommerce Products**
 - Translate **custom post types**
-- Use your own API keys from:
-  - OpenAI (ChatGPT, GPT-4o, GPT-4-turbo)
-  - DeepL Pro
-  - Google Translate API
-  - OpenRouter.ai
-- Choose models and control temperature settings
-- Tabbed settings interface
-- Easy-to-use interface inside WordPress admin
 
 == Premium Features ==
-
+- All Free Features
 - Translate **categories** and **tags**
 - Translate **custom taxonomies**
+- Translate **Elementor Pages**
 - **Bulk translation** for faster content localization
 - Translate **SEO meta descriptions** for:
   - **Yoast**
@@ -107,6 +100,9 @@ Yes, this is available in the premium version.
 1.0.0 — Initial release of PolyTranslate AI for Polylang. Supports AI-powered translations using OpenAI, DeepL, Google, and OpenRouter.
 
 == Changelog ==
+
+= 1.1.0 =
+* NEW: Added compatibility for translating Elementor pages
 
 = 1.0.0 =
 * Initial release
