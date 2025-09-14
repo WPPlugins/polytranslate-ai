@@ -197,6 +197,15 @@ function polytranslate_ai_translate_content_ajax_handler() {
             $translate_seo_meta_descriptions = ptai_get_option( 'polytranslate_ai_options', 'translate_seo_meta_descriptions', 0 );
             if ( $translate_seo_meta_descriptions ) {
             }
+            // Copy all term meta (taxonomy term data)
+            $meta = get_term_meta( $termId );
+            if ( !empty( $meta ) ) {
+                foreach ( $meta as $key => $values ) {
+                    foreach ( $values as $value ) {
+                        add_term_meta( $newTermId, $key, maybe_unserialize( $value ) );
+                    }
+                }
+            }
         }
         //////////////////////////////////////////////////////// For Testing only
         // wp_send_json_success([$sourceTitle, $sourceContent, $translatedTitle, $translatedContent]);

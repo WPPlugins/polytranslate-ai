@@ -108,7 +108,55 @@ function polytranslate_ai_add_missing_translation_flag_to_row_actions(  $actions
     }
     //-------------------------
     // $elementor_data = get_post_meta($post->ID, '_elementor_data', true);
-    //  print_r (json_decode($elementor_data));
+    //   print_r ($elementor_data);
     // echo $elementor_data;
+    // Show Meta Fields if enabled in settings
+    $show_meta_fields = ptai_get_option( 'polytranslate_ai_advanced_options', 'show_meta_fields', 0 );
+    if ( $show_meta_fields ) {
+        @($postMeta = get_post_meta( $post->ID ));
+        @($termMeta = get_term_meta( $post->term_id ));
+        $metaId = ( $postMeta ? $postMeta : $termMeta );
+        if ( isset( $metaId ) && !empty( $metaId ) ) {
+            ?>
+    <div style="max-height:400px; overflow-y:auto; border:1px solid #ccd0d4; width:fit-content;">
+
+      <table class="widefat striped polytranslate-ai-meta-table" style="border-collapse:collapse; width:100%;">
+        <thead style="position:sticky; top:0; background:#f0f0f1; z-index:2;">
+          <tr>
+            <th><strong>Meta Key</strong></th>
+            <th><strong>Meta Value</strong></th>
+          </tr>
+        </thead>
+        <tbody>
+          <?php 
+            foreach ( $metaId as $key => $values ) {
+                ?>
+            <?php 
+                foreach ( $values as $value ) {
+                    ?>
+              <tr>
+                <td><?php 
+                    echo esc_html( $key );
+                    ?></td>
+                <td><?php 
+                    echo esc_html( $value );
+                    ?></td>
+              </tr>
+            <?php 
+                }
+                ?>
+          <?php 
+            }
+            ?>
+        </tbody>
+      </table>
+    </div>
+  <?php 
+        }
+        // End if show meta fields
+    }
+    ?>
+
+<?php 
     return $actions;
 }

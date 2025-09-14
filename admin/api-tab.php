@@ -6,7 +6,7 @@ function polytranslate_ai_api_page()
   // Get current settings
   $api_engine = ptai_get_option('polytranslate_ai_api_options', 'api_engine', 'OpenRouter');
   $openrouter_api_key = ptai_get_option('polytranslate_ai_api_options', 'openrouter_api_key', '');
-  $openrouter_model = ptai_get_option('polytranslate_ai_api_options', 'openrouter_model', 'google/gemini-2.0-flash-001');
+  $openrouter_model = ptai_get_option('polytranslate_ai_api_options', 'openrouter_model', 'google/gemini-2.5-flash-lite');
   $openrouter_temperature = ptai_get_option('polytranslate_ai_api_options', 'openrouter_temperature', '0.1');
   $openai_api_key = ptai_get_option('polytranslate_ai_api_options', 'openai_api_key', '');
   $openai_model = ptai_get_option('polytranslate_ai_api_options', 'openai_model', 'gpt-4o-mini');
@@ -60,7 +60,7 @@ function polytranslate_ai_api_page()
         </th>
         <td>
           <input type="text" id="polytranslate_openrouter_model" name="polytranslate_ai_api_options[openrouter_model]" class="required regular-text" value="<?php echo esc_attr($openrouter_model); ?>" />
-          <span style="margin: 5px;"><a style="text-decoration: none;" target="_blank" href="https://openrouter.ai/rankings/translation?view=week"><?php esc_html_e('Get AI Model', 'polytranslate-ai'); ?></a></span>
+          <span style="margin: 5px;"><a style="text-decoration: none;" target="_blank" href="https://openrouter.ai/rankings?category=translation#categories"><?php esc_html_e('Get AI Model', 'polytranslate-ai'); ?></a></span>
           <p class="description">
             <?php esc_html_e('Add the AI model for translations.', 'polytranslate-ai'); ?>
           </p>

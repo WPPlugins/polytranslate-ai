@@ -32,3 +32,13 @@ span.polytranslate-ai-pro-icon
     vertical-align: middle;
     font-size: 10px;
 }
+
+/* DataTables */
+div.dt-container .dt-search input {
+  background-color: #fff;
+}
+div.dt-container select.dt-input
+ {
+    padding-right: 15px;
+    background-color: #fff;
+}

@@ -4,7 +4,30 @@ if ( !defined( 'ABSPATH' ) ) {
     exit;
 }
 // Enqueue admin JS
-add_action( 'admin_enqueue_scripts', function () {
+add_action( 'admin_enqueue_scripts', function ( $hook ) {
+    if ( $hook === 'toplevel_page_polytranslate-ai' ) {
+        // DataTables
+        wp_enqueue_style(
+            'jquery.tablesorter-css',
+            plugin_dir_url( __DIR__ ) . 'assets/css/tablesorter.theme.default.min.css',
+            [],
+            '2.31.3'
+        );
+        wp_enqueue_script(
+            'jquery.tablesorter-js',
+            plugin_dir_url( __DIR__ ) . 'assets/js/jquery.tablesorter.min.js',
+            [],
+            '2.31.3',
+            true
+        );
+        wp_enqueue_script(
+            'jquery.tablesorter.widgets-js',
+            plugin_dir_url( __DIR__ ) . 'assets/js/tablesorter.widget-filter.min.js',
+            [],
+            '2.31.3',
+            true
+        );
+    }
     wp_enqueue_script(
         'polytranslate-ai-script',
         plugin_dir_url( __DIR__ ) . 'assets/js/admin.js',
