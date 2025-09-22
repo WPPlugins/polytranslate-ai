@@ -48,7 +48,7 @@ function polytranslate_ai_advanced_page()
             <p class="description"><?php esc_html_e('Enable to show meta fields in the post and term list tables for selecting translatable fields.', 'polytranslate-ai'); ?></p>
             <p>
               <label>
-                <input style="max-width: 50px;" type="number" id="polytranslate_ai_items_to_scan" name="polytranslate_ai_advanced_options[items_to_scan]" min="10" step="10" value="<?php echo esc_attr($items_to_scan); ?>" />
+                <input style="max-width: 70px;" type="number" id="polytranslate_ai_items_to_scan" name="polytranslate_ai_advanced_options[items_to_scan]" min="10" step="10" value="<?php echo esc_attr($items_to_scan); ?>" />
                 <?php esc_html_e('Items to Scan', 'polytranslate-ai'); ?>
               </label>
             </p>

@@ -1,79 +1,61 @@
 === PolyTranslate AI for Polylang ===
 Contributors: almhdy  
-Tags: polylang, multilingual, translation, woocommerce, ai translation
+Tags: polylang, automatic translation, translation, translate, ai translation
 Requires at least: 5.5
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
 
-🚀 Save 99% on AI translations! Auto-translate posts, WooCommerce, ACF fields & SEO metadata with OpenAI/DeepL.
+🚀 FREE AI translator for Polylang! One-click translation for posts, pages & WooCommerce with AI, DeepL, Google Translate.
 
 == Description ==
 
-**Save Thousands on Translation Costs!** PolyTranslate AI for Polylang is the most cost-effective way to create multilingual WordPress websites.
+**Turn your WordPress site multilingual with just one click!**
 
-This powerful plugin transforms your WordPress site into a multilingual powerhouse using cutting-edge AI translation technology. Connect with OpenAI (ChatGPT), DeepL Pro, Google Translate, and OpenRouter using your own API keys for maximum cost control and privacy.
+This plugin uses your own API keys to connect with top translation engines such as OpenAI (ChatGPT), DeepL Pro, Google Translate, and OpenRouter. It makes it easy to translate your site's content and metadata with a single click — directly within the WordPress admin.
 
-**Why Choose PolyTranslate AI?**
+**Requirements:** Make sure you have [Polylang](https://wordpress.org/plugins/polylang/) installed first.
 
-✅ **Massive Cost Savings** - Use your own API keys, pay wholesale AI rates
-✅ **Complete Translation Solution** - Posts, pages, products, custom fields, SEO metadata
-✅ **Advanced Custom Fields Support** - Full ACF, Meta Box, and custom fields translation
-✅ **Professional Quality** - AI-powered translations that sound natural
-✅ **Time-Efficient** - Translate entire sites in minutes, not weeks
-✅ **Privacy-First** - Your content never touches our servers
-✅ **WooCommerce Ready** - Perfect for multilingual e-commerce stores
+== Key Features ==
 
-**Perfect for:**
-- E-commerce stores expanding globally
-- Blogs and news sites going multilingual  
-- Corporate websites needing multiple languages
-- Agencies managing client multilingual sites
-- Anyone tired of expensive translation services
-
-**This plugin is not affiliated with the developers of Polylang.**
-
-**Requirements:** This plugin works with Polylang. Make sure you have [Polylang](https://wordpress.org/plugins/polylang/) installed.
-
-== 🆓 Free Features ==
-
-**Core Translation Features:**
-- Translate WordPress **posts** and **pages** instantly
-- Translate **WooCommerce Products** (title, description, short description)
-- Translate **custom post types** (any CPT registered in WordPress)
-- **Multiple AI Engines** - Choose between OpenAI, DeepL, Google Translate, OpenRouter
-- **Language Auto-Detection** - Smart source language detection
-- **One-Click Translation** - Translate directly from edit screens
-
-**Cost Control:**
-- Use your **own API keys** - no markup, no hidden fees
-- **Transparent pricing** - see exactly what each translation costs
-- **Pay-as-you-use** - no monthly subscriptions or minimum commitments
-
-== 🔥 Premium Features ==
-
-**Advanced Content Translation:**
-- **Advanced Custom Fields (ACF)** - Text, textarea, wysiwyg, and more field types
+- **Posts & Pages Translation** - Translate any content instantly
+- **Custom Post Types Translation** - Works with any custom post type
+- **WooCommerce Products Translation** - Product titles, descriptions, and short descriptions
+- **WooCommerce Product Variations & Attributes** Sync Product Variations & Attributes
+- **Advanced Custom Fields (ACF) Support** - All field types including repeaters
 - **Meta Box Fields** - Complete Meta Box plugin support
-- **Custom Fields & Meta** - Any custom field or post meta
-- **Taxonomies** - Categories, tags, and custom taxonomies
-- **Elementor Pages** - Full Elementor widget and content translation
-- **Bulk Translation** - Translate hundreds of posts with one click
+- **Any Custom Fields** - Universal custom field translation
+- **Categories & Tags** - Translate taxonomies
+- **Custom Taxonomies** - Translate any registered custom taxonomy
+- **Elementor Pages** - Full page builder support
+- **Bulk Translation** - Translate hundreds of posts at once
+- **Complete SEO Meta Translation** - (Yoast, Rank Math, SEOPress, All in One SEO Pack)
+- **Multiple AI Services** - OpenAI, DeepL Pro, Google Translate, OpenRouter
+- **Smart Language Detection** - Automatically detects source language
 
-**SEO & Marketing:**
-- **Complete SEO Meta Translation** for:
-  - **Yoast SEO**
-  - **Rank Math**
-  - **SEOPress**
-  - **All in One SEO Pack**
+== FREE vs Premium ==
 
-**WooCommerce Advanced:**
-- **Product Variations** - Translate variable product options
-- **Product Categories** - Complete taxonomy translation
-- **Product Attributes** - Custom attributes and values
-- **WooCommerce SEO** - Product meta for better search rankings
+The **Free version** includes:
+
+✅ Posts & Pages Translation
+✅ Custom Post Types Translation
+✅ WooCommerce Products Translation
+✅ Unlimited Translations
+✅ Multiple AI Services
+✅ Language Auto-Detection
+
+The **Premium version** includes:
+
+✨ Everything in Free, plus:
+✨ Categories, Tags & Custom Taxonomies Translation
+✨ Custom Fields Translation (ACF, Meta Box, etc.)
+✨ SEO Meta Translation
+✨ Bulk Translation
+✨ Elementor Pages Support
+
+[Translate ACF & Custom Meta Fields in WordPress](https://www.youtube.com/watch?v=9Hx3v5b_Tbc)
 
 [youtube https://www.youtube.com/watch?v=9Hx3v5b_Tbc]
 
@@ -112,7 +94,7 @@ PolyTranslate AI connects to third-party translation APIs when you trigger trans
 **Quick Start (2 minutes):**
 
 1. **Install Plugin**
-   - Search "PolyTranslate AI" in WordPress admin → Plugins → Add New
+   - Search for "PolyTranslate AI" in WordPress admin → Plugins → Add New
    - Or upload manually to `/wp-content/plugins/polytranslate-ai/`
    - Activate the plugin
 
@@ -126,12 +108,11 @@ PolyTranslate AI connects to third-party translation APIs when you trigger trans
    - Select target languages
    - Watch the magic happen!
 
+[Translate ACF & Custom Meta Fields in WordPress](https://www.youtube.com/watch?v=9Hx3v5b_Tbc)
+
 [youtube https://www.youtube.com/watch?v=9Hx3v5b_Tbc] 
 
 == Frequently Asked Questions ==
-
-= How much money can I actually save? =
-Typical savings range from 95-99% compared to professional translation services. A medium-sized business website (20,000 words) would cost $2,000-6,000 with traditional services, but only **~$0.01–$0.02** with PolyTranslate AI using your own API keys.
 
 = Is this plugin completely free? =
 The core plugin is free with powerful translation features. Premium features (ACF fields, bulk translation, advanced SEO support) require a license, but you'll still save thousands compared to traditional translation methods.
@@ -169,12 +150,10 @@ No, this is an independent plugin that extends Polylang's functionality. Polylan
 3. Single Translation.
 4. Bulk Translation.
 
-== Upgrade Notice ==
-
-= 2.0.0 =
-🎉 Major Update! Added Advanced Custom Fields (ACF) support, Meta Box integration, and custom fields translation in Premium version. Save even more with expanded translation capabilities!
-
 == Changelog ==
+
+= 2.0.1 =
+* Fixed Bugs
 
 = 2.0.0 =
 * 🚀 **NEW**: Advanced Custom Fields (ACF) complete integration - translate all ACF field types
