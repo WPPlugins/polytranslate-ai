@@ -1,10 +1,10 @@
 === PolyTranslate AI for Polylang ===
-Contributors: almhdy  
+Contributors: almhdy  , freemius
 Tags: polylang, automatic translation, translation, translate, ai translation
 Requires at least: 5.5
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 2.0.1
+Stable tag: 2.0.2
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -34,6 +34,7 @@ This plugin uses your own API keys to connect with top translation engines such 
 - **Complete SEO Meta Translation** - (Yoast, Rank Math, SEOPress, All in One SEO Pack)
 - **Multiple AI Services** - OpenAI, DeepL Pro, Google Translate, OpenRouter
 - **Smart Language Detection** - Automatically detects source language
+- **Translate Link Targets** - Automatically update post links to point to translated versions.
 
 == FREE vs Premium ==
 
@@ -45,6 +46,7 @@ The **Free version** includes:
 ✅ Unlimited Translations
 ✅ Multiple AI Services
 ✅ Language Auto-Detection
+✅ Translate Link Targets
 
 The **Premium version** includes:
 
@@ -152,6 +154,9 @@ No, this is an independent plugin that extends Polylang's functionality. Polylan
 
 == Changelog ==
 
+= 2.0.2 =
+* Add Translate Link Targets
+
 = 2.0.1 =
 * Fixed Bugs
 
@@ -173,4 +178,3 @@ No, this is an independent plugin that extends Polylang's functionality. Polylan
 * 🎉 Initial release with OpenAI, DeepL, Google Translate, and OpenRouter support
 * ✅ Free translation for posts, pages, and WooCommerce products
 * ✅ Premium features for taxonomies and SEO plugin integration
-
