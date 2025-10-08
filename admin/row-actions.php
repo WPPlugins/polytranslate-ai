@@ -107,9 +107,9 @@ function polytranslate_ai_add_missing_translation_flag_to_row_actions(  $actions
         $actions['missing_translation'] = '<span class="missing-translation-flag"><a>' . esc_html__( 'Translate', 'polytranslate-ai' ) . ':</a> ' . $finalLang . '</span>';
     }
     //-------------------------
-    // $elementor_data = get_post_meta($post->ID, '_elementor_data', true);
-    //   print_r ($elementor_data);
-    // echo $elementor_data;
+    //   $elementor_data = get_post_meta($post->ID, '_elementor_data', true);
+    // print_r ($elementor_data);
+    // var_dump($post);
     // Show Meta Fields if enabled in settings
     $show_meta_fields = ptai_get_option( 'polytranslate_ai_advanced_options', 'show_meta_fields', 0 );
     if ( $show_meta_fields ) {
@@ -118,39 +118,39 @@ function polytranslate_ai_add_missing_translation_flag_to_row_actions(  $actions
         $metaId = ( $postMeta ? $postMeta : $termMeta );
         if ( isset( $metaId ) && !empty( $metaId ) ) {
             ?>
-    <div style="max-height:400px; overflow-y:auto; border:1px solid #ccd0d4; width:fit-content;">
+      <div style="max-height:400px; overflow-y:auto; border:1px solid #ccd0d4; width:fit-content;">
 
-      <table class="widefat striped polytranslate-ai-meta-table" style="border-collapse:collapse; width:100%;">
-        <thead style="position:sticky; top:0; background:#f0f0f1; z-index:2;">
-          <tr>
-            <th><strong>Meta Key</strong></th>
-            <th><strong>Meta Value</strong></th>
-          </tr>
-        </thead>
-        <tbody>
-          <?php 
+        <table class="widefat striped polytranslate-ai-meta-table" style="border-collapse:collapse; width:100%;">
+          <thead style="position:sticky; top:0; background:#f0f0f1; z-index:2;">
+            <tr>
+              <th><strong>Meta Key</strong></th>
+              <th><strong>Meta Value</strong></th>
+            </tr>
+          </thead>
+          <tbody>
+            <?php 
             foreach ( $metaId as $key => $values ) {
                 ?>
-            <?php 
+              <?php 
                 foreach ( $values as $value ) {
                     ?>
-              <tr>
-                <td><?php 
+                <tr>
+                  <td><?php 
                     echo esc_html( $key );
                     ?></td>
-                <td><?php 
+                  <td><?php 
                     echo esc_html( $value );
                     ?></td>
-              </tr>
-            <?php 
+                </tr>
+              <?php 
                 }
                 ?>
-          <?php 
+            <?php 
             }
             ?>
-        </tbody>
-      </table>
-    </div>
+          </tbody>
+        </table>
+      </div>
   <?php 
         }
         // End if show meta fields

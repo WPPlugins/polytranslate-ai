@@ -48,7 +48,12 @@ function polytranslate_ai_translate_content_ajax_handler() {
             // Check if this is an Elementor page
             $is_elementor_page = get_post_meta( $id, '_elementor_edit_mode', true ) === 'builder';
             if ( $is_elementor_page ) {
-                $translatedContent = '';
+                // if post type = post or product
+                if ( $postType === 'post' || $postType === 'product' ) {
+                    $translatedContent = ( !empty( $sourceContent ) ? ptai_call_translation_ai( $sourceContent, $targetLang, $sourceLang ) : '' );
+                } else {
+                    $translatedContent = '';
+                }
             } else {
                 // For regular posts/pages, use the standard translation method
                 $translatedContent = ( !empty( $sourceContent ) ? ptai_call_translation_ai( $sourceContent, $targetLang, $sourceLang ) : '' );

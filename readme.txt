@@ -1,22 +1,32 @@
 === PolyTranslate AI for Polylang ===
-Contributors: almhdy  , freemius
+Contributors: almhdy  
 Tags: polylang, automatic translation, translation, translate, ai translation
 Requires at least: 5.5
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 2.0.2
+Stable tag: 2.0.3
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
 
-🚀 FREE AI translator for Polylang! One-click translation for posts, pages & WooCommerce with AI, DeepL, Google Translate.
+AI-powered automatic translation addon. One-click translate posts, pages & WooCommerce with AI. (REQUIRES POLYLANG)
 
 == Description ==
 
-**Turn your WordPress site multilingual with just one click!**
+**⚠️ IMPORTANT: This plugin requires [Polylang](https://wordpress.org/plugins/polylang/) to be installed and active.**
+
+**This is a third-party addon for Polylang - not affiliated with or endorsed by Polylang.**
+
+PolyTranslate AI is an **independent addon** that enhances your Polylang setup with automatic AI translation. While Polylang manages your multilingual structure, this addon handles the actual translation with just one click using premium AI services.
+
+**This is NOT a standalone translation plugin** - it works exclusively with Polylang to add automatic translation capabilities.
+
+= 🚀 How It Works =
+
+1. **Polylang** (required) - manages your languages and creates language versions
+2. **PolyTranslate AI** (this addon) - automatically translates content between those languages
+3. Result: Complete multilingual site with minimal effort!
 
 This plugin uses your own API keys to connect with top translation engines such as OpenAI (ChatGPT), DeepL Pro, Google Translate, and OpenRouter. It makes it easy to translate your site's content and metadata with a single click — directly within the WordPress admin.
-
-**Requirements:** Make sure you have [Polylang](https://wordpress.org/plugins/polylang/) installed first.
 
 == Key Features ==
 
@@ -93,28 +103,52 @@ PolyTranslate AI connects to third-party translation APIs when you trigger trans
 
 == Installation ==
 
-**Quick Start (2 minutes):**
+**⚠️ PREREQUISITES: You MUST have Polylang installed first!**
 
-1. **Install Plugin**
-   - Search for "PolyTranslate AI" in WordPress admin → Plugins → Add New
-   - Or upload manually to `/wp-content/plugins/polytranslate-ai/`
-   - Activate the plugin
+**Quick Start (5 minutes):**
 
-2. **Configure API Keys**
+1. **Install & Configure Polylang**
+   - Install [Polylang](https://wordpress.org/plugins/polylang/) if you haven't already
+   - Go to Languages → Settings in your WordPress admin
+   - Add your site's languages
+   - Configure URL structure and language switcher
+
+2. **Install PolyTranslate AI Addon**
+   - Go to Plugins → Add New
+   - Search for "PolyTranslate AI"
+   - Click Install & Activate
+   - (Or upload manually to `/wp-content/plugins/polytranslate-ai/`)
+
+3. **Configure Translation API**
    - Go to **PolyTranslate AI → Settings**  
-   - Add your API key for OpenAI, DeepL, Google, or OpenRouter
+   - Choose your preferred translation service
+   - Add your API key (OpenAI, DeepL, Google, or OpenRouter)
+   - Save settings
 
-3. **Start Translating**
-   - Edit any post/page/product
-   - Click the **Translate** button
+4. **Start Translating**
+   - Edit any post/page/product in Polylang
+   - Click the **Translate** button added by this addon
    - Select target languages
-   - Watch the magic happen!
+   - Watch automatic translation happen!
 
 [Translate ACF & Custom Meta Fields in WordPress](https://www.youtube.com/watch?v=9Hx3v5b_Tbc)
 
 [youtube https://www.youtube.com/watch?v=9Hx3v5b_Tbc] 
 
 == Frequently Asked Questions ==
+
+= Does this work without Polylang? =
+**No.** This is an addon that adds automatic translation to Polylang. You must install and configure [Polylang](https://wordpress.org/plugins/polylang/) first. Without Polylang, this plugin will not function at all.
+
+= Why do I need both Polylang and this addon? =
+**Polylang** handles the multilingual structure (language management, URL structure, language switcher, manual translations).
+**PolyTranslate AI** handles automatic content translation (AI-powered translation using OpenAI, DeepL, or Google).
+
+= Is this an official Polylang product? =
+No. This is an independent third-party addon created to work with Polylang. We are not affiliated with or endorsed by the Polylang team. We simply integrate with their excellent language management system.
+
+= Will this work with Polylang Pro? =
+Yes! This addon works with both the free Polylang and Polylang Pro. It extends either version with automatic AI translation capabilities.
 
 = Is this plugin completely free? =
 The core plugin is free with powerful translation features. Premium features (ACF fields, bulk translation, advanced SEO support) require a license, but you'll still save thousands compared to traditional translation methods.
@@ -142,9 +176,6 @@ Premium version supports Elementor fully. Gutenberg works out of the box. Other 
 = What if I'm not satisfied? =
 We offer a 7-day money-back guarantee on premium licenses. Plus, you can try all free features without any commitment.
 
-= Is this affiliated with Polylang? =
-No, this is an independent plugin that extends Polylang's functionality. Polylang handles language management, we handle the AI translation part.
-
 == Screenshots ==
 
 1. API Settings.
@@ -154,8 +185,11 @@ No, this is an independent plugin that extends Polylang's functionality. Polylan
 
 == Changelog ==
 
+= 2.0.3 =
+* Fixed Bugs
+
 = 2.0.2 =
-* Add Translate Link Targets
+* 🚀 **NEW**: Add Translate Link Targets
 
 = 2.0.1 =
 * Fixed Bugs
