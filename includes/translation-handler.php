@@ -358,4 +358,5 @@ function ptai_rewrite_links_to_current_language(  $content  ) {
 if ( ptai_get_option( 'polytranslate_ai_options', 'translate_link_targets', 1 ) ) {
     add_filter( 'the_content', 'ptai_rewrite_links_to_current_language', 20 );
     add_filter( 'the_excerpt', 'ptai_rewrite_links_to_current_language', 20 );
+    add_filter( 'elementor/frontend/the_content', 'ptai_rewrite_links_to_current_language', 20 );
 }
