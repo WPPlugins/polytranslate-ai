@@ -231,10 +231,11 @@ add_action( 'wp_ajax_polytranslate_ai_translate_content', 'polytranslate_ai_tran
  * 
  * How it works:
  * 1. Finds all <a href="..."> tags in the content
- * 2. For each link, checks if it's an internal link to a post/page
- * 3. If yes, finds the translated version in the current language
- * 4. Replaces the original URL with the translated URL
- * 5. Preserves query strings (?param=value) and fragments (#anchor)
+ * 2. Skips Polylang language switcher links (identified by lang attribute or specific classes)
+ * 3. For each remaining link, checks if it's an internal link to a post/page
+ * 4. If yes, finds the translated version in the current language
+ * 5. Replaces the original URL with the translated URL
+ * 6. Preserves query strings (?param=value) and fragments (#anchor)
  * 
  * @param string $content The post content with links
  * @return string Content with rewritten links
@@ -283,6 +284,10 @@ function ptai_rewrite_links_to_current_language(  $content  ) {
         // Quote type (" or ')
         $href = html_entity_decode( $matches[2] );
         // URL
+        // Skip Polylang language switcher links
+        if ( stripos( $full_tag, 'lang=' ) !== false || preg_match( '/\\b(lang-item|polylang)\\b/', $full_tag ) ) {
+            return $full_tag;
+        }
         // Skip special protocols (mailto:, tel:, etc.)
         foreach ( $skip_protocols as $proto ) {
             if ( stripos( $href, $proto ) === 0 ) {

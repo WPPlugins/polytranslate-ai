@@ -4,7 +4,7 @@ Tags: polylang, automatic translation, translation, translate, ai translation
 Requires at least: 5.5
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 2.0.4
+Stable tag: 2.0.5
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -184,6 +184,9 @@ We offer a 7-day money-back guarantee on premium licenses. Plus, you can try all
 4. Bulk Translation.
 
 == Changelog ==
+
+= 2.0.5 =
+* Fix Skip Polylang language switcher links
 
 = 2.0.4 =
 * Fixed Bugs
