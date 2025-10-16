@@ -73,6 +73,7 @@ function polytranslate_ai_sanitize_options($input)
   $sanitized = [];
   $sanitized['post_status'] = sanitize_text_field($input['post_status'] ?? 'publish');
   $sanitized['translate_seo_meta_descriptions'] = isset($input['translate_seo_meta_descriptions']) ? 1 : 0;
+  $sanitized['translate_seo_meta_titles'] = isset($input['translate_seo_meta_titles']) ? 1 : 0;
   $sanitized['enable_bulk_translation'] = isset($input['enable_bulk_translation']) ? 1 : 0;
   $sanitized['translate_categories'] = isset($input['translate_categories']) ? 1 : 0;
   $sanitized['translate_tags'] = isset($input['translate_tags']) ? 1 : 0;

@@ -27,6 +27,13 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
             '2.31.3',
             true
         );
+        wp_enqueue_script(
+            'polytranslate-ai-advanced-tab-script',
+            plugin_dir_url( __DIR__ ) . 'assets/js/advanced-tab.js',
+            array('jquery'),
+            PTAI_PLUGIN_VERSION,
+            true
+        );
     }
     wp_enqueue_script(
         'polytranslate-ai-script',
