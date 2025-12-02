@@ -112,22 +112,22 @@ function polytranslate_ai_sanitize_advanced_options($input)
 
 
 // Add this function to handle admin notices
-add_action('admin_notices', 'polytranslate_ai_admin_notices');
+// add_action('admin_notices', 'polytranslate_ai_admin_notices');
 
-function polytranslate_ai_admin_notices()
-{
-  // Only show on our plugin pages
-  if (!isset($_GET['page']) || $_GET['page'] !== 'polytranslate-ai') {
-    return;
-  }
+// function polytranslate_ai_admin_notices()
+// {
+//   // Only show on our plugin pages
+//   if (!isset($_GET['page']) || $_GET['page'] !== 'polytranslate-ai') {
+//     return;
+//   }
 
-  // Check if settings were updated
-  if (isset($_GET['settings-updated']) && $_GET['settings-updated'] == 'true') {
-    echo '<div class="notice notice-success is-dismissible">';
-    echo '<p><strong>' . esc_html__('Settings saved successfully!', 'polytranslate-ai') . '</strong></p>';
-    echo '</div>';
-  }
-}
+//   // Check if settings were updated
+//   if (isset($_GET['settings-updated']) && $_GET['settings-updated'] == 'true') {
+//     echo '<div class="notice notice-success is-dismissible">';
+//     echo '<p><strong>' . esc_html__('Settings saved successfully!', 'polytranslate-ai') . '</strong></p>';
+//     echo '</div>';
+//   }
+// }
 
 // Polytranslate Settings page HTML
 function polytranslate_ai_settings_page()

@@ -135,7 +135,7 @@ function ptai_get_meta_keys_for_cpt($post_type, $limit = 50)
 /**
  * Collect meta keys for taxonomies
  */
-function get_meta_keys_for_taxonomy($taxonomy, $limit = 50)
+function ptai_get_meta_keys_for_taxonomy($taxonomy, $limit = 50)
 {
   $terms = get_terms([
     'taxonomy'   => $taxonomy,
@@ -184,5 +184,3 @@ function get_meta_keys_for_taxonomy($taxonomy, $limit = 50)
     return !in_array($key, $excluded_keys, true);
   });
 }
-
-

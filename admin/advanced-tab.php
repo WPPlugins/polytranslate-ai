@@ -14,22 +14,22 @@ function polytranslate_ai_advanced_page()
 ?>
   <div class="wrap">
     <!-- add note to the users this option will take effect only for pro users -->
-    <?php  if (ptai_fs()->is_not_paying()): ?>
-    <div class="notice notice-warning is-dismissible">
-      <p><strong><?php esc_html_e('Pro Feature Notice:', 'polytranslate-ai'); ?></strong>
-        <?php esc_html_e('Custom fields translation is a premium feature available exclusively in Polytranslate AI Pro. Settings on this page will not take effect in the free version. Upgrade to unlock advanced translation capabilities for your custom fields.', 'polytranslate-ai'); ?>
-        <a href="<?php echo esc_url(ptai_fs()->get_upgrade_url()); ?>" class="button button-secondary" style="margin-left: 10px;">
-          <?php esc_html_e('Upgrade to Pro', 'polytranslate-ai'); ?>
-        </a>
-      </p>
-    </div>
-    <?php  endif; ?>
+    <?php if (ptai_fs()->is_not_paying()): ?>
+      <div class="notice notice-warning is-dismissible">
+        <p><strong><?php esc_html_e('Pro Feature Notice:', 'polytranslate-ai'); ?></strong>
+          <?php esc_html_e('Custom fields translation is a premium feature available exclusively in Polytranslate AI Pro. Settings on this page will not take effect in the free version. Upgrade to unlock advanced translation capabilities for your custom fields.', 'polytranslate-ai'); ?>
+          <a href="<?php echo esc_url(ptai_fs()->get_upgrade_url()); ?>" class="button button-secondary" style="margin-left: 10px;">
+            <?php esc_html_e('Upgrade to Pro', 'polytranslate-ai'); ?>
+          </a>
+        </p>
+      </div>
+    <?php endif; ?>
     <h2><?php esc_html_e('Custom Fields Translation', 'polytranslate-ai'); ?></h2>
 
     <form method="post" action="options.php" class="polytranslate-ai-advanced-form">
       <?php
       settings_fields('polytranslate_ai_advanced');
-      do_settings_sections('polytranslate_ai_advanced');
+      settings_errors();
       ?>
 
       <!-- Enable Show Meta Fields Translation -->
@@ -72,7 +72,6 @@ function polytranslate_ai_advanced_page()
           </thead>
           <tbody>
             <?php foreach ($post_types as $post_type_obj):
-              $labels    = get_post_type_labels($post_type_obj);
               $meta_keys = ptai_get_meta_keys_for_cpt($post_type_obj->name, $items_to_scan);
               if (!empty($meta_keys)):
                 foreach ($meta_keys as $key):
@@ -80,7 +79,7 @@ function polytranslate_ai_advanced_page()
                     in_array($key, $post_meta_fields[$post_type_obj->name], true);
             ?>
                   <tr>
-                    <td><?php echo esc_html($labels->name); ?></th>
+                    <td><?php echo esc_html($post_type_obj->name); ?></th>
                     <td><?php echo esc_html($key); ?></td>
                     <td>
                       <input type="checkbox"
@@ -111,15 +110,14 @@ function polytranslate_ai_advanced_page()
           </thead>
           <tbody>
             <?php foreach ($taxonomies as $taxonomy_obj):
-              $labels    = get_taxonomy_labels($taxonomy_obj);
-              $meta_keys = get_meta_keys_for_taxonomy($taxonomy_obj->name, $items_to_scan);
+              $meta_keys = ptai_get_meta_keys_for_taxonomy($taxonomy_obj->name, $items_to_scan);
               if (!empty($meta_keys)):
                 foreach ($meta_keys as $key):
                   $is_translatable = isset($taxonomy_meta_fields[$taxonomy_obj->name]) &&
                     in_array($key, $taxonomy_meta_fields[$taxonomy_obj->name], true);
             ?>
                   <tr>
-                    <td><?php echo esc_html($labels->name); ?></td>
+                    <td><?php echo esc_html($taxonomy_obj->name); ?></td>
                     <td><?php echo esc_html($key); ?></td>
                     <td>
                       <input type="checkbox"

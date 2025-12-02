@@ -211,7 +211,7 @@ function polytranslate_ai_translate_content_ajax_handler() {
         // Redirect to referrer page
         $referrer = wp_get_referer();
         if ( $referrer ) {
-            wp_redirect( $referrer );
+            wp_safe_redirect( $referrer );
             exit;
         }
     }

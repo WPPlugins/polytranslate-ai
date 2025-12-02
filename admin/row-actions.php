@@ -7,9 +7,9 @@ require_once PTAI_ADMIN_DIR . 'helper.php';
 /**
  * Add missing translation flag to row actions for posts, pages, categories, tags, and custom taxonomies
  */
-$translate_categories = ptai_get_option( 'polytranslate_ai_options', 'translate_categories', 0 );
-$translate_tags = ptai_get_option( 'polytranslate_ai_options', 'translate_tags', 0 );
-$translate_custom_taxonomies = ptai_get_option( 'polytranslate_ai_options', 'translate_custom_taxonomies', 0 );
+$ptai_translate_categories = ptai_get_option( 'polytranslate_ai_options', 'translate_categories', 0 );
+$ptai_translate_tags = ptai_get_option( 'polytranslate_ai_options', 'translate_tags', 0 );
+$ptai_translate_custom_taxonomies = ptai_get_option( 'polytranslate_ai_options', 'translate_custom_taxonomies', 0 );
 add_filter(
     'post_row_actions',
     'polytranslate_ai_add_missing_translation_flag_to_row_actions',
@@ -22,12 +22,12 @@ add_filter(
     10,
     2
 );
-if ( $translate_categories ) {
+if ( $ptai_translate_categories ) {
 }
-if ( $translate_tags ) {
+if ( $ptai_translate_tags ) {
 }
 // Dynamically add to ALL custom taxonomies
-if ( $translate_custom_taxonomies ) {
+if ( $ptai_translate_custom_taxonomies ) {
 }
 function polytranslate_ai_add_translation_flag_to_custom_taxonomies() {
     // Get custom taxonomies
