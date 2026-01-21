@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PolyTranslate AI for Polylang\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-10-16 20:10+0000\n"
+"POT-Creation-Date: 2026-01-21 18:14+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -127,7 +127,7 @@ msgstr ""
 msgid "Items to Scan"
 msgstr ""
 
-#: admin/advanced-tab.php:69 admin/advanced-tab.php:108
+#: admin/advanced-tab.php:69 admin/advanced-tab.php:107
 msgid "Meta Field"
 msgstr ""
 
@@ -170,7 +170,7 @@ msgid "Post Type"
 msgstr ""
 
 #: admin/advanced-tab.php:62
-msgid "Post Types Meta Fields"
+msgid "Post Type Meta Fields"
 msgstr ""
 
 #: admin/advanced-tab.php:19
@@ -181,7 +181,7 @@ msgstr ""
 msgid "Publish"
 msgstr ""
 
-#: admin/advanced-tab.php:63 admin/advanced-tab.php:102
+#: admin/advanced-tab.php:63 admin/advanced-tab.php:101
 msgid "Search"
 msgstr ""
 
@@ -193,12 +193,8 @@ msgstr ""
 msgid "SEO Meta Titles Translation"
 msgstr ""
 
-#: polytranslate-ai.php:122
+#: polytranslate-ai.php:125
 msgid "Settings"
-msgstr ""
-
-#: admin/settings.php:127
-msgid "Settings saved successfully!"
 msgstr ""
 
 #: admin/advanced-tab.php:45
@@ -217,11 +213,11 @@ msgstr ""
 msgid "Target language:"
 msgstr ""
 
-#: admin/advanced-tab.php:101
-msgid "Taxonomies Meta Fields"
+#: admin/advanced-tab.php:100
+msgid "Taxonomy Meta Fields"
 msgstr ""
 
-#: admin/advanced-tab.php:107
+#: admin/advanced-tab.php:106
 msgid "Taxonomy Type"
 msgstr ""
 
@@ -229,7 +225,7 @@ msgstr ""
 msgid "Temperature"
 msgstr ""
 
-#: admin/advanced-tab.php:70 admin/advanced-tab.php:109
+#: admin/advanced-tab.php:70 admin/advanced-tab.php:108
 msgid "Translatable"
 msgstr ""
 

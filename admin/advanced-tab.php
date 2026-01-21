@@ -59,7 +59,7 @@ function polytranslate_ai_advanced_page()
       <?php submit_button(); ?>
 
       <!-- Post Types Meta Fields Section -->
-      <h3><?php esc_html_e('Post Types Meta Fields', 'polytranslate-ai'); ?></h3>
+      <h3><?php esc_html_e('Post Type Meta Fields', 'polytranslate-ai'); ?></h3>
       <input type="search" style="max-width: fit-content;" id="polytranslate-ai-posts-meta-fields-search" data-column="all" placeholder="<?php esc_attr_e('Search', 'polytranslate-ai'); ?>">
       <div style="max-height:400px; overflow-y:auto; border:1px solid #ccd0d4; width:fit-content; margin-bottom:20px;">
         <table id="polytranslate-ai-posts-meta-fields-table" class="form-table wp-list-table widefat fixed striped">
@@ -97,7 +97,7 @@ function polytranslate_ai_advanced_page()
       <?php submit_button(); ?>
 
       <!-- Taxonomies Meta Fields Section -->
-      <h3><?php esc_html_e('Taxonomies Meta Fields', 'polytranslate-ai'); ?></h3>
+      <h3><?php esc_html_e('Taxonomy Meta Fields', 'polytranslate-ai'); ?></h3>
       <input type="search" style="max-width: fit-content;" id="polytranslate-ai-taxonomies-meta-fields-search" data-column="all" placeholder="<?php esc_attr_e('Search', 'polytranslate-ai'); ?>">
       <div style="max-height:400px; overflow-y:auto; border:1px solid #ccd0d4; width:fit-content; margin-bottom:20px;">
         <table id="polytranslate-ai-taxonomies-meta-fields-table" class="form-table wp-list-table widefat fixed striped">

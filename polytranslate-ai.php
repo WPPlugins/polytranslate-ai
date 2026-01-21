@@ -3,18 +3,20 @@
 /**
  * Plugin Name: PolyTranslate AI for Polylang
  * Description: Instantly auto-translate Polylang posts and pages using AI. Fix missing translations with powerful machine translation tools like OpenAI and DeepL.
- * Version: 2.1.1
+ * Version: 2.1.2
  * Author: Almhdy
  * Text Domain: polytranslate-ai
  * Domain Path: /languages
  * Author URI: https://github.com/almhdy
  * Tags: polylang, automatic translation, translation, translate, ai translation
+ * Requires Plugins: polylang
  * License: GPLv3
  * License URI: https://opensource.org/licenses/GPL-3.0
  */
 if ( !defined( 'ABSPATH' ) ) {
     exit;
 }
+// Exit if accessed directly
 if ( function_exists( 'ptai_fs' ) ) {
     ptai_fs()->set_basename( false, __FILE__ );
 } else {
@@ -39,6 +41,10 @@ if ( function_exists( 'ptai_fs' ) ) {
                     'has_addons'       => false,
                     'has_paid_plans'   => true,
                     'is_org_compliant' => true,
+                    'trial'            => array(
+                        'days'               => 3,
+                        'is_require_payment' => true,
+                    ),
                     'menu'             => array(
                         'slug'    => 'polytranslate-ai',
                         'support' => false,
@@ -76,7 +82,7 @@ if ( function_exists( 'ptai_fs' ) ) {
         }
     }
 
-    define( 'PTAI_PLUGIN_VERSION', '2.1.1' );
+    define( 'PTAI_PLUGIN_VERSION', '2.1.2' );
     define( 'PTAI_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
     define( 'PTAI_INCLUDES_DIR', PTAI_PLUGIN_DIR . 'includes/' );
     define( 'PTAI_ADMIN_DIR', PTAI_PLUGIN_DIR . 'admin/' );

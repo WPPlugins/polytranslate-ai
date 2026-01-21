@@ -2,19 +2,17 @@
 Contributors: almhdy  
 Tags: polylang, automatic translation, translation, translate, ai translation
 Requires at least: 5.5
-Tested up to: 6.8
+Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.1.1
+Stable tag: 2.1.2
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
 
-AI-powered automatic translation addon. One-click translate posts, pages & WooCommerce with AI. (REQUIRES POLYLANG)
+AI-powered automatic translation addon. One-click translate posts, pages & WooCommerce with AI.
 
 == Description ==
 
-**⚠️ IMPORTANT: This plugin requires [Polylang](https://wordpress.org/plugins/polylang/) to be installed and active.**
-
-**This is a third-party addon for Polylang - not affiliated with or endorsed by Polylang.**
+[youtube https://www.youtube.com/watch?v=C7j_cFFcTTo]
 
 PolyTranslate AI is an **independent addon** that enhances your Polylang setup with automatic AI translation. While Polylang manages your multilingual structure, this addon handles the actual translation with just one click using premium AI services.
 
@@ -67,6 +65,10 @@ The **Premium version** includes:
 ✨ Bulk Translation
 ✨ Elementor Pages Support
 
+[How to Configure Api Settings](https://www.youtube.com/watch?v=5JHaU3IGB3o)
+
+[youtube https://www.youtube.com/watch?v=5JHaU3IGB3o]
+
 [Translate ACF & Custom Meta Fields in WordPress](https://www.youtube.com/watch?v=9Hx3v5b_Tbc)
 
 [youtube https://www.youtube.com/watch?v=9Hx3v5b_Tbc]
@@ -99,7 +101,7 @@ PolyTranslate AI connects to third-party translation APIs when you trigger trans
    - **Privacy**: No data storage, secure transmission
    - **Links**: [Terms](https://openrouter.ai/terms) | [Privacy](https://openrouter.ai/privacy)
 
-**Security Promise**: Your API keys are encrypted and stored locally in your WordPress database. Plugin updates never transmit your keys or content to our servers.
+**This is a third-party addon for Polylang - not affiliated with or endorsed by Polylang.**
 
 == Installation ==
 
@@ -131,6 +133,10 @@ PolyTranslate AI connects to third-party translation APIs when you trigger trans
    - Select target languages
    - Watch automatic translation happen!
 
+[How to Configure Api Settings](https://www.youtube.com/watch?v=5JHaU3IGB3o)
+
+[youtube https://www.youtube.com/watch?v=5JHaU3IGB3o]
+
 [Translate ACF & Custom Meta Fields in WordPress](https://www.youtube.com/watch?v=9Hx3v5b_Tbc)
 
 [youtube https://www.youtube.com/watch?v=9Hx3v5b_Tbc] 
@@ -153,16 +159,17 @@ Yes! This addon works with both the free Polylang and Polylang Pro. It extends e
 = Is this plugin completely free? =
 The core plugin is free with powerful translation features. Premium features (ACF fields, bulk translation, advanced SEO support) require a license, but you'll still save thousands compared to traditional translation methods.
 
-= Do I need technical skills to set this up? =
-No! The setup takes 2 minutes. Just get an API key from OpenAI or DeepL, paste it in the settings, and start translating.
-
 = Can I translate Advanced Custom Fields? =
 Yes! The premium version fully supports ACF fields including text, textarea, WYSIWYG, repeater fields, and more. Also supports Meta Box and other custom field plugins.
 
-= Which translation service gives the best results? =
-**For Quality**: DeepL Pro > Google Translate
-**For Cost**: Google Gemini 2.5 Flash-Lite (~$0.0003/word) > Google Translate (~$0.0005/word) > GPT-3.5 Turbo (~$0.002/word) > DeepL Pro (~$0.005/word)
-**Best Value**: Google Gemini 2.5 Flash-Lite offers excellent quality at very competitive costs. You can switch between services anytime to find your perfect balance.
+= Is there a restriction on how many languages I can translate? =
+No. You can translate to as many languages as you want. Polylang handles the language management, and this addon translates content between those languages.
+
+= What happens if I uninstall the plugin? Do all translations get lost or are they still there? =
+All translations will still be there. This plugin only adds automatic translation capabilities. Once content is translated and saved, it becomes part of your WordPress database just like any other content.
+
+= Does this plugin support the classic editor? =
+Yes! This plugin works with both the Classic Editor and Gutenberg block editor.
 
 = Is my content secure? =
 Absolutely. Your content goes directly from your site to your chosen AI service using your API keys. We never see, store, or have access to your content or API keys.
@@ -173,17 +180,18 @@ Yes! Both free and premium versions support WooCommerce. Premium adds product va
 = Does it work with page builders? =
 Premium version supports Elementor fully. Gutenberg works out of the box. Other page builders work for basic content - contact us for specific compatibility questions.
 
-= What if I'm not satisfied? =
-We offer a 7-day money-back guarantee on premium licenses. Plus, you can try all free features without any commitment.
-
 == Screenshots ==
 
-1. API Settings.
-2. Translation Settings.
+1. OpenAI API Settings.
+2. OpenRouter API Settings.
 3. Single Translation.
 4. Bulk Translation.
 
 == Changelog ==
+
+= 2.1.2 =
+* Fixed: Compatibility with latest Polylang version
+* Fixed Bugs
 
 = 2.1.1 =
 * Fixed Bugs
