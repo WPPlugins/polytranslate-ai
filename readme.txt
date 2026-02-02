@@ -1,10 +1,10 @@
 === PolyTranslate AI for Polylang ===
-Contributors: almhdy  
+Contributors: almhdy  , freemius
 Tags: polylang, automatic translation, translation, translate, ai translation
 Requires at least: 5.5
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.1.2
+Stable tag: 2.1.3
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -24,7 +24,7 @@ PolyTranslate AI is an **independent addon** that enhances your Polylang setup w
 2. **PolyTranslate AI** (this addon) - automatically translates content between those languages
 3. Result: Complete multilingual site with minimal effort!
 
-This plugin uses your own API keys to connect with top translation engines such as OpenAI (ChatGPT), DeepL Pro, Google Translate, and OpenRouter. It makes it easy to translate your site's content and metadata with a single click — directly within the WordPress admin.
+This plugin uses your own API keys to connect with top translation engines such as OpenAI (ChatGPT), DeepL, Google Translate, and OpenRouter. It makes it easy to translate your site's content and metadata with a single click — directly within the WordPress admin.
 
 == Key Features ==
 
@@ -40,7 +40,7 @@ This plugin uses your own API keys to connect with top translation engines such 
 - **Elementor Pages** - Full page builder support
 - **Bulk Translation** - Translate hundreds of posts at once
 - **Complete SEO Meta Translation** - (Yoast, Rank Math, SEOPress, All in One SEO Pack)
-- **Multiple AI Services** - OpenAI, DeepL Pro, Google Translate, OpenRouter
+- **Multiple AI Services** - OpenAI, DeepL, Google Translate, OpenRouter
 - **Smart Language Detection** - Automatically detects source language
 - **Translate Link Targets** - Automatically update post links to point to translated versions.
 
@@ -188,6 +188,11 @@ Premium version supports Elementor fully. Gutenberg works out of the box. Other 
 4. Bulk Translation.
 
 == Changelog ==
+
+= 2.1.3 =
+* Fixed Bugs
+* Work with deepL free and Pro
+* Fix DeepL issue with Gutenberg editor
 
 = 2.1.2 =
 * Fixed: Compatibility with latest Polylang version

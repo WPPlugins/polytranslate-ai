@@ -260,18 +260,26 @@ function ptai_call_openai($apiKey, $model, $content, $langName, $defaultLang, $t
 }
 
 // DeepL API call function
-function ptai_call_deepl($apiKey, $content, $langSlug, $sourceLang)
+function ptai_call_deepl($apiKey, $content, $langSlug, $sourceLang = '')
 {
-  $response = wp_remote_post('https://api.deepl.com/v2/translate', [
+  // Determine which endpoint to use based on the API key suffix
+  $apiUrl = 'https://api.deepl.com/v2/translate'; // Default to Pro URL
+
+  if (strpos($apiKey, ':fx') !== false) {
+    $apiUrl = 'https://api-free.deepl.com/v2/translate'; // Use Free URL
+  }
+
+  $response = wp_remote_post($apiUrl, [
     'headers' => [
       'Authorization' => 'DeepL-Auth-Key ' . $apiKey,
       'Content-Type'  => 'application/json'
     ],
     'body' => json_encode([
       'text' => [$content],
-      'source_lang' => strtoupper($sourceLang),
       'target_lang' => strtoupper($langSlug),
       'tag_handling' => 'html',
+      'preserve_formatting' => true,
+      'tag_handling_version' => 'v2',
     ]),
     'timeout' => 240,
   ]);

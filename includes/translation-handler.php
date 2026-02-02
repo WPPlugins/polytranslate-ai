@@ -56,7 +56,7 @@ function polytranslate_ai_translate_content_ajax_handler() {
                 }
             } else {
                 // For regular posts/pages, use the standard translation method
-                $translatedContent = ( !empty( $sourceContent ) ? ptai_call_translation_ai( $sourceContent, $targetLang, $sourceLang ) : '' );
+                $translatedContent = ( !empty( $sourceContent ) ? ptai_translate_content( $sourceContent, $targetLang, $sourceLang ) : '' );
             }
             $translatedExcerpt = ( !empty( $sourceExcerpt ) ? ptai_call_translation_ai( $sourceExcerpt, $targetLang, $sourceLang ) : '' );
             $postStatus = ptai_get_option( 'polytranslate_ai_options', 'post_status', 'publish' );

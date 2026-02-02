@@ -132,7 +132,9 @@ function polytranslate_ai_sanitize_advanced_options($input)
 // Polytranslate Settings page HTML
 function polytranslate_ai_settings_page()
 {
+  // phpcs:ignore WordPress.Security.NonceVerification.Recommended
   if (isset($_GET['tab'])) {
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended
     $active_tab = sanitize_key(wp_unslash($_GET['tab']));
   } else {
     $active_tab = 'api'; // Default tab

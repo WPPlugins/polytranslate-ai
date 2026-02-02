@@ -143,7 +143,6 @@ function polytranslate_ai_api_page()
             id="polytranslate_deepl_api_key"
             class="required regular-text">
           <span style="margin: 5px;"><a style="text-decoration: none;" target="_blank" href="https://www.deepl.com/translator"><?php esc_html_e('Get API Key', 'polytranslate-ai'); ?></a></span>
-          <p class="description"><?php esc_html_e('A DeepL API Pro account is required - the free API won’t work for this.', 'polytranslate-ai'); ?></p>
         </td>
       </tr>
 

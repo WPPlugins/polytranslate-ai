@@ -7,6 +7,7 @@ jQuery(document).ready(function ($) {
     widgetOptions: {
       filter_external: '#polytranslate-ai-posts-meta-fields-search',
       filter_columnFilters: false,
+      filter_ignoreCase: false,
     }
   });
 

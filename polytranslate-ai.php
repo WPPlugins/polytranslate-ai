@@ -3,7 +3,7 @@
 /**
  * Plugin Name: PolyTranslate AI for Polylang
  * Description: Instantly auto-translate Polylang posts and pages using AI. Fix missing translations with powerful machine translation tools like OpenAI and DeepL.
- * Version: 2.1.2
+ * Version: 2.1.3
  * Author: Almhdy
  * Text Domain: polytranslate-ai
  * Domain Path: /languages
@@ -95,6 +95,7 @@ if ( function_exists( 'ptai_fs' ) ) {
     require_once PTAI_ADMIN_DIR . 'row-actions.php';
     require_once PTAI_ADMIN_DIR . 'helper.php';
     require_once PTAI_INCLUDES_DIR . 'translation-handler.php';
+    require_once PTAI_INCLUDES_DIR . 'content-handler.php';
     require_once PTAI_INCLUDES_DIR . 'link-targets.php';
     require_once PTAI_INCLUDES_DIR . 'ai-connection.php';
     /**
