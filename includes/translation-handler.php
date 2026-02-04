@@ -41,6 +41,7 @@ function polytranslate_ai_translate_content_ajax_handler() {
             $sourceTitle = $post->post_title;
             $sourceContent = $post->post_content;
             $sourceExcerpt = $post->post_excerpt;
+            $originalDate = $post->post_date;
             $translatedTitle = ptai_call_translation_ai( $sourceTitle, $targetLang, $sourceLang );
             if ( isset( $translatedTitle['success'] ) && $translatedTitle['success'] === false ) {
                 wp_send_json_error( 'Translation failed: ' . $translatedTitle['error'], 500 );
@@ -60,6 +61,7 @@ function polytranslate_ai_translate_content_ajax_handler() {
             }
             $translatedExcerpt = ( !empty( $sourceExcerpt ) ? ptai_call_translation_ai( $sourceExcerpt, $targetLang, $sourceLang ) : '' );
             $postStatus = ptai_get_option( 'polytranslate_ai_options', 'post_status', 'publish' );
+            $originalPublishDate = ptai_get_option( 'polytranslate_ai_options', 'original_publish_date', 0 );
             // Create a new post with the translated content
             $newPost = [
                 'post_title'   => $translatedTitle,

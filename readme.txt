@@ -4,7 +4,7 @@ Tags: polylang, automatic translation, translation, translate, ai translation
 Requires at least: 5.5
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.1.3
+Stable tag: 2.2.0
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -188,6 +188,9 @@ Premium version supports Elementor fully. Gutenberg works out of the box. Other 
 4. Bulk Translation.
 
 == Changelog ==
+
+= 2.2.0 =
+🚀 **NEW**: Added option to preserve original publish date
 
 = 2.1.3 =
 * Fixed Bugs

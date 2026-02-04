@@ -3,7 +3,7 @@
 /**
  * Plugin Name: PolyTranslate AI for Polylang
  * Description: Instantly auto-translate Polylang posts and pages using AI. Fix missing translations with powerful machine translation tools like OpenAI and DeepL.
- * Version: 2.1.3
+ * Version: 2.2.0
  * Author: Almhdy
  * Text Domain: polytranslate-ai
  * Domain Path: /languages

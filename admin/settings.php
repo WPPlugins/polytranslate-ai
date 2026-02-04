@@ -79,6 +79,7 @@ function polytranslate_ai_sanitize_options($input)
   $sanitized['translate_tags'] = isset($input['translate_tags']) ? 1 : 0;
   $sanitized['translate_custom_taxonomies'] = isset($input['translate_custom_taxonomies']) ? 1 : 0;
   $sanitized['translate_link_targets'] = isset($input['translate_link_targets']) ? 1 : 0;
+  $sanitized['original_publish_date'] = isset($input['original_publish_date']) ? 1 : 0;
   return $sanitized;
 }
 
