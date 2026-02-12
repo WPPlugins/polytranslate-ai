@@ -2,13 +2,12 @@
 
 /**
  * Plugin Name: PolyTranslate AI for Polylang
- * Description: Instantly auto-translate Polylang posts and pages using AI. Fix missing translations with powerful machine translation tools like OpenAI and DeepL.
- * Version: 2.2.0
+ * Description: AI automatic translation for Polylang. Translate posts, pages, WooCommerce, ACF, SEO meta & custom fields using OpenAI, DeepL, Google or OpenRouter.
+ * Version: 3.0.0
  * Author: Almhdy
  * Text Domain: polytranslate-ai
  * Domain Path: /languages
  * Author URI: https://github.com/almhdy
- * Tags: polylang, automatic translation, translation, translate, ai translation
  * Requires Plugins: polylang
  * License: GPLv3
  * License URI: https://opensource.org/licenses/GPL-3.0
@@ -82,7 +81,7 @@ if ( function_exists( 'ptai_fs' ) ) {
         }
     }
 
-    define( 'PTAI_PLUGIN_VERSION', '2.1.2' );
+    define( 'PTAI_PLUGIN_VERSION', '3.0.0' );
     define( 'PTAI_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
     define( 'PTAI_INCLUDES_DIR', PTAI_PLUGIN_DIR . 'includes/' );
     define( 'PTAI_ADMIN_DIR', PTAI_PLUGIN_DIR . 'admin/' );

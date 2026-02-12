@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PolyTranslate AI for Polylang\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-04 12:12+0000\n"
+"POT-Creation-Date: 2026-02-07 21:01+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -20,7 +20,7 @@ msgstr ""
 msgid "Add the AI model for translations."
 msgstr ""
 
-#: admin/translation-tab.php:122
+#: admin/translation-tab.php:123
 msgid "Adjust links in posts so they point to the translated content"
 msgstr ""
 
@@ -29,7 +29,7 @@ msgstr ""
 msgid "Advanced"
 msgstr ""
 
-#: admin/advanced-tab.php:39 admin/settings.php:159
+#: admin/advanced-tab.php:39 admin/settings.php:160
 msgid "Advanced Settings"
 msgstr ""
 
@@ -46,7 +46,7 @@ msgstr ""
 msgid "API"
 msgstr ""
 
-#: admin/settings.php:151
+#: admin/settings.php:152
 msgid "API Settings"
 msgstr ""
 
@@ -54,7 +54,7 @@ msgstr ""
 msgid "Bulk Translate"
 msgstr ""
 
-#: admin/translation-tab.php:55
+#: admin/translation-tab.php:56
 msgid "Bulk Translation"
 msgstr ""
 
@@ -82,11 +82,11 @@ msgstr ""
 msgid "DeepL API Key"
 msgstr ""
 
-#: admin/translation-tab.php:38
+#: admin/translation-tab.php:39
 msgid "Draft"
 msgstr ""
 
-#: admin/translation-tab.php:46
+#: admin/translation-tab.php:47
 msgid "Enable Features"
 msgstr ""
 
@@ -113,12 +113,6 @@ msgstr ""
 msgid "https://github.com/almhdy"
 msgstr ""
 
-#: admin/translation-tab.php:133
-msgid ""
-"If checked, the translation will be published with the same date as the "
-"original Content"
-msgstr ""
-
 #. Description of the plugin
 msgid ""
 "Instantly auto-translate Polylang posts and pages using AI. Fix missing "
@@ -127,6 +121,14 @@ msgstr ""
 
 #: admin/advanced-tab.php:52
 msgid "Items to Scan"
+msgstr ""
+
+#: admin/translation-tab.php:146
+msgid "Keep the original author"
+msgstr ""
+
+#: admin/translation-tab.php:134
+msgid "Keep the original publish date"
 msgstr ""
 
 #: admin/advanced-tab.php:69 admin/advanced-tab.php:107
@@ -147,7 +149,7 @@ msgstr ""
 msgid "OpenRouter API Key"
 msgstr ""
 
-#: admin/translation-tab.php:36
+#: admin/translation-tab.php:37
 msgid "Pending Review"
 msgstr ""
 
@@ -155,7 +157,7 @@ msgstr ""
 msgid "Please select at least one item to translate."
 msgstr ""
 
-#: admin/settings.php:10 admin/settings.php:11 admin/settings.php:146
+#: admin/settings.php:10 admin/settings.php:11 admin/settings.php:147
 msgid "Polytranslate AI"
 msgstr ""
 
@@ -175,11 +177,19 @@ msgstr ""
 msgid "Post Type Meta Fields"
 msgstr ""
 
+#: admin/translation-tab.php:143
+msgid "Preserve Original Author"
+msgstr ""
+
+#: admin/translation-tab.php:131
+msgid "Preserve Original Date"
+msgstr ""
+
 #: admin/advanced-tab.php:19
 msgid "Pro Feature Notice:"
 msgstr ""
 
-#: admin/translation-tab.php:34
+#: admin/translation-tab.php:35
 msgid "Publish"
 msgstr ""
 
@@ -187,11 +197,11 @@ msgstr ""
 msgid "Search"
 msgstr ""
 
-#: admin/translation-tab.php:70
+#: admin/translation-tab.php:71
 msgid "SEO Meta Descriptions Translation"
 msgstr ""
 
-#: admin/translation-tab.php:81
+#: admin/translation-tab.php:82
 msgid "SEO Meta Titles Translation"
 msgstr ""
 
@@ -203,7 +213,7 @@ msgstr ""
 msgid "Show Meta Fields"
 msgstr ""
 
-#: admin/translation-tab.php:40
+#: admin/translation-tab.php:41
 msgid "Status for newly translated posts"
 msgstr ""
 
@@ -235,23 +245,23 @@ msgstr ""
 msgid "Translate"
 msgstr ""
 
-#: admin/translation-tab.php:90
+#: admin/translation-tab.php:91
 msgid "Translate Categories"
 msgstr ""
 
-#: admin/translation-tab.php:110
+#: admin/translation-tab.php:111
 msgid "Translate Custom Taxonomies"
 msgstr ""
 
-#: admin/translation-tab.php:119
+#: admin/translation-tab.php:120
 msgid "Translate Link Targets"
 msgstr ""
 
-#: admin/translation-tab.php:99
+#: admin/translation-tab.php:100
 msgid "Translate Tags"
 msgstr ""
 
-#: admin/translation-tab.php:29
+#: admin/translation-tab.php:30
 msgid "Translated Post Status"
 msgstr ""
 
@@ -260,7 +270,7 @@ msgstr ""
 msgid "Translation"
 msgstr ""
 
-#: admin/settings.php:155
+#: admin/settings.php:156
 msgid "Translation Settings"
 msgstr ""
 
@@ -268,11 +278,7 @@ msgstr ""
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: admin/translation-tab.php:130
-msgid "Use Original Publish Date"
-msgstr ""
-
-#: admin/translation-tab.php:58
+#: admin/translation-tab.php:59
 msgid ""
 "When using Bulk Translation for Categories, Tags, or Custom Taxonomies, you "
 "must translate parent terms first before translating their child terms."

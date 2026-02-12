@@ -113,10 +113,18 @@ function polytranslate_ai_add_missing_translation_flag_to_row_actions(  $actions
     // Show Meta Fields if enabled in settings
     $show_meta_fields = ptai_get_option( 'polytranslate_ai_advanced_options', 'show_meta_fields', 0 );
     if ( $show_meta_fields ) {
-        @($postMeta = get_post_meta( $post->ID ));
-        @($termMeta = get_term_meta( $post->term_id ));
-        $metaId = ( $postMeta ? $postMeta : $termMeta );
-        if ( isset( $metaId ) && !empty( $metaId ) ) {
+        switch ( $post ) {
+            case $post instanceof WP_Post:
+                $metaFields = get_post_meta( $post->ID );
+                break;
+            case $post instanceof WP_Term:
+                $metaFields = get_term_meta( $post->term_id );
+                break;
+            default:
+                $metaFields = get_post_meta( $post->ID );
+                break;
+        }
+        if ( isset( $metaFields ) && !empty( $metaFields ) ) {
             ?>
       <div style="max-height:400px; overflow-y:auto; border:1px solid #ccd0d4; width:fit-content;">
 
@@ -129,7 +137,10 @@ function polytranslate_ai_add_missing_translation_flag_to_row_actions(  $actions
           </thead>
           <tbody>
             <?php 
-            foreach ( $metaId as $key => $values ) {
+            foreach ( $metaFields as $key => $values ) {
+                if ( in_array( $key, ['_elementor_data', '_uag_page_assets', '_elementor_controls_usage'] ) ) {
+                    continue;
+                }
                 ?>
               <?php 
                 foreach ( $values as $value ) {

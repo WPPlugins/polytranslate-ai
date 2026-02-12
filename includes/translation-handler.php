@@ -42,26 +42,46 @@ function polytranslate_ai_translate_content_ajax_handler() {
             $sourceContent = $post->post_content;
             $sourceExcerpt = $post->post_excerpt;
             $originalDate = $post->post_date;
-            $translatedTitle = ptai_call_translation_ai( $sourceTitle, $targetLang, $sourceLang );
-            if ( isset( $translatedTitle['success'] ) && $translatedTitle['success'] === false ) {
-                wp_send_json_error( 'Translation failed: ' . $translatedTitle['error'], 500 );
-            }
             // Check if this is an Elementor page
             $is_elementor_page = get_post_meta( $id, '_elementor_edit_mode', true ) === 'builder';
+            // For Elementor pages, use special Elementor handler (meta data translation)
+            // For regular posts/pages, use the smart content handler
             if ( $is_elementor_page ) {
-                // if post type = post or product
+                // if post type = post or product, translate content normally
                 if ( $postType === 'post' || $postType === 'product' ) {
-                    $translatedContent = ( !empty( $sourceContent ) ? ptai_call_translation_ai( $sourceContent, $targetLang, $sourceLang ) : '' );
+                    $translatedContent = ( !empty( $sourceContent ) ? ptai_translate_content( $sourceContent, $targetLang, $sourceLang ) : '' );
                 } else {
                     $translatedContent = '';
                 }
             } else {
-                // For regular posts/pages, use the standard translation method
+                // For regular posts/pages, use the smart content handler (JSON array approach)
                 $translatedContent = ( !empty( $sourceContent ) ? ptai_translate_content( $sourceContent, $targetLang, $sourceLang ) : '' );
             }
-            $translatedExcerpt = ( !empty( $sourceExcerpt ) ? ptai_call_translation_ai( $sourceExcerpt, $targetLang, $sourceLang ) : '' );
+            // Translate title using JSON array format (single item array)
+            $translatedTitle = $sourceTitle;
+            if ( !empty( $sourceTitle ) ) {
+                $titleResult = ptai_call_translation_ai( [$sourceTitle], $targetLang, $sourceLang );
+                if ( is_array( $titleResult ) && isset( $titleResult['success'] ) && $titleResult['success'] === false ) {
+                    wp_send_json_error( 'Translation failed: ' . $titleResult['error'], 500 );
+                }
+                if ( is_array( $titleResult ) && isset( $titleResult[0] ) ) {
+                    $translatedTitle = $titleResult[0];
+                }
+            }
+            // Translate excerpt using JSON array format (single item array)
+            $translatedExcerpt = $sourceExcerpt;
+            if ( !empty( $sourceExcerpt ) ) {
+                $excerptResult = ptai_call_translation_ai( [$sourceExcerpt], $targetLang, $sourceLang );
+                if ( is_array( $excerptResult ) && isset( $excerptResult['success'] ) && $excerptResult['success'] === false ) {
+                    wp_send_json_error( 'Translation failed: ' . $excerptResult['error'], 500 );
+                }
+                if ( is_array( $excerptResult ) && isset( $excerptResult[0] ) ) {
+                    $translatedExcerpt = $excerptResult[0];
+                }
+            }
             $postStatus = ptai_get_option( 'polytranslate_ai_options', 'post_status', 'publish' );
             $originalPublishDate = ptai_get_option( 'polytranslate_ai_options', 'original_publish_date', 0 );
+            $originalPublishAuthor = ptai_get_option( 'polytranslate_ai_options', 'original_publish_author', 0 );
             // Create a new post with the translated content
             $newPost = [
                 'post_title'   => $translatedTitle,
@@ -141,9 +161,10 @@ function polytranslate_ai_translate_content_ajax_handler() {
                     ptai_set_product_type( $id, $newPostId );
                 }
             }
-            //===============================================================//
+            /**
+             * For Terms Translation
+             */
         } elseif ( isset( $_REQUEST['term_id'] ) ) {
-            // ======================= Taxonomies
             $termId = intval( $_REQUEST['term_id'] );
             $taxonomy = $postType;
             $sourceTerm = get_term( $termId );

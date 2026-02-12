@@ -1,30 +1,48 @@
 === PolyTranslate AI for Polylang ===
-Contributors: almhdy  , freemius
-Tags: polylang, automatic translation, translation, translate, ai translation
+Contributors: almhdy
+Tags: polylang, ai translation, automatic translation, woocommerce translation, translate
 Requires at least: 5.5
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 2.2.0
+Stable tag: 3.0.0
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
 
-AI-powered automatic translation addon. One-click translate posts, pages & WooCommerce with AI.
+AI automatic translation for Polylang. Translate posts, pages, WooCommerce, ACF, SEO meta & custom fields using OpenAI, DeepL, Google or OpenRouter.
 
 == Description ==
 
 [youtube https://www.youtube.com/watch?v=C7j_cFFcTTo]
 
-PolyTranslate AI is an **independent addon** that enhances your Polylang setup with automatic AI translation. While Polylang manages your multilingual structure, this addon handles the actual translation with just one click using premium AI services.
+Polylang manages your multilingual website structure.
+PolyTranslate AI translates your content between languages using advanced AI translation engines.
+
+With one click, you can automatically translate:
+
+- Posts and Pages
+- Custom Post Types
+- WooCommerce Products
+- WooCommerce Product Variations
+- Categories and Tags
+- Custom Taxonomies
+- Advanced Custom Fields (ACF)
+- Meta Box custom fields
+- SEO meta data (Yoast, Rank Math, SEOPress, AIOSEO)
+- Elementor pages
+- Gutenberg block content
+
+This plugin enhances Polylang by adding professional AI translation capabilities directly inside the WordPress admin.
 
 **This is NOT a standalone translation plugin** - it works exclusively with Polylang to add automatic translation capabilities.
 
-= 🚀 How It Works =
+== 🚀 How It Works ==
 
-1. **Polylang** (required) - manages your languages and creates language versions
-2. **PolyTranslate AI** (this addon) - automatically translates content between those languages
-3. Result: Complete multilingual site with minimal effort!
+1. Install and configure Polylang.
+2. Install PolyTranslate AI.
+3. Add your preferred AI provider API key.
+4. Click the Translate button inside the editor.
 
-This plugin uses your own API keys to connect with top translation engines such as OpenAI (ChatGPT), DeepL, Google Translate, and OpenRouter. It makes it easy to translate your site's content and metadata with a single click — directly within the WordPress admin.
+Your translated content is generated and saved as a normal Polylang translation.
 
 == Key Features ==
 
@@ -77,29 +95,17 @@ The **Premium version** includes:
 
 PolyTranslate AI connects to third-party translation APIs when you trigger translations. **You control your data and costs** by providing your own API keys:
 
-1. **OpenAI (ChatGPT/GPT-4)**  
-   - **Purpose**: Premium AI translations with context understanding
-   - **Data Sent**: Content to translate, language codes, your API key
-   - **Privacy**: Direct connection - we never see your content
-   - **Links**: [Terms](https://openai.com/policies/terms-of-use) | [Privacy](https://openai.com/policies/privacy-policy)
+1. OpenAI  
+   - Links: [Terms](https://openai.com/policies/terms-of-use) | [Privacy](https://openai.com/policies/privacy-policy)
 
-2. **DeepL Pro**  
-   - **Purpose**: Industry-leading neural machine translation
-   - **Data Sent**: Text content, language pairs, your API key  
-   - **Privacy**: Secure API connection, no data retention
-   - **Links**: [Terms](https://www.deepl.com/pro-license/) | [Privacy](https://www.deepl.com/privacy/)
+2. DeepL Pro  
+   - Links: [Terms](https://www.deepl.com/pro-license/) | [Privacy](https://www.deepl.com/privacy/)
 
-3. **Google Translate API**  
-   - **Purpose**: Fast, reliable translations via Google Cloud
-   - **Data Sent**: Content, language codes, your API credentials
-   - **Privacy**: Enterprise-grade security and privacy
-   - **Links**: [Terms](https://policies.google.com/terms) | [Privacy](https://policies.google.com/privacy)
+3. Google Translate API  
+   - Links: [Terms](https://policies.google.com/terms) | [Privacy](https://policies.google.com/privacy)
 
-4. **OpenRouter.ai**  
-   - **Purpose**: Access to multiple AI models through one API
-   - **Data Sent**: Translation requests, language pairs, your API key
-   - **Privacy**: No data storage, secure transmission
-   - **Links**: [Terms](https://openrouter.ai/terms) | [Privacy](https://openrouter.ai/privacy)
+4. OpenRouter.ai  
+   - Links: [Terms](https://openrouter.ai/terms) | [Privacy](https://openrouter.ai/privacy)
 
 **This is a third-party addon for Polylang - not affiliated with or endorsed by Polylang.**
 
@@ -189,8 +195,17 @@ Premium version supports Elementor fully. Gutenberg works out of the box. Other 
 
 == Changelog ==
 
+= 3.0.0 =
+* 🚀 **NEW**: Option to Preserve original publish author
+* 🚀 **NEW**: Smart batch translation for long content to prevent timeouts
+* 🚀 **NEW**: Reduced API cost by sending visible text only
+* 🚀 **NEW**: Rank Math focus keyword translation
+* ⚡ **IMPROVED**: Faster translation processing for large content
+* 🔧 **FIXED**: Gutenberg compatibility issues
+
+
 = 2.2.0 =
-🚀 **NEW**: Added option to preserve original publish date
+* 🚀 **NEW**: Added option to preserve original publish date
 
 = 2.1.3 =
 * Fixed Bugs

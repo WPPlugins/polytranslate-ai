@@ -1,6 +1,23 @@
 <?php
 if (!defined('ABSPATH')) exit;
-// AI Connection - Improved Version
+
+/**
+ * AI Connection - v5.0 JSON Array Format
+ * 
+ * Handles translation requests using clean JSON array format
+ * Works with AI APIs (JSON mode) and traditional APIs (batch endpoints)
+ * 
+ * @version 5.0.0 - Universal API Compatible
+ */
+
+/**
+ * Main translation function - accepts array of texts
+ * 
+ * @param array|string $content Array of texts or single string (backward compat)
+ * @param string $langSlug Target language code
+ * @param string $sourceLang Source language code
+ * @return array|string Array of translations or single string
+ */
 function ptai_call_translation_ai($content, $langSlug, $sourceLang)
 {
   $langMap = [
@@ -111,11 +128,16 @@ function ptai_call_translation_ai($content, $langSlug, $sourceLang)
     'zh' => 'Chinese',
     'zu' => 'Zulu',
   ];
+
   $langName = $langMap[$langSlug] ?? $langSlug;
   $defaultLang = $langMap[$sourceLang] ?? $sourceLang;
 
   // Get settings from database
   $api_engine = ptai_get_option('polytranslate_ai_api_options', 'api_engine', 'OpenRouter');
+
+  // Ensure content is array
+  $is_batch = is_array($content);
+  $texts = $is_batch ? $content : [$content];
 
   switch ($api_engine) {
     case 'OpenRouter':
@@ -125,8 +147,9 @@ function ptai_call_translation_ai($content, $langSlug, $sourceLang)
       if (empty($apiKey)) {
         return ['success' => false, 'error' => 'Please configure your OpenRouter AI API key'];
       }
-      $connection = ptai_call_openrouter($apiKey, $model, $content, $langName, $defaultLang, $temperature);
+      $result = ptai_call_openrouter_batch($apiKey, $model, $texts, $langName, $defaultLang, $temperature);
       break;
+
     case 'OpenAI':
       $apiKey = ptai_get_option('polytranslate_ai_api_options', 'openai_api_key', '');
       $model = ptai_get_option('polytranslate_ai_api_options', 'openai_model', 'gpt-3.5-turbo');
@@ -134,69 +157,93 @@ function ptai_call_translation_ai($content, $langSlug, $sourceLang)
       if (empty($apiKey)) {
         return ['success' => false, 'error' => 'Please configure your OpenAI AI API key'];
       }
-      $connection = ptai_call_openai($apiKey, $model, $content, $langName, $defaultLang, $temperature);
+      $result = ptai_call_openai_batch($apiKey, $model, $texts, $langName, $defaultLang, $temperature);
       break;
+
     case 'DeepL':
       $apiKey = ptai_get_option('polytranslate_ai_api_options', 'deepl_api_key', '');
       if (empty($apiKey)) {
         return ['success' => false, 'error' => 'Please configure your DeepL AI API key'];
       }
-      $connection = ptai_call_deepl($apiKey, $content, $langSlug, $sourceLang);
+      $result = ptai_call_deepl_batch($apiKey, $texts, $langSlug, $sourceLang);
       break;
+
     case 'Google':
       $apiKey = ptai_get_option('polytranslate_ai_api_options', 'google_api_key', '');
       if (empty($apiKey)) {
         return ['success' => false, 'error' => 'Please configure your Google AI API key'];
       }
-      $connection = ptai_call_google_translate($apiKey, $content, $langSlug, $sourceLang);
+      $result = ptai_call_google_translate_batch($apiKey, $texts, $langSlug, $sourceLang);
       break;
+
     default:
       return ['success' => false, 'error' => 'Unsupported API engine'];
   }
 
-  return $connection;
+  // Return single string if input was string, array if input was array
+  if (!$is_batch && is_array($result) && isset($result[0])) {
+    return $result[0];
+  }
+
+  return $result;
 }
 
-// Define the shared AI prompt globally using heredoc
-$polytranslate_ai_prompt = "You are a professional translator.
-
-Translate everything in the user's message from {defaultLang} to {langName}.
-
-Important rules:
-1. If the content includes HTML tags, do not translate or change the HTML tags — only translate the visible text between the tags.
-2. Keep the HTML structure, tag names, attributes, indentation, and spacing exactly the same.
-3. If the content does NOT contain HTML, translate it normally.
-4. Do not add or remove any words.
-5. Do not add explanations, extra text, or comments.
-6. Only output the translated result — no extra messages.";
-
-
-// OpenRouter API call function
-function ptai_call_openrouter($apiKey, $model, $content, $langName, $defaultLang, $temperature = 0.1)
+/**
+ * Get the system prompt for translation AI calls
+ *
+ * @param string $defaultLang Source language name
+ * @param string $langName Target language name
+ * @return string The formatted system prompt
+ */
+function ptai_get_translation_system_prompt($defaultLang, $langName)
 {
-  global $polytranslate_ai_prompt;
-  // Inject the dynamic language placeholders into the prompt
-  $final_prompt = str_replace(
-    ['{defaultLang}', '{langName}'],
-    [$defaultLang, $langName],
-    $polytranslate_ai_prompt
+  return sprintf(
+    'You are a professional translator. Translate the provided JSON array of texts from %s to %s.
+
+CRITICAL RULES:
+1. Return ONLY a valid JSON array with the same number of elements as the input
+2. Each element must be the translation of the corresponding input element
+3. Preserve HTML tags, attributes, and structure exactly - only translate visible text
+4. Preserve WordPress shortcodes like [shortcode] and [/shortcode] unchanged
+5. Do not add any explanations, comments, or markdown formatting
+6. Do not wrap the response in code blocks
+7. Maintain the exact array order
+
+Example input: ["Hello", "<p>World</p>"]
+Example output: ["Bonjour", "<p>Monde</p>"]',
+    $defaultLang,
+    $langName
   );
+}
+
+/**
+ * OpenRouter API - Batch translation with JSON mode
+ */
+function ptai_call_openrouter_batch($apiKey, $model, $texts, $langName, $defaultLang, $temperature = 0.1)
+{
+  $systemPrompt = ptai_get_translation_system_prompt($defaultLang, $langName);
+
+  $userContent = json_encode(array_values($texts), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+
   $response = wp_remote_post('https://openrouter.ai/api/v1/chat/completions', [
     'headers' => [
       'Authorization' => 'Bearer ' . $apiKey,
-      'Content-Type'  => 'application/json'
+      'Content-Type'  => 'application/json',
+      'HTTP-Referer'  => home_url(),
+      'X-Title'       => 'PolyTranslate AI'
     ],
     'body' => json_encode([
       'model' => $model,
       'temperature' => $temperature,
+      'response_format' => ['type' => 'json_object'],
       'messages' => [
         [
           'role'    => 'system',
-          'content' => $final_prompt
+          'content' => $systemPrompt
         ],
         [
           'role'    => 'user',
-          'content' => $content
+          'content' => "Translate this JSON array and return only the translated array:\n\n" . $userContent
         ]
       ]
     ]),
@@ -208,23 +255,55 @@ function ptai_call_openrouter($apiKey, $model, $content, $langName, $defaultLang
   }
 
   $body = json_decode(wp_remote_retrieve_body($response), true);
-  if (isset($body['choices'][0]['message']['content'])) {
-    return trim($body['choices'][0]['message']['content']);
-  } else {
-    return ['success' => false, 'error' => $body['error']['message'] ?? 'Unknown error'];
+
+  if (!isset($body['choices'][0]['message']['content'])) {
+    $error = $body['error']['message'] ?? 'Unknown error from OpenRouter';
+    return ['success' => false, 'error' => $error];
   }
+
+  $content = trim($body['choices'][0]['message']['content']);
+
+  // Remove markdown code blocks if present
+  $content = preg_replace('/^```json\s*/i', '', $content);
+  $content = preg_replace('/^```\s*/i', '', $content);
+  $content = preg_replace('/\s*```$/', '', $content);
+
+  $decoded = json_decode($content, true);
+
+  if (!is_array($decoded)) {
+    return ['success' => false, 'error' => 'Invalid JSON response from OpenRouter'];
+  }
+
+  // Handle nested structure (some models wrap in an object)
+  if (isset($decoded['translations']) && is_array($decoded['translations'])) {
+    return $decoded['translations'];
+  }
+  if (isset($decoded['texts']) && is_array($decoded['texts'])) {
+    return $decoded['texts'];
+  }
+  if (isset($decoded[0]) || empty($decoded)) {
+    return array_values($decoded);
+  }
+
+  // Try to find array in object
+  foreach ($decoded as $key => $value) {
+    if (is_array($value) && isset($value[0])) {
+      return $value;
+    }
+  }
+
+  return ['success' => false, 'error' => 'Could not extract translation array from response'];
 }
 
-// OpenAI API call function
-function ptai_call_openai($apiKey, $model, $content, $langName, $defaultLang, $temperature = 0.1)
+/**
+ * OpenAI API - Batch translation with JSON mode
+ */
+function ptai_call_openai_batch($apiKey, $model, $texts, $langName, $defaultLang, $temperature = 0.1)
 {
-  global $polytranslate_ai_prompt;
-  // Inject the dynamic language placeholders into the prompt
-  $final_prompt = str_replace(
-    ['{defaultLang}', '{langName}'],
-    [$defaultLang, $langName],
-    $polytranslate_ai_prompt
-  );
+  $systemPrompt = ptai_get_translation_system_prompt($defaultLang, $langName);
+
+  $userContent = json_encode(array_values($texts), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+
   $response = wp_remote_post('https://api.openai.com/v1/chat/completions', [
     'headers' => [
       'Authorization' => 'Bearer ' . $apiKey,
@@ -233,14 +312,15 @@ function ptai_call_openai($apiKey, $model, $content, $langName, $defaultLang, $t
     'body' => json_encode([
       'model' => $model,
       'temperature' => $temperature,
+      'response_format' => ['type' => 'json_object'],
       'messages' => [
         [
           'role'    => 'system',
-          'content' => $final_prompt
+          'content' => $systemPrompt
         ],
         [
           'role'    => 'user',
-          'content' => $content
+          'content' => "Translate this JSON array and return only the translated array:\n\n" . $userContent
         ]
       ]
     ]),
@@ -252,21 +332,69 @@ function ptai_call_openai($apiKey, $model, $content, $langName, $defaultLang, $t
   }
 
   $body = json_decode(wp_remote_retrieve_body($response), true);
-  if (isset($body['choices'][0]['message']['content'])) {
-    return trim($body['choices'][0]['message']['content']);
-  } else {
-    return ['success' => false, 'error' => $body['error']['message'] ?? 'Unknown error'];
+
+  if (!isset($body['choices'][0]['message']['content'])) {
+    $error = $body['error']['message'] ?? 'Unknown error from OpenAI';
+    return ['success' => false, 'error' => $error];
   }
+
+  $content = trim($body['choices'][0]['message']['content']);
+
+  // Remove markdown code blocks if present
+  $content = preg_replace('/^```json\s*/i', '', $content);
+  $content = preg_replace('/^```\s*/i', '', $content);
+  $content = preg_replace('/\s*```$/', '', $content);
+
+  $decoded = json_decode($content, true);
+
+  if (!is_array($decoded)) {
+    return ['success' => false, 'error' => 'Invalid JSON response from OpenAI'];
+  }
+
+  // Handle possible nested structures
+  if (isset($decoded['translations']) && is_array($decoded['translations'])) {
+    return $decoded['translations'];
+  }
+  if (isset($decoded['texts']) && is_array($decoded['texts'])) {
+    return $decoded['texts'];
+  }
+  if (isset($decoded[0]) || empty($decoded)) {
+    return array_values($decoded);
+  }
+
+  // Try to find array in object
+  foreach ($decoded as $key => $value) {
+    if (is_array($value) && isset($value[0])) {
+      return $value;
+    }
+  }
+
+  return ['success' => false, 'error' => 'Could not extract translation array from response'];
 }
 
-// DeepL API call function
-function ptai_call_deepl($apiKey, $content, $langSlug, $sourceLang = '')
+/**
+ * DeepL API - Batch translation
+ * DeepL supports multiple texts in a single request
+ */
+function ptai_call_deepl_batch($apiKey, $texts, $langSlug, $sourceLang = '')
 {
   // Determine which endpoint to use based on the API key suffix
-  $apiUrl = 'https://api.deepl.com/v2/translate'; // Default to Pro URL
-
+  $apiUrl = 'https://api.deepl.com/v2/translate';
   if (strpos($apiKey, ':fx') !== false) {
-    $apiUrl = 'https://api-free.deepl.com/v2/translate'; // Use Free URL
+    $apiUrl = 'https://api-free.deepl.com/v2/translate';
+  }
+
+  // Build request body with multiple texts
+  $body = [
+    'text' => array_values($texts),
+    'target_lang' => strtoupper($langSlug),
+    'tag_handling' => 'html',
+    'tag_handling_version' => 'v2',
+    'preserve_formatting' => true,
+  ];
+
+  if (!empty($sourceLang)) {
+    $body['source_lang'] = strtoupper($sourceLang);
   }
 
   $response = wp_remote_post($apiUrl, [
@@ -274,13 +402,7 @@ function ptai_call_deepl($apiKey, $content, $langSlug, $sourceLang = '')
       'Authorization' => 'DeepL-Auth-Key ' . $apiKey,
       'Content-Type'  => 'application/json'
     ],
-    'body' => json_encode([
-      'text' => [$content],
-      'target_lang' => strtoupper($langSlug),
-      'tag_handling' => 'html',
-      'preserve_formatting' => true,
-      'tag_handling_version' => 'v2',
-    ]),
+    'body' => json_encode($body),
     'timeout' => 240,
   ]);
 
@@ -289,26 +411,45 @@ function ptai_call_deepl($apiKey, $content, $langSlug, $sourceLang = '')
   }
 
   $body = json_decode(wp_remote_retrieve_body($response), true);
-  if (isset($body['translations'][0]['text'])) {
-    return trim($body['translations'][0]['text']);
-  } else {
-    return ['success' => false, 'error' => $body['message'] ?? 'Unknown error'];
+
+  if (!isset($body['translations']) || !is_array($body['translations'])) {
+    $error = $body['message'] ?? 'Unknown error from DeepL';
+    return ['success' => false, 'error' => $error];
   }
+
+  // Extract translated texts in order
+  $results = [];
+  foreach ($body['translations'] as $translation) {
+    $results[] = $translation['text'] ?? '';
+  }
+
+  return $results;
 }
 
-// Google Translate API call function
-function ptai_call_google_translate($apiKey, $content, $langSlug, $sourceLang)
+/**
+ * Google Translate API - Batch translation
+ * Google supports multiple texts in a single request
+ */
+function ptai_call_google_translate_batch($apiKey, $texts, $langSlug, $sourceLang)
 {
-  $response = wp_remote_post('https://translation.googleapis.com/language/translate/v2?key=' . urlencode($apiKey), [
+  $url = 'https://translation.googleapis.com/language/translate/v2?key=' . urlencode($apiKey);
+
+  // Build request with multiple texts
+  $body = [
+    'q' => array_values($texts),
+    'target' => strtolower($langSlug),
+    'format' => 'html',
+  ];
+
+  if (!empty($sourceLang)) {
+    $body['source'] = strtolower($sourceLang);
+  }
+
+  $response = wp_remote_post($url, [
     'headers' => [
       'Content-Type' => 'application/json'
     ],
-    'body' => json_encode([
-      'q' => $content,
-      'source' => strtolower($sourceLang),
-      'target' => strtolower($langSlug),
-      'format' => 'html',
-    ]),
+    'body' => json_encode($body),
     'timeout' => 240,
   ]);
 
@@ -317,9 +458,19 @@ function ptai_call_google_translate($apiKey, $content, $langSlug, $sourceLang)
   }
 
   $body = json_decode(wp_remote_retrieve_body($response), true);
-  if (isset($body['data']['translations'][0]['translatedText'])) {
-    return trim($body['data']['translations'][0]['translatedText']);
-  } else {
-    return ['success' => false, 'error' => $body['error']['message'] ?? 'Unknown error'];
+
+  if (!isset($body['data']['translations']) || !is_array($body['data']['translations'])) {
+    $error = $body['error']['message'] ?? 'Unknown error from Google Translate';
+    return ['success' => false, 'error' => $error];
   }
+
+  // Extract translated texts in order
+  $results = [];
+  foreach ($body['data']['translations'] as $translation) {
+    $translatedText = $translation['translatedText'] ?? '';
+    // Decode HTML entities returned by Google Translate
+    $results[] = html_entity_decode($translatedText, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+  }
+
+  return $results;
 }

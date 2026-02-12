@@ -14,6 +14,7 @@ function polytranslate_ai_translation_settings_page()
   $translate_custom_taxonomies = ptai_get_option('polytranslate_ai_options', 'translate_custom_taxonomies', 0);
   $translate_link_targets = ptai_get_option('polytranslate_ai_options', 'translate_link_targets', 1);
   $original_publish_date = ptai_get_option('polytranslate_ai_options', 'original_publish_date', 0);
+  $original_publish_author = ptai_get_option('polytranslate_ai_options', 'original_publish_author', 0);
   $premium = ptai_fs()->can_use_premium_code__premium_only() ? true : false;
 ?>
 
@@ -127,10 +128,22 @@ function polytranslate_ai_translation_settings_page()
             <label>
               <input <?php if (!$premium) echo 'disabled'; ?> type="checkbox" id="polytranslate_ai_original_publish_date"
                 name="polytranslate_ai_options[original_publish_date]" <?php checked($original_publish_date, 1); ?> />
-              <?php esc_html_e('Use Original Publish Date', 'polytranslate-ai'); ?>
+              <?php esc_html_e('Preserve Original Date', 'polytranslate-ai'); ?>
             </label>
             <span style="vertical-align: middle;"
-              title="<?php esc_html_e('If checked, the translation will be published with the same date as the original Content', 'polytranslate-ai'); ?>"
+              title="<?php esc_html_e('Keep the original publish date', 'polytranslate-ai'); ?>"
+              class="dashicons dashicons-info"></span>
+            <?php if (!$premium) echo '<span class="polytranslate-ai-pro-icon">' . esc_html('Pro') . '</span>'; ?>
+          </p>
+          <!-- Use original publish author -->
+          <p>
+            <label>
+              <input <?php if (!$premium) echo 'disabled'; ?> type="checkbox" id="polytranslate_ai_original_publish_author"
+                name="polytranslate_ai_options[original_publish_author]" <?php checked($original_publish_author, 1); ?> />
+              <?php esc_html_e('Preserve Original Author', 'polytranslate-ai'); ?>
+            </label>
+            <span style="vertical-align: middle;"
+              title="<?php esc_html_e('Keep the original author', 'polytranslate-ai'); ?>"
               class="dashicons dashicons-info"></span>
             <?php if (!$premium) echo '<span class="polytranslate-ai-pro-icon">' . esc_html('Pro') . '</span>'; ?>
           </p>

@@ -105,7 +105,7 @@ function ptai_get_meta_keys_for_cpt($post_type, $limit = 50)
   $keys = array_unique($keys);
 
   // Common prefixes and keys to exclude
-  $excluded_prefixes = ['_wp_', '_edit_', '_menu_item_', '_yoast_', 'rank_math_', '_aioseo_', '_seopress_', '_genesis_', '_elementor_', '_wpb_', '_bbp_', '_wpml_'];
+  $excluded_prefixes = ['_wp_', '_edit_', '_menu_item_', '_yoast_', '_aioseo_', '_seopress_', '_genesis_', '_elementor_', '_wpb_', '_bbp_', '_wpml_'];
 
   $excluded_keys = [
     '_thumbnail_id',
@@ -114,6 +114,7 @@ function ptai_get_meta_keys_for_cpt($post_type, $limit = 50)
     '_wp_attachment_metadata',
     '_yoast_wpseo_metadesc',
     'rank_math_description',
+    'rank_math_title',
     '_aioseo_description',
     '_seopress_titles_desc',
     '_genesis_description'
@@ -158,7 +159,7 @@ function ptai_get_meta_keys_for_taxonomy($taxonomy, $limit = 50)
   $keys = array_unique($keys);
 
   // Common prefixes and keys to exclude for taxonomies
-  $excluded_prefixes = ['_wp_', '_yoast_', 'rank_math_', '_aioseo_', '_seopress_', '_genesis_'];
+  $excluded_prefixes = ['_wp_', '_yoast_', '_aioseo_', '_seopress_', '_genesis_'];
 
   $excluded_keys = [
     'order',
@@ -167,6 +168,7 @@ function ptai_get_meta_keys_for_taxonomy($taxonomy, $limit = 50)
     'product_count_product_cat',
     '_yoast_wpseo_metadesc',
     'rank_math_description',
+    'rank_math_title',
     '_aioseo_description',
     '_seopress_titles_desc',
     '_genesis_description'
