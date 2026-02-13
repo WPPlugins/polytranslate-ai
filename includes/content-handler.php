@@ -402,8 +402,20 @@ function ptai_translate_content($content, $target_lang, $source_lang = '')
         $result = ptai_call_translation_ai($batch['texts'], $target_lang, $source_lang);
         $batch_elapsed = round(microtime(true) - $batch_timer, 2);
         $log("Batch {$batch_display} done in {$batch_elapsed}s");
-        $log('Full content structure: ', $batch['texts']);
-        $log('Translated content structure: ', $result);
+        $log('Input texts count: ' . count($batch['texts']));
+        
+        // Detailed logging of what we got back
+        if (is_array($result)) {
+            if (isset($result['success']) && $result['success'] === false) {
+                $log('API returned error: ' . ($result['error'] ?? 'Unknown'));
+            } else {
+                $log('Translations received: ' . count($result) . ' items');
+            }
+        } elseif (is_string($result)) {
+            $log('String response received (unexpected format)');
+        } else {
+            $log('Unexpected response type: ' . gettype($result));
+        }
 
         // Handle errors
         if (is_array($result) && isset($result['success']) && $result['success'] === false) {
@@ -443,7 +455,7 @@ function ptai_translate_content($content, $target_lang, $source_lang = '')
                 }
             }
         } else {
-            $log("ERROR: Unexpected response type");
+            $log("ERROR: Unexpected response type: " . gettype($result));
             foreach ($batch['indices'] as $i => $idx) {
                 $translated_segments[$idx] = $batch['texts'][$i];
             }

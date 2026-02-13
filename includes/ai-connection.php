@@ -152,7 +152,7 @@ function ptai_call_translation_ai($content, $langSlug, $sourceLang)
 
     case 'OpenAI':
       $apiKey = ptai_get_option('polytranslate_ai_api_options', 'openai_api_key', '');
-      $model = ptai_get_option('polytranslate_ai_api_options', 'openai_model', 'gpt-3.5-turbo');
+      $model = ptai_get_option('polytranslate_ai_api_options', 'openai_model', 'gpt-4o-mini');
       $temperature = (float) ptai_get_option('polytranslate_ai_api_options', 'openai_temperature', '0.1');
       if (empty($apiKey)) {
         return ['success' => false, 'error' => 'Please configure your OpenAI AI API key'];
@@ -198,19 +198,29 @@ function ptai_call_translation_ai($content, $langSlug, $sourceLang)
 function ptai_get_translation_system_prompt($defaultLang, $langName)
 {
   return sprintf(
-    'You are a professional translator. Translate the provided JSON array of texts from %s to %s.
+    'You are a professional translator. You MUST respond with ONLY valid JSON - nothing else.
 
-CRITICAL RULES:
-1. Return ONLY a valid JSON array with the same number of elements as the input
-2. Each element must be the translation of the corresponding input element
-3. Preserve HTML tags, attributes, and structure exactly - only translate visible text
-4. Preserve WordPress shortcodes like [shortcode] and [/shortcode] unchanged
-5. Do not add any explanations, comments, or markdown formatting
-6. Do not wrap the response in code blocks
-7. Maintain the exact array order
+MANDATORY RESPONSE FORMAT:
+You MUST return a JSON object with exactly this structure:
+{
+  "translations": [translation1, translation2, ...]
+}
 
-Example input: ["Hello", "<p>World</p>"]
-Example output: ["Bonjour", "<p>Monde</p>"]',
+TRANSLATION RULES:
+1. Translate each input text from %s to %s
+2. Return translations in the exact same order as inputs
+3. Preserve ALL HTML tags, attributes, and structure - only translate visible text
+4. Preserve WordPress shortcodes like [shortcode], [/shortcode], [shortcode attr="value"] unchanged
+5. Do NOT add any text outside the JSON object - no markdown, no explanations
+6. NEVER wrap the response in code blocks (no ```json markers)
+7. Ensure the array has exactly the same number of elements as the input
+8. Return ONLY the JSON object, nothing else
+
+CRITICAL: Your response must be valid JSON that can be parsed. Test it before responding.
+
+Example:
+Input: ["Hello", "<p>World</p>", "[gallery]"]
+Output: {"translations": ["Bonjour", "<p>Monde</p>", "[gallery]"]}',
     $defaultLang,
     $langName
   );
@@ -243,7 +253,7 @@ function ptai_call_openrouter_batch($apiKey, $model, $texts, $langName, $default
         ],
         [
           'role'    => 'user',
-          'content' => "Translate this JSON array and return only the translated array:\n\n" . $userContent
+          'content' => "Translate this JSON array:\n\n" . $userContent
         ]
       ]
     ]),
@@ -263,36 +273,67 @@ function ptai_call_openrouter_batch($apiKey, $model, $texts, $langName, $default
 
   $content = trim($body['choices'][0]['message']['content']);
 
-  // Remove markdown code blocks if present
+  // Remove markdown code blocks if present (in case AI adds them despite instructions)
   $content = preg_replace('/^```json\s*/i', '', $content);
   $content = preg_replace('/^```\s*/i', '', $content);
   $content = preg_replace('/\s*```$/', '', $content);
+  $content = trim($content);
+
+  // Log raw response for debugging
+  if (defined('WP_DEBUG') && WP_DEBUG) {
+    error_log('[PTAI OpenRouter Raw Response] ' . mb_substr($content, 0, 200));
+  }
 
   $decoded = json_decode($content, true);
 
-  if (!is_array($decoded)) {
-    return ['success' => false, 'error' => 'Invalid JSON response from OpenRouter'];
+  if ($decoded === null) {
+    if (defined('WP_DEBUG') && WP_DEBUG) {
+      error_log('[PTAI OpenRouter JSON Error] ' . json_last_error_msg() . ' | Content: ' . mb_substr($content, 0, 500));
+    }
+    return ['success' => false, 'error' => 'Invalid JSON response from OpenRouter: ' . json_last_error_msg()];
   }
 
-  // Handle nested structure (some models wrap in an object)
+  if (!is_array($decoded) && !is_object($decoded)) {
+    return ['success' => false, 'error' => 'Response is not an object or array from OpenRouter'];
+  }
+
+  // Convert object to array if needed
+  $decoded = (array)$decoded;
+
+  // PRIMARY: Check for the mandatory "translations" key
   if (isset($decoded['translations']) && is_array($decoded['translations'])) {
-    return $decoded['translations'];
-  }
-  if (isset($decoded['texts']) && is_array($decoded['texts'])) {
-    return $decoded['texts'];
-  }
-  if (isset($decoded[0]) || empty($decoded)) {
-    return array_values($decoded);
-  }
-
-  // Try to find array in object
-  foreach ($decoded as $key => $value) {
-    if (is_array($value) && isset($value[0])) {
-      return $value;
+    $result = array_values($decoded['translations']);
+    if (!empty($result)) {
+      return $result;
     }
   }
 
-  return ['success' => false, 'error' => 'Could not extract translation array from response'];
+  // FALLBACK: Check for "texts" key
+  if (isset($decoded['texts']) && is_array($decoded['texts'])) {
+    $result = array_values($decoded['texts']);
+    if (!empty($result)) {
+      return $result;
+    }
+  }
+
+  // FALLBACK: If root is already an indexed array
+  if (isset($decoded[0])) {
+    return array_values($decoded);
+  }
+
+  // FALLBACK: Try to find any array in the object
+  foreach ($decoded as $key => $value) {
+    if (is_array($value) && !empty($value) && isset($value[0]) && is_string($value[0])) {
+      return array_values($value);
+    }
+  }
+
+  // If all else fails, log what we got
+  if (defined('WP_DEBUG') && WP_DEBUG) {
+    error_log('[PTAI OpenRouter Parse Error] Could not extract translations. Response keys: ' . implode(', ', array_keys($decoded)));
+  }
+
+  return ['success' => false, 'error' => 'Could not extract translation array from response. Expected {"translations": [...]} format.'];
 }
 
 /**
@@ -320,7 +361,7 @@ function ptai_call_openai_batch($apiKey, $model, $texts, $langName, $defaultLang
         ],
         [
           'role'    => 'user',
-          'content' => "Translate this JSON array and return only the translated array:\n\n" . $userContent
+          'content' => "Translate this JSON array:\n\n" . $userContent
         ]
       ]
     ]),
@@ -340,36 +381,67 @@ function ptai_call_openai_batch($apiKey, $model, $texts, $langName, $defaultLang
 
   $content = trim($body['choices'][0]['message']['content']);
 
-  // Remove markdown code blocks if present
+  // Remove markdown code blocks if present (in case AI adds them despite instructions)
   $content = preg_replace('/^```json\s*/i', '', $content);
   $content = preg_replace('/^```\s*/i', '', $content);
   $content = preg_replace('/\s*```$/', '', $content);
+  $content = trim($content);
+
+  // Log raw response for debugging
+  if (defined('WP_DEBUG') && WP_DEBUG) {
+    error_log('[PTAI OpenAI Raw Response] ' . mb_substr($content, 0, 200));
+  }
 
   $decoded = json_decode($content, true);
 
-  if (!is_array($decoded)) {
-    return ['success' => false, 'error' => 'Invalid JSON response from OpenAI'];
+  if ($decoded === null) {
+    if (defined('WP_DEBUG') && WP_DEBUG) {
+      error_log('[PTAI OpenAI JSON Error] ' . json_last_error_msg() . ' | Content: ' . mb_substr($content, 0, 500));
+    }
+    return ['success' => false, 'error' => 'Invalid JSON response from OpenAI: ' . json_last_error_msg()];
   }
 
-  // Handle possible nested structures
+  if (!is_array($decoded) && !is_object($decoded)) {
+    return ['success' => false, 'error' => 'Response is not an object or array from OpenAI'];
+  }
+
+  // Convert object to array if needed
+  $decoded = (array)$decoded;
+
+  // PRIMARY: Check for the mandatory "translations" key
   if (isset($decoded['translations']) && is_array($decoded['translations'])) {
-    return $decoded['translations'];
-  }
-  if (isset($decoded['texts']) && is_array($decoded['texts'])) {
-    return $decoded['texts'];
-  }
-  if (isset($decoded[0]) || empty($decoded)) {
-    return array_values($decoded);
-  }
-
-  // Try to find array in object
-  foreach ($decoded as $key => $value) {
-    if (is_array($value) && isset($value[0])) {
-      return $value;
+    $result = array_values($decoded['translations']);
+    if (!empty($result)) {
+      return $result;
     }
   }
 
-  return ['success' => false, 'error' => 'Could not extract translation array from response'];
+  // FALLBACK: Check for "texts" key
+  if (isset($decoded['texts']) && is_array($decoded['texts'])) {
+    $result = array_values($decoded['texts']);
+    if (!empty($result)) {
+      return $result;
+    }
+  }
+
+  // FALLBACK: If root is already an indexed array
+  if (isset($decoded[0])) {
+    return array_values($decoded);
+  }
+
+  // FALLBACK: Try to find any array in the object
+  foreach ($decoded as $key => $value) {
+    if (is_array($value) && !empty($value) && isset($value[0]) && is_string($value[0])) {
+      return array_values($value);
+    }
+  }
+
+  // If all else fails, log what we got
+  if (defined('WP_DEBUG') && WP_DEBUG) {
+    error_log('[PTAI OpenAI Parse Error] Could not extract translations. Response keys: ' . implode(', ', array_keys($decoded)));
+  }
+
+  return ['success' => false, 'error' => 'Could not extract translation array from response. Expected {"translations": [...]} format.'];
 }
 
 /**
