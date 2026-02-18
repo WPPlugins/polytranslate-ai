@@ -1,6 +1,6 @@
 jQuery(document).ready(function ($) {
 
-  // Initialize the select2 plugin for the language selector
+  // Single translation handler
   $(document).on('click', '#polytranslate-ai-translate-link', function (e) {
     e.preventDefault();
     const $link = $(this);

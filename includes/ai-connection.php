@@ -210,11 +210,12 @@ TRANSLATION RULES:
 1. Translate each input text from %s to %s
 2. Return translations in the exact same order as inputs
 3. Preserve ALL HTML tags, attributes, and structure - only translate visible text
-4. Preserve WordPress shortcodes like [shortcode], [/shortcode], [shortcode attr="value"] unchanged
-5. Do NOT add any text outside the JSON object - no markdown, no explanations
-6. NEVER wrap the response in code blocks (no ```json markers)
-7. Ensure the array has exactly the same number of elements as the input
-8. Return ONLY the JSON object, nothing else
+4. Do not translate HTML attributes like alt, title, aria-label, etc. - keep them unchanged
+5. Preserve WordPress shortcodes like [shortcode], [/shortcode], [shortcode attr="value"] unchanged
+6. Do NOT add any text outside the JSON object - no markdown, no explanations
+7. NEVER wrap the response in code blocks (no ```json markers)
+8. Ensure the array has exactly the same number of elements as the input
+9. Return ONLY the JSON object, nothing else
 
 CRITICAL: Your response must be valid JSON that can be parsed. Test it before responding.
 
@@ -231,6 +232,9 @@ Output: {"translations": ["Bonjour", "<p>Monde</p>", "[gallery]"]}',
  */
 function ptai_call_openrouter_batch($apiKey, $model, $texts, $langName, $defaultLang, $temperature = 0.1)
 {
+
+  // phpcs:disable WordPress.PHP.DevelopmentFunctions
+
   $systemPrompt = ptai_get_translation_system_prompt($defaultLang, $langName);
 
   $userContent = json_encode(array_values($texts), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
@@ -253,7 +257,7 @@ function ptai_call_openrouter_batch($apiKey, $model, $texts, $langName, $default
         ],
         [
           'role'    => 'user',
-          'content' => "Translate this JSON array:\n\n" . $userContent
+          'content' => $userContent
         ]
       ]
     ]),
@@ -279,15 +283,11 @@ function ptai_call_openrouter_batch($apiKey, $model, $texts, $langName, $default
   $content = preg_replace('/\s*```$/', '', $content);
   $content = trim($content);
 
-  // Log raw response for debugging
-  if (defined('WP_DEBUG') && WP_DEBUG) {
-    error_log('[PTAI OpenRouter Raw Response] ' . mb_substr($content, 0, 200));
-  }
-
   $decoded = json_decode($content, true);
 
   if ($decoded === null) {
     if (defined('WP_DEBUG') && WP_DEBUG) {
+
       error_log('[PTAI OpenRouter JSON Error] ' . json_last_error_msg() . ' | Content: ' . mb_substr($content, 0, 500));
     }
     return ['success' => false, 'error' => 'Invalid JSON response from OpenRouter: ' . json_last_error_msg()];
@@ -330,6 +330,7 @@ function ptai_call_openrouter_batch($apiKey, $model, $texts, $langName, $default
 
   // If all else fails, log what we got
   if (defined('WP_DEBUG') && WP_DEBUG) {
+
     error_log('[PTAI OpenRouter Parse Error] Could not extract translations. Response keys: ' . implode(', ', array_keys($decoded)));
   }
 
@@ -361,7 +362,7 @@ function ptai_call_openai_batch($apiKey, $model, $texts, $langName, $defaultLang
         ],
         [
           'role'    => 'user',
-          'content' => "Translate this JSON array:\n\n" . $userContent
+          'content' => $userContent
         ]
       ]
     ]),
@@ -387,10 +388,6 @@ function ptai_call_openai_batch($apiKey, $model, $texts, $langName, $defaultLang
   $content = preg_replace('/\s*```$/', '', $content);
   $content = trim($content);
 
-  // Log raw response for debugging
-  if (defined('WP_DEBUG') && WP_DEBUG) {
-    error_log('[PTAI OpenAI Raw Response] ' . mb_substr($content, 0, 200));
-  }
 
   $decoded = json_decode($content, true);
 
@@ -438,6 +435,7 @@ function ptai_call_openai_batch($apiKey, $model, $texts, $langName, $defaultLang
 
   // If all else fails, log what we got
   if (defined('WP_DEBUG') && WP_DEBUG) {
+
     error_log('[PTAI OpenAI Parse Error] Could not extract translations. Response keys: ' . implode(', ', array_keys($decoded)));
   }
 

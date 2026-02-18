@@ -85,7 +85,7 @@ function polytranslate_ai_translate_content_ajax_handler() {
             // Create a new post with the translated content
             $newPost = [
                 'post_title'   => $translatedTitle,
-                'post_content' => $translatedContent,
+                'post_content' => wp_slash( $translatedContent ),
                 'post_excerpt' => $translatedExcerpt,
                 'post_status'  => $postStatus,
                 'post_type'    => $postType,

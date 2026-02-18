@@ -4,7 +4,7 @@ Tags: polylang, ai translation, automatic translation, woocommerce translation, 
 Requires at least: 5.5
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 3.0.1
+Stable tag: 3.0.2
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -194,6 +194,10 @@ Premium version supports Elementor fully. Gutenberg works out of the box. Other 
 4. Bulk Translation.
 
 == Changelog ==
+
+= 3.0.2 =
+* 🔧 **FIXED**: Translation of content containing special characters
+* ⚡ **IMPROVED**: Block attributes translation for better Gutenberg compatibility
 
 = 3.0.1 =
 * 🔧 **FIXED**: Could not extract translation array from response
