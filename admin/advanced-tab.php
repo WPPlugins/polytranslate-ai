@@ -28,7 +28,7 @@ function polytranslate_ai_advanced_page()
 
     <form method="post" action="options.php" class="polytranslate-ai-advanced-form">
       <?php
-      settings_fields('polytranslate_ai_advanced');
+      settings_fields('polytranslate_ai_advanced_options');
       settings_errors();
       ?>
 

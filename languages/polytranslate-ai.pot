@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PolyTranslate AI for Polylang\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-07 21:01+0000\n"
+"POT-Creation-Date: 2026-02-23 17:08+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -15,6 +15,12 @@ msgstr ""
 "X-Generator: Loco https://localise.biz/\n"
 "X-Loco-Version: 2.8.0; wp-6.8.3; php-8.4.5\n"
 "X-Domain: polytranslate-ai"
+
+#: admin/translatable-strings-tab.php:27
+msgid ""
+"Add or remove strings that will be registered with Polylang for translation. "
+"These strings will be available in Languages → Translations."
+msgstr ""
 
 #: admin/api-tab.php:65 admin/api-tab.php:112
 msgid "Add the AI model for translations."
@@ -29,8 +35,14 @@ msgstr ""
 msgid "Advanced"
 msgstr ""
 
-#: admin/advanced-tab.php:39 admin/settings.php:160
+#: admin/advanced-tab.php:39 admin/settings.php:180
 msgid "Advanced Settings"
+msgstr ""
+
+#. Description of the plugin
+msgid ""
+"AI automatic translation for Polylang. Translate posts, pages, WooCommerce, "
+"ACF, SEO meta & custom fields using OpenAI, DeepL, Google or OpenRouter."
 msgstr ""
 
 #: admin/api-tab.php:59 admin/api-tab.php:106
@@ -46,7 +58,7 @@ msgstr ""
 msgid "API"
 msgstr ""
 
-#: admin/settings.php:152
+#: admin/settings.php:172
 msgid "API Settings"
 msgstr ""
 
@@ -96,6 +108,18 @@ msgid ""
 "translatable fields."
 msgstr ""
 
+#: admin/translatable-strings-tab.php:26
+msgid "Enter one string per line."
+msgstr ""
+
+#: includes/polylang-strings-handler.php:34
+msgid "fields filled — review then click <em>Save Changes</em>."
+msgstr ""
+
+#: includes/polylang-strings-handler.php:27
+msgid "Fill Empty Translations"
+msgstr ""
+
 #: admin/api-tab.php:63 admin/api-tab.php:110
 msgid "Get AI Model"
 msgstr ""
@@ -111,12 +135,6 @@ msgstr ""
 
 #. Author URI of the plugin
 msgid "https://github.com/almhdy"
-msgstr ""
-
-#. Description of the plugin
-msgid ""
-"Instantly auto-translate Polylang posts and pages using AI. Fix missing "
-"translations with powerful machine translation tools like OpenAI and DeepL."
 msgstr ""
 
 #: admin/advanced-tab.php:52
@@ -149,6 +167,10 @@ msgstr ""
 msgid "OpenRouter API Key"
 msgstr ""
 
+#: includes/polylang-strings-handler.php:33
+msgid "Overwrite existing"
+msgstr ""
+
 #: admin/translation-tab.php:37
 msgid "Pending Review"
 msgstr ""
@@ -157,7 +179,7 @@ msgstr ""
 msgid "Please select at least one item to translate."
 msgstr ""
 
-#: admin/settings.php:10 admin/settings.php:11 admin/settings.php:147
+#: admin/settings.php:10 admin/settings.php:11 admin/settings.php:167
 msgid "Polytranslate AI"
 msgstr ""
 
@@ -166,6 +188,7 @@ msgid "PolyTranslate AI for Polylang"
 msgstr ""
 
 #: admin/settings.php:19 admin/settings.php:27 admin/settings.php:35
+#: admin/settings.php:43
 msgid "Polytranslate AI Settings"
 msgstr ""
 
@@ -193,6 +216,11 @@ msgstr ""
 msgid "Publish"
 msgstr ""
 
+#. page title
+#: admin/settings.php:44 admin/settings.php:184
+msgid "Register Strings"
+msgstr ""
+
 #: admin/advanced-tab.php:63 admin/advanced-tab.php:101
 msgid "Search"
 msgstr ""
@@ -205,7 +233,7 @@ msgstr ""
 msgid "SEO Meta Titles Translation"
 msgstr ""
 
-#: polytranslate-ai.php:126
+#: polytranslate-ai.php:128
 msgid "Settings"
 msgstr ""
 
@@ -215,6 +243,14 @@ msgstr ""
 
 #: admin/translation-tab.php:41
 msgid "Status for newly translated posts"
+msgstr ""
+
+#: includes/polylang-strings-handler.php:32
+msgid "strings"
+msgstr ""
+
+#: admin/translatable-strings-tab.php:21
+msgid "Strings to Translate"
 msgstr ""
 
 #: admin/bulk-actions.php:75
@@ -265,12 +301,16 @@ msgstr ""
 msgid "Translated Post Status"
 msgstr ""
 
+#: includes/polylang-strings-handler.php:31
+msgid "Translating"
+msgstr ""
+
 #. page title
 #: admin/settings.php:28
 msgid "Translation"
 msgstr ""
 
-#: admin/settings.php:156
+#: admin/settings.php:176
 msgid "Translation Settings"
 msgstr ""
 
@@ -309,4 +349,20 @@ msgstr ""
 
 #: admin/api-tab.php:81 admin/api-tab.php:128
 msgid "• 0.3 - Natural flow; contextual adaptation (Blog posts, narratives)"
+msgstr ""
+
+#: includes/polylang-strings-handler.php:28
+msgid "⏳ Working…"
+msgstr ""
+
+#: includes/polylang-strings-handler.php:29
+msgid "✅ Nothing to fill. Enable \"Overwrite existing\" to re-translate."
+msgstr ""
+
+#: includes/polylang-strings-handler.php:30
+msgid "❌ Error:"
+msgstr ""
+
+#: includes/polylang-strings-handler.php:26
+msgid "🤖 AI Bulk Translate"
 msgstr ""

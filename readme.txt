@@ -1,10 +1,10 @@
 === PolyTranslate AI for Polylang ===
-Contributors: almhdy, freemius
-Tags: polylang, ai translation, automatic translation, woocommerce translation, translate
+Contributors: almhdy
+Tags: polylang, ai translation, automatic translation, translation, translate
 Requires at least: 5.5
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 3.0.2
+Stable tag: 4.0.0
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -14,10 +14,9 @@ AI automatic translation for Polylang. Translate posts, pages, WooCommerce, ACF,
 
 [youtube https://www.youtube.com/watch?v=C7j_cFFcTTo]
 
-Polylang manages your multilingual website structure.
-PolyTranslate AI translates your content between languages using advanced AI translation engines.
+AI automatic translation for Polylang. Translate posts, pages, WooCommerce, ACF, SEO meta & custom fields using OpenAI, DeepL, Google or OpenRouter.
 
-With one click, you can automatically translate:
+**With one click, you can automatically translate:**
 
 - Posts and Pages
 - Custom Post Types
@@ -194,6 +193,11 @@ Premium version supports Elementor fully. Gutenberg works out of the box. Other 
 4. Bulk Translation.
 
 == Changelog ==
+
+= 4.0.0 =
+* 🚀 **NEW**: Automatic translation for polylang strings
+* 🚀 **NEW**: Option to register strings to polylang
+* ⚡ **IMPROVED**: Link target translation functionality
 
 = 3.0.2 =
 * 🔧 **FIXED**: Translation of content containing special characters

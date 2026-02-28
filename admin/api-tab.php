@@ -16,7 +16,7 @@ function polytranslate_ai_api_page()
 ?>
 
   <form method="post" action="options.php" class="polytranslate-ai-settings-form">
-    <?php settings_fields('polytranslate_ai_api'); ?>
+    <?php settings_fields('polytranslate_ai_api_options'); ?>
     <?php settings_errors(); ?>
 
     <table class="form-table" id="polytranslate_ai_api_form_table">

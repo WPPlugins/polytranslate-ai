@@ -2,134 +2,22 @@
 if (!defined('ABSPATH')) exit;
 
 /**
- * AI Connection - v5.0 JSON Array Format
- * 
+ * Main translation function - accepts array of texts
  * Handles translation requests using clean JSON array format
  * Works with AI APIs (JSON mode) and traditional APIs (batch endpoints)
- * 
- * @version 5.0.0 - Universal API Compatible
- */
-
-/**
- * Main translation function - accepts array of texts
- * 
  * @param array|string $content Array of texts or single string (backward compat)
- * @param string $langSlug Target language code
+ * @param string $targetLang Target language code
  * @param string $sourceLang Source language code
  * @return array|string Array of translations or single string
  */
-function ptai_call_translation_ai($content, $langSlug, $sourceLang)
-{
-  $langMap = [
-    'af' => 'Afrikaans',
-    'am' => 'Amharic',
-    'ar' => 'Arabic',
-    'az' => 'Azerbaijani',
-    'be' => 'Belarusian',
-    'bg' => 'Bulgarian',
-    'bn' => 'Bengali',
-    'bs' => 'Bosnian',
-    'ca' => 'Catalan',
-    'ceb' => 'Cebuano',
-    'cs' => 'Czech',
-    'cy' => 'Welsh',
-    'da' => 'Danish',
-    'de' => 'German',
-    'el' => 'Greek',
-    'en' => 'English',
-    'eo' => 'Esperanto',
-    'es' => 'Spanish',
-    'et' => 'Estonian',
-    'eu' => 'Basque',
-    'fa' => 'Persian',
-    'fi' => 'Finnish',
-    'fr' => 'French',
-    'fy' => 'Frisian',
-    'ga' => 'Irish',
-    'gd' => 'Scots Gaelic',
-    'gl' => 'Galician',
-    'gu' => 'Gujarati',
-    'ha' => 'Hausa',
-    'haw' => 'Hawaiian',
-    'he' => 'Hebrew',
-    'hi' => 'Hindi',
-    'hmn' => 'Hmong',
-    'hr' => 'Croatian',
-    'ht' => 'Haitian Creole',
-    'hu' => 'Hungarian',
-    'hy' => 'Armenian',
-    'id' => 'Indonesian',
-    'ig' => 'Igbo',
-    'is' => 'Icelandic',
-    'it' => 'Italian',
-    'ja' => 'Japanese',
-    'jv' => 'Javanese',
-    'ka' => 'Georgian',
-    'kk' => 'Kazakh',
-    'km' => 'Khmer',
-    'kn' => 'Kannada',
-    'ko' => 'Korean',
-    'ku' => 'Kurdish',
-    'ky' => 'Kyrgyz',
-    'la' => 'Latin',
-    'lb' => 'Luxembourgish',
-    'lo' => 'Lao',
-    'lt' => 'Lithuanian',
-    'lv' => 'Latvian',
-    'mg' => 'Malagasy',
-    'mi' => 'Maori',
-    'mk' => 'Macedonian',
-    'ml' => 'Malayalam',
-    'mn' => 'Mongolian',
-    'mr' => 'Marathi',
-    'ms' => 'Malay',
-    'mt' => 'Maltese',
-    'my' => 'Burmese',
-    'ne' => 'Nepali',
-    'nl' => 'Dutch',
-    'no' => 'Norwegian',
-    'ny' => 'Chichewa',
-    'pa' => 'Punjabi',
-    'pl' => 'Polish',
-    'ps' => 'Pashto',
-    'pt' => 'Portuguese',
-    'ro' => 'Romanian',
-    'ru' => 'Russian',
-    'rw' => 'Kinyarwanda',
-    'sd' => 'Sindhi',
-    'si' => 'Sinhala',
-    'sk' => 'Slovak',
-    'sl' => 'Slovenian',
-    'sm' => 'Samoan',
-    'sn' => 'Shona',
-    'so' => 'Somali',
-    'sq' => 'Albanian',
-    'sr' => 'Serbian',
-    'st' => 'Sesotho',
-    'su' => 'Sundanese',
-    'sv' => 'Swedish',
-    'sw' => 'Swahili',
-    'ta' => 'Tamil',
-    'te' => 'Telugu',
-    'tg' => 'Tajik',
-    'th' => 'Thai',
-    'tk' => 'Turkmen',
-    'tl' => 'Tagalog',
-    'tr' => 'Turkish',
-    'tt' => 'Tatar',
-    'ug' => 'Uyghur',
-    'uk' => 'Ukrainian',
-    'ur' => 'Urdu',
-    'uz' => 'Uzbek',
-    'vi' => 'Vietnamese',
-    'xh' => 'Xhosa',
-    'yi' => 'Yiddish',
-    'yo' => 'Yoruba',
-    'zh' => 'Chinese',
-    'zu' => 'Zulu',
-  ];
 
-  $langName = $langMap[$langSlug] ?? $langSlug;
+require_once PTAI_INCLUDES_DIR . 'lang-map.php';
+
+function ptai_call_translation_ai($content, $targetLang, $sourceLang = '')
+{
+  // Map language codes to names for AI prompts
+  $langMap = ptai_get_lang_map();
+  $langName = $langMap[$targetLang] ?? $targetLang;
   $defaultLang = $langMap[$sourceLang] ?? $sourceLang;
 
   // Get settings from database
@@ -147,7 +35,7 @@ function ptai_call_translation_ai($content, $langSlug, $sourceLang)
       if (empty($apiKey)) {
         return ['success' => false, 'error' => 'Please configure your OpenRouter AI API key'];
       }
-      $result = ptai_call_openrouter_batch($apiKey, $model, $texts, $langName, $defaultLang, $temperature);
+      $result = ptai_call_openrouter_batch($apiKey, $model, $texts, $langName, $defaultLang, $temperature, $sourceLang);
       break;
 
     case 'OpenAI':
@@ -157,7 +45,7 @@ function ptai_call_translation_ai($content, $langSlug, $sourceLang)
       if (empty($apiKey)) {
         return ['success' => false, 'error' => 'Please configure your OpenAI AI API key'];
       }
-      $result = ptai_call_openai_batch($apiKey, $model, $texts, $langName, $defaultLang, $temperature);
+      $result = ptai_call_openai_batch($apiKey, $model, $texts, $langName, $defaultLang, $temperature, $sourceLang);
       break;
 
     case 'DeepL':
@@ -165,7 +53,7 @@ function ptai_call_translation_ai($content, $langSlug, $sourceLang)
       if (empty($apiKey)) {
         return ['success' => false, 'error' => 'Please configure your DeepL AI API key'];
       }
-      $result = ptai_call_deepl_batch($apiKey, $texts, $langSlug, $sourceLang);
+      $result = ptai_call_deepl_batch($apiKey, $texts, $targetLang, $sourceLang);
       break;
 
     case 'Google':
@@ -173,7 +61,7 @@ function ptai_call_translation_ai($content, $langSlug, $sourceLang)
       if (empty($apiKey)) {
         return ['success' => false, 'error' => 'Please configure your Google AI API key'];
       }
-      $result = ptai_call_google_translate_batch($apiKey, $texts, $langSlug, $sourceLang);
+      $result = ptai_call_google_translate_batch($apiKey, $texts, $targetLang, $sourceLang);
       break;
 
     default:
@@ -195,8 +83,10 @@ function ptai_call_translation_ai($content, $langSlug, $sourceLang)
  * @param string $langName Target language name
  * @return string The formatted system prompt
  */
-function ptai_get_translation_system_prompt($defaultLang, $langName)
+function ptai_get_translation_system_prompt($defaultLang, $langName, $sourceLang)
 {
+  $defaultLang = (!empty($sourceLang)) ? 'from '. $defaultLang : '';
+
   return sprintf(
     'You are a professional translator. You MUST respond with ONLY valid JSON - nothing else.
 
@@ -207,15 +97,16 @@ You MUST return a JSON object with exactly this structure:
 }
 
 TRANSLATION RULES:
-1. Translate each input text from %s to %s
+1. Translate each input text %s to %s
 2. Return translations in the exact same order as inputs
 3. Preserve ALL HTML tags, attributes, and structure - only translate visible text
 4. Do not translate HTML attributes like alt, title, aria-label, etc. - keep them unchanged
-5. Preserve WordPress shortcodes like [shortcode], [/shortcode], [shortcode attr="value"] unchanged
-6. Do NOT add any text outside the JSON object - no markdown, no explanations
-7. NEVER wrap the response in code blocks (no ```json markers)
-8. Ensure the array has exactly the same number of elements as the input
-9. Return ONLY the JSON object, nothing else
+5. Do not translate placeholders like %%title%%, %%%%title%%%% and similar placeholders - keep them unchanged
+6. Preserve WordPress shortcodes like [shortcode], [/shortcode], [shortcode attr="value"] unchanged
+7. Do NOT add any text outside the JSON object - no markdown, no explanations
+8. NEVER wrap the response in code blocks (no ```json markers)
+9. Ensure the array has exactly the same number of elements as the input
+10. Return ONLY the JSON object, nothing else
 
 CRITICAL: Your response must be valid JSON that can be parsed. Test it before responding.
 
@@ -230,12 +121,12 @@ Output: {"translations": ["Bonjour", "<p>Monde</p>", "[gallery]"]}',
 /**
  * OpenRouter API - Batch translation with JSON mode
  */
-function ptai_call_openrouter_batch($apiKey, $model, $texts, $langName, $defaultLang, $temperature = 0.1)
+function ptai_call_openrouter_batch($apiKey, $model, $texts, $langName, $defaultLang, $temperature = 0.1, $sourceLang = '')
 {
 
   // phpcs:disable WordPress.PHP.DevelopmentFunctions
 
-  $systemPrompt = ptai_get_translation_system_prompt($defaultLang, $langName);
+  $systemPrompt = ptai_get_translation_system_prompt($defaultLang, $langName, $sourceLang);
 
   $userContent = json_encode(array_values($texts), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 
@@ -340,9 +231,9 @@ function ptai_call_openrouter_batch($apiKey, $model, $texts, $langName, $default
 /**
  * OpenAI API - Batch translation with JSON mode
  */
-function ptai_call_openai_batch($apiKey, $model, $texts, $langName, $defaultLang, $temperature = 0.1)
+function ptai_call_openai_batch($apiKey, $model, $texts, $langName, $defaultLang, $temperature = 0.1, $sourceLang = '')
 {
-  $systemPrompt = ptai_get_translation_system_prompt($defaultLang, $langName);
+  $systemPrompt = ptai_get_translation_system_prompt($defaultLang, $langName, $sourceLang);
 
   $userContent = json_encode(array_values($texts), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 
@@ -446,7 +337,7 @@ function ptai_call_openai_batch($apiKey, $model, $texts, $langName, $defaultLang
  * DeepL API - Batch translation
  * DeepL supports multiple texts in a single request
  */
-function ptai_call_deepl_batch($apiKey, $texts, $langSlug, $sourceLang = '')
+function ptai_call_deepl_batch($apiKey, $texts, $targetLang, $sourceLang = '')
 {
   // Determine which endpoint to use based on the API key suffix
   $apiUrl = 'https://api.deepl.com/v2/translate';
@@ -457,7 +348,7 @@ function ptai_call_deepl_batch($apiKey, $texts, $langSlug, $sourceLang = '')
   // Build request body with multiple texts
   $body = [
     'text' => array_values($texts),
-    'target_lang' => strtoupper($langSlug),
+    'target_lang' => strtoupper($targetLang),
     'tag_handling' => 'html',
     'tag_handling_version' => 'v2',
     'preserve_formatting' => true,
@@ -500,14 +391,14 @@ function ptai_call_deepl_batch($apiKey, $texts, $langSlug, $sourceLang = '')
  * Google Translate API - Batch translation
  * Google supports multiple texts in a single request
  */
-function ptai_call_google_translate_batch($apiKey, $texts, $langSlug, $sourceLang)
+function ptai_call_google_translate_batch($apiKey, $texts, $targetLang, $sourceLang)
 {
   $url = 'https://translation.googleapis.com/language/translate/v2?key=' . urlencode($apiKey);
 
   // Build request with multiple texts
   $body = [
     'q' => array_values($texts),
-    'target' => strtolower($langSlug),
+    'target' => strtolower($targetLang),
     'format' => 'html',
   ];
 
