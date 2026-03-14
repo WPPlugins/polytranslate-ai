@@ -1,10 +1,10 @@
 === PolyTranslate AI for Polylang ===
-Contributors: almhdy
+Contributors: almhdy, freemius
 Tags: polylang, ai translation, automatic translation, translation, translate
-Requires at least: 5.5
+Requires at least: 6.2
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 4.0.0
+Stable tag: 4.1.0
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -193,6 +193,13 @@ Premium version supports Elementor fully. Gutenberg works out of the box. Other 
 4. Bulk Translation.
 
 == Changelog ==
+
+= 4.1.0 =
+🔧 **FIXED**: Nested array translation in block attributes
+🔧 **FIXED**: JSON code handling in block attributes
+🔧 **FIXED**: Duplicate space in Google API calls
+🔧 **FIXED**: Redundant translations between block attributes and HTML blocks
+⚡ **IMPROVED**: Enhanced styling and performance
 
 = 4.0.0 =
 * 🚀 **NEW**: Automatic translation for polylang strings

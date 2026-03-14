@@ -2,21 +2,59 @@
 if (!defined('ABSPATH')) exit;
 
 /**
- * WordPress Content Translation - v6.1 Block Attributes Support
- * 
+ * WordPress Content Translation - v6.3 Block Attributes Support
+ *
  * Splits content at block-level boundaries only.
  * Inline HTML tags (<a>, <strong>, <em>, etc.) stay inside text segments
  * so the API handles them natively with format=html / tag_handling=html.
- * 
+ *
  * NEW: Translates block attributes from WordPress block comments
  * - Uses a generic list of translatable attribute names
  * - Works with any block type (core + third-party like Spectra/UAGB)
  * - No per-block registry needed
- * 
- * @version 6.1.0 - Block Attributes Support
+ *
+ * CHANGES v6.3:
+ * - Replaced ptai_unescape_json_unicode() with ptai_json_encode_block_attrs()
+ *   which decodes ALL \uXXXX sequences universally via preg_replace_callback,
+ *   so block comments always store real HTML regardless of what PHP escapes.
+ * - Removed redundant decode on input: json_decode() already returns clean
+ *   HTML strings, so no pre-processing needed before sending to the API.
+ * - Deduplicate attribute strings before API call — identical strings
+ *   (same text in multiple blocks) are sent only once, then mapped back.
+ * - Step 1 main loop now skips segments already synced by Step 0's
+ *   str_replace innerHTML pass — prevents double-translation of content
+ *   that matches a translated block attribute value.
+ *
+ * @version 6.3.0 - Universal JSON encode + deduplication + skip already-translated
  */
 
 require_once PTAI_INCLUDES_DIR . 'gutenberg-translatable-attributes.php';
+
+/**
+ * JSON-encode block attributes and restore ALL \uXXXX escape sequences
+ * back to their real UTF-8 characters.
+ *
+ * PHP's json_encode() escapes certain characters (<, >, &, ', and others)
+ * to \uXXXX sequences by default, even with JSON_UNESCAPED_UNICODE.
+ * Rather than hardcoding which characters to restore, we decode every
+ * \uXXXX sequence universally — so block comments always contain clean,
+ * readable HTML regardless of what PHP chose to escape.
+ *
+ * @param array $attributes The decoded attributes array to encode.
+ * @return string Clean JSON string with all \uXXXX sequences decoded to UTF-8.
+ */
+function ptai_json_encode_block_attrs(array $attributes): string
+{
+    $json = json_encode($attributes, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+
+    // Decode ALL \uXXXX sequences universally — not just the known four.
+    // This handles any character PHP decides to escape now or in future versions.
+    return preg_replace_callback(
+        '/\\\\u([0-9a-fA-F]{4})/',
+        fn($m) => mb_convert_encoding(pack('H*', $m[1]), 'UTF-8', 'UCS-2BE'),
+        $json
+    );
+}
 
 // phpcs:disable WordPress.PHP.DevelopmentFunctions
 function ptai_translate_content($content, $target_lang, $source_lang = '')
@@ -25,7 +63,7 @@ function ptai_translate_content($content, $target_lang, $source_lang = '')
     $log = function ($msg, $data = null) {
         if (!defined('WP_DEBUG') || !WP_DEBUG)
             return;
-        $prefix = '[PTAI v6.1] ';
+        $prefix = '[PTAI v6.3] ';
         if ($data !== null) {
             $msg .= ' ' . (is_array($data) || is_object($data) ? print_r($data, true) : $data);
         }
@@ -71,7 +109,7 @@ function ptai_translate_content($content, $target_lang, $source_lang = '')
     }
 
     $log('API: ' . $api_engine . ' | Batch: ' . $MAX_BATCH_SIZE . ' | Chars: ' . $MAX_CHARS);
-    $log('TRANSLATION START (v6.1 - Block-Level Split + Block Attributes)');
+    $log('TRANSLATION START (v6.3 - Block-Level Split + Block Attributes)');
     $log('Target: ' . $target_lang . ' | Source: ' . ($source_lang ?: 'auto'));
     $log('Input size: ' . strlen($content) . ' bytes');
 
@@ -83,11 +121,22 @@ function ptai_translate_content($content, $target_lang, $source_lang = '')
     // ──────────────────────────────────────────────────────────
     // STEP 0: TRANSLATE BLOCK ATTRIBUTES FIRST
     // Process block comments (<!-- wp:block {"attr":"value"} -->)
+    // Returns translated_strings map so Step 1 can skip already-synced segments
     // ──────────────────────────────────────────────────────────
 
     $log('STEP 0: Translating block attributes...');
-    $content = ptai_translate_block_attributes($content, $target_lang, $source_lang, $log);
+    $block_result = ptai_translate_block_attributes($content, $target_lang, $source_lang, $log);
+    $content = $block_result['content'];
+    $translated_attribute_strings = $block_result['translated_strings'];
     $log('Block attributes translation complete');
+
+    // Build a set of values that were already injected into innerHTML by
+    // Step 0's str_replace sync pass. The main loop will skip these segments
+    // to avoid sending them to the API a second time.
+    // Keys = trimmed translated text => true (array_flip gives O(1) lookup)
+    $already_translated_values = !empty($translated_attribute_strings)
+        ? array_flip(array_map('trim', $translated_attribute_strings))
+        : [];
 
     // ──────────────────────────────────────────────────────────
     // STEP 1: BUILD STRUCTURE MAP (BLOCK-LEVEL SPLIT)
@@ -164,40 +213,51 @@ function ptai_translate_content($content, $target_lang, $source_lang = '')
 
         if ($is_delimiter) {
             $structure[] = array('type' => 'markup', 'content' => $segment);
-        } else {
-            // Check for translatable text OUTSIDE of inline HTML tags
-            // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags
-            $text_only = strip_tags($segment);
-            $trimmed = trim($text_only);
-            $has_letters = preg_match('/\p{L}/u', $trimmed);
-
-            if (!$has_letters || $trimmed === '' || mb_strlen($trimmed) < $SKIP_THRESHOLD) {
-                $structure[] = array('type' => 'whitespace', 'content' => $segment);
-                continue;
-            }
-
-            $text_index = count($text_segments);
-            $structure_index = count($structure);
-
-            // Capture leading/trailing whitespace
-            $seg_leading = '';
-            $seg_trailing = '';
-            if (preg_match('/^(\s+)/s', $segment, $wm))
-                $seg_leading = $wm[1];
-            if (preg_match('/(\s+)$/s', $segment, $wm))
-                $seg_trailing = $wm[1];
-
-            $structure[] = array(
-                'type' => 'text',
-                'content' => $segment,
-                'text_index' => $text_index,
-                'leading_ws' => $seg_leading,
-                'trailing_ws' => $seg_trailing,
-            );
-
-            $text_segments[] = trim($segment);
-            $text_segment_indices[] = $structure_index;
+            continue;
         }
+
+        // Check for translatable text OUTSIDE of inline HTML tags
+        // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags
+        $text_only = strip_tags($segment);
+        $trimmed = trim($text_only);
+        $has_letters = preg_match('/\p{L}/u', $trimmed);
+
+        if (!$has_letters || $trimmed === '' || mb_strlen($trimmed) < $SKIP_THRESHOLD) {
+            $structure[] = array('type' => 'whitespace', 'content' => $segment);
+            continue;
+        }
+
+        // ── Skip segments already synced by Step 0 innerHTML pass ──────────
+        // Step 0's str_replace already put the translated value into this
+        // segment. Sending it again would cause a double-translation.
+        if (isset($already_translated_values[trim($segment)])) {
+            $structure[] = array('type' => 'whitespace', 'content' => $segment);
+            $log('  Skipping already-translated segment: ' . mb_substr(trim($segment), 0, 60));
+            continue;
+        }
+        // ───────────────────────────────────────────────────────────────────
+
+        $text_index = count($text_segments);
+        $structure_index = count($structure);
+
+        // Capture leading/trailing whitespace
+        $seg_leading = '';
+        $seg_trailing = '';
+        if (preg_match('/^(\s+)/s', $segment, $wm))
+            $seg_leading = $wm[1];
+        if (preg_match('/(\s+)$/s', $segment, $wm))
+            $seg_trailing = $wm[1];
+
+        $structure[] = array(
+            'type' => 'text',
+            'content' => $segment,
+            'text_index' => $text_index,
+            'leading_ws' => $seg_leading,
+            'trailing_ws' => $seg_trailing,
+        );
+
+        $text_segments[] = trim($segment);
+        $text_segment_indices[] = $structure_index;
     }
 
     $text_count = count($text_segments);
@@ -380,27 +440,183 @@ function ptai_translate_content($content, $target_lang, $source_lang = '')
 }
 
 /**
- * Extract translatable strings from WordPress block attributes.
- * 
- * @param string $block_comment The block comment (<!-- wp:block {...} -->)
- * @return array Array with 'attributes_json' and 'translatables' (key => value pairs)
+ * Recursively extract translatable strings from nested attributes.
+ *
+ * @param array  $data                The attributes array (can be nested)
+ * @param array  $translatable_lookup Lookup array for translatable names (lowercase => true)
+ * @param array  $translatable_names  Original list of translatable names for suffix matching
+ * @param string $prefix              Key path prefix for nested keys (e.g., "attrs.items.0")
+ * @return array Flat array of ['path' => 'key.path', 'value' => 'string', 'key' => 'original_key']
  */
-function ptai_extract_block_attribute_strings($block_comment)
+function ptai_extract_nested_translatables($data, $translatable_lookup, $translatable_names, $prefix = '')
 {
-    // Match block name and attributes JSON
-    // Format: <!-- wp:block-name {"attr":"value"} --> or <!-- wp:block-name -->
-    if (!preg_match('/<!--\s*wp:([a-zA-Z0-9\-\/]+)\s*(\{.*?\})?\s*\/?-->/', $block_comment, $matches)) {
+    $results = array();
+
+    if (!is_array($data)) {
+        return $results;
+    }
+
+    foreach ($data as $key => $value) {
+        // Build the path for this key
+        $path = ($prefix !== '') ? $prefix . '.' . $key : (string) $key;
+
+        if (is_array($value)) {
+            // Recursively process arrays/objects
+            $nested_results = ptai_extract_nested_translatables($value, $translatable_lookup, $translatable_names, $path);
+            $results = array_merge($results, $nested_results);
+        } elseif (is_string($value) && trim($value) !== '') {
+            // Check if this key is translatable
+            $key_lower = strtolower($key);
+            $is_translatable = isset($translatable_lookup[$key_lower]);
+
+            // Also check for partial matches (e.g., "title" matches "hero_title")
+            if (!$is_translatable) {
+                foreach ($translatable_names as $tname) {
+                    // Check if key ends with translatable name
+                    if (strlen($key) > strlen($tname)) {
+                        $suffix = substr($key, -strlen($tname));
+                        if (
+                            strtolower($suffix) === strtolower($tname) &&
+                            (substr($key, -strlen($tname) - 1, 1) === '_' || substr($key, -strlen($tname) - 1, 1) === '-')
+                        ) {
+                            $is_translatable = true;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            if ($is_translatable) {
+                // Skip if it looks like HTML with only non-text content (SVG, etc.)
+                if (preg_match('/^<(svg|script|style|img|video|audio|iframe)/i', trim($value))) {
+                    continue;
+                }
+
+                // Skip if it's only whitespace or special characters
+                if (!preg_match('/\p{L}/u', $value)) {
+                    continue;
+                }
+
+                $results[] = array(
+                    'path' => $path,
+                    'value' => $value,
+                    'key' => $key,
+                );
+            }
+        }
+    }
+
+    return $results;
+}
+
+/**
+ * Set a value in a nested array using dot notation path.
+ *
+ * @param array  $data   The array to modify (by reference)
+ * @param string $path   Dot notation path (e.g., "attrs.items.0.text")
+ * @param mixed  $value  The value to set
+ */
+function ptai_set_nested_value(&$data, $path, $value)
+{
+    $keys = explode('.', $path);
+    $current = &$data;
+
+    foreach ($keys as $key) {
+        if (is_array($current)) {
+            if (!isset($current[$key])) {
+                $current[$key] = array();
+            }
+            $current = &$current[$key];
+        }
+    }
+
+    $current = $value;
+}
+
+/**
+ * Extract complete JSON from block comment using brace counting.
+ *
+ * @param string $block_comment The block comment string
+ * @return array|null Array with 'block_name' and 'attributes_json' or null
+ */
+function ptai_extract_block_json($block_comment)
+{
+    // Find the start of JSON
+    $json_start = strpos($block_comment, '{');
+    if ($json_start === false) {
+        // No JSON, just extract block name
+        if (preg_match('/<!--\s*wp:([a-zA-Z0-9\-\/]+)/', $block_comment, $matches)) {
+            return array(
+                'block_name' => $matches[1],
+                'attributes_json' => null,
+                'json_start' => -1,
+                'json_end' => -1,
+            );
+        }
         return null;
     }
 
-    $block_name = $matches[1];
-    $attributes_json = isset($matches[2]) ? $matches[2] : null;
+    // Count braces to find the complete JSON
+    $brace_count = 0;
+    $json_end = $json_start;
+    $len = strlen($block_comment);
+
+    for ($i = $json_start; $i < $len; $i++) {
+        $char = $block_comment[$i];
+        if ($char === '{') {
+            $brace_count++;
+        } elseif ($char === '}') {
+            $brace_count--;
+            if ($brace_count === 0) {
+                $json_end = $i;
+                break;
+            }
+        }
+    }
+
+    if ($brace_count !== 0) {
+        return null; // Unbalanced braces
+    }
+
+    // Extract block name
+    if (!preg_match('/<!--\s*wp:([a-zA-Z0-9\-\/]+)/', $block_comment, $matches)) {
+        return null;
+    }
+
+    $attributes_json = substr($block_comment, $json_start, $json_end - $json_start + 1);
+
+    return array(
+        'block_name' => $matches[1],
+        'attributes_json' => $attributes_json,
+        'json_start' => $json_start,
+        'json_end' => $json_end,
+    );
+}
+
+/**
+ * Extract translatable strings from WordPress block attributes (including nested).
+ *
+ * @param string $block_comment The block comment (<!-- wp:block {...} -->)
+ * @return array|null Array with 'block_name', 'attributes_json', and 'translatables' (array with path, value, key)
+ */
+function ptai_extract_block_attribute_strings($block_comment)
+{
+    $extracted = ptai_extract_block_json($block_comment);
+    if ($extracted === null) {
+        return null;
+    }
+
+    $block_name = $extracted['block_name'];
+    $attributes_json = $extracted['attributes_json'];
 
     if (empty($attributes_json)) {
         return null;
     }
 
-    // Decode JSON
+    // Decode JSON — php's json_decode() automatically converts ALL \uXXXX
+    // sequences back to real UTF-8 characters (including <, >, & and any
+    // other escaped char), so values extracted here are already clean HTML
+    // ready to be sent directly to the translation API.
     $attributes = json_decode($attributes_json, true);
     if (json_last_error() !== JSON_ERROR_NONE || !is_array($attributes)) {
         return null;
@@ -415,48 +631,8 @@ function ptai_extract_block_attribute_strings($block_comment)
         $translatable_lookup[strtolower($name)] = true;
     }
 
-    // Find translatable attributes
-    $translatables = array();
-
-    foreach ($attributes as $key => $value) {
-        // Check if this attribute name is in our translatable list
-        $key_lower = strtolower($key);
-
-        // Direct match
-        $is_translatable = isset($translatable_lookup[$key_lower]);
-
-        // Also check for partial matches (e.g., "title" matches "hero_title")
-        if (!$is_translatable) {
-            foreach ($translatable_names as $tname) {
-                // Check if key ends with translatable name (e.g., "hero_title" ends with "title")
-                if (strlen($key) > strlen($tname)) {
-                    $suffix = substr($key, -strlen($tname));
-                    if (
-                        strtolower($suffix) === strtolower($tname) &&
-                        (substr($key, -strlen($tname) - 1, 1) === '_' || substr($key, -strlen($tname) - 1, 1) === '-')
-                    ) {
-                        $is_translatable = true;
-                        break;
-                    }
-                }
-            }
-        }
-
-        // Check if value is a translatable string
-        if ($is_translatable && is_string($value) && trim($value) !== '') {
-            // Skip if it looks like HTML with only non-text content (SVG, etc.)
-            if (preg_match('/^<(svg|script|style|img|video|audio|iframe)/i', trim($value))) {
-                continue;
-            }
-
-            // Skip if it's only whitespace or special characters
-            if (!preg_match('/\p{L}/u', $value)) {
-                continue;
-            }
-
-            $translatables[$key] = $value;
-        }
-    }
+    // Find translatable attributes (including nested)
+    $translatables = ptai_extract_nested_translatables($attributes, $translatable_lookup, $translatable_names);
 
     if (empty($translatables)) {
         return null;
@@ -466,96 +642,71 @@ function ptai_extract_block_attribute_strings($block_comment)
         'block_name' => $block_name,
         'attributes_json' => $attributes_json,
         'translatables' => $translatables,
+        'json_start' => $extracted['json_start'],
+        'json_end' => $extracted['json_end'],
     );
 }
 
 /**
- * Replace translated strings back into block attributes JSON.
- * 
- * @param string $original_json Original JSON string from block comment
- * @param array $translations Key => translated value pairs
- * @return string Updated JSON string
- */
-function ptai_replace_block_attribute_translations($original_json, $translations)
-{
-    // We need to carefully replace values in the JSON string
-    // to preserve formatting and avoid breaking the structure
-
-    $updated_json = $original_json;
-
-    foreach ($translations as $key => $translated_value) {
-        // Build pattern to match "key":"value" or "key": "value"
-        // We need to escape special regex characters in the original JSON value
-        // Instead, we'll use a different approach: decode, modify, re-encode
-
-        // Actually, let's decode and re-encode for safety
-    }
-
-    // Decode original
-    $attributes = json_decode($original_json, true);
-    if (json_last_error() !== JSON_ERROR_NONE) {
-        return $original_json; // Return original on error
-    }
-
-    // Update with translations
-    foreach ($translations as $key => $translated_value) {
-        if (isset($attributes[$key])) {
-            $attributes[$key] = $translated_value;
-        }
-    }
-
-    // Re-encode with same formatting style (no pretty print to match original)
-    $new_json = json_encode($attributes, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-
-    return $new_json;
-}
-
-/**
  * Process and translate block attributes in content.
- * 
- * @param string $content The content with block comments
- * @param string $target_lang Target language
- * @param string $source_lang Source language (optional)
- * @param callable $log Logging function
- * @return string Content with translated block attributes
+ *
+ * @param string   $content     The content with block comments
+ * @param string   $target_lang Target language
+ * @param string   $source_lang Source language (optional)
+ * @param callable $log         Logging function
+ * @return array Array with 'content' and 'translated_strings' (for deduplication)
  */
 function ptai_translate_block_attributes($content, $target_lang, $source_lang, $log)
 {
-    // Find all block opening comments with attributes
-    // Format: <!-- wp:block-name {...} -->
-    $pattern = '/<!--\s*wp:([a-zA-Z0-9\-\/]+)\s*(\{.*?\})?\s*\/?-->/s';
+    // Find all block opening comments using a pattern that captures the whole comment
+    // We'll extract JSON using brace counting instead of regex
+    $pattern = '/<!--\s*wp:[a-zA-Z0-9\-\/]+.*?-->/s';
 
-    if (!preg_match_all($pattern, $content, $matches, PREG_SET_ORDER)) {
-        $log('No block attributes found to translate');
-        return $content;
+    if (!preg_match_all($pattern, $content, $matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
+        $log('No block comments found');
+        return array('content' => $content, 'translated_strings' => array());
     }
 
-    $log('Found ' . count($matches) . ' block comments with attributes');
+    $log('Found ' . count($matches) . ' block comments');
 
     // Collect all translatable attribute strings
     $all_translatables = array();
-    $block_map = array(); // Maps translation index to block comment position
+    $block_map = array(); // Maps translation index to block comment info
+    $translated_strings = array(); // For deduplication: original => translated
 
     foreach ($matches as $match_index => $match) {
-        $full_match = $match[0];
-        $block_name = $match[1];
-        $attributes_json = isset($match[2]) ? $match[2] : '';
+        $full_match = $match[0][0];
+        $offset = $match[0][1];
 
         $result = ptai_extract_block_attribute_strings($full_match);
 
         if ($result && !empty($result['translatables'])) {
-            $log("Block '{$block_name}' has translatable attributes: " . implode(', ', array_keys($result['translatables'])));
+            $block_name = $result['block_name'];
+            $attr_keys = array_map(function ($t) {
+                return $t['key'];
+            }, $result['translatables']);
+            $log("Block '{$block_name}' has translatable attributes: " . implode(', ', array_unique($attr_keys)));
 
-            foreach ($result['translatables'] as $attr_key => $attr_value) {
+            foreach ($result['translatables'] as $translatable) {
                 $text_index = count($all_translatables);
-                $all_translatables[] = $attr_value;
+
+                // json_decode() already returns fully decoded UTF-8 strings —
+                // all \uXXXX sequences (including <, >, &) are converted to
+                // real characters, so we send clean HTML to the API as-is.
+                $clean_value = $translatable['value'];
+
+                $all_translatables[] = $clean_value;
                 $block_map[$text_index] = array(
-                    'full_match' => $full_match,
-                    'block_name' => $block_name,
-                    'attributes_json' => $attributes_json,
-                    'attr_key' => $attr_key,
-                    'attr_value' => $attr_value,
-                    'match_index' => $match_index,
+                    'full_match'      => $full_match,
+                    'offset'          => $offset,
+                    'block_name'      => $block_name,
+                    'attributes_json' => $result['attributes_json'],
+                    'json_start'      => $result['json_start'],
+                    'json_end'        => $result['json_end'],
+                    'path'            => $translatable['path'],
+                    'attr_key'        => $translatable['key'],
+                    'attr_value'      => $clean_value, // clean HTML, matches innerHTML exactly
+                    'match_index'     => $match_index,
                 );
             }
         }
@@ -563,35 +714,61 @@ function ptai_translate_block_attributes($content, $target_lang, $source_lang, $
 
     if (empty($all_translatables)) {
         $log('No translatable block attribute strings found');
-        return $content;
+        return array('content' => $content, 'translated_strings' => array());
     }
 
     $log('Total translatable attribute strings: ' . count($all_translatables));
 
-    // Translate all attribute strings in one batch
+    // ── DEDUPLICATION: only send unique strings to the API ─────────────────
+    // Identical strings (same text appearing in multiple blocks) are translated
+    // once and mapped back to all their original indices, cutting API cost.
+    $unique_strings = [];  // unique_index => string
+    $unique_map     = [];  // trim(string) => unique_index
+    $text_to_unique = [];  // original_index => unique_index
+
+    foreach ($all_translatables as $idx => $text) {
+        $key = trim($text);
+        if (!isset($unique_map[$key])) {
+            $unique_map[$key] = count($unique_strings);
+            $unique_strings[] = $text;
+        }
+        $text_to_unique[$idx] = $unique_map[$key];
+    }
+
+    $log('Unique attribute strings to translate: ' . count($unique_strings)
+        . ' (from ' . count($all_translatables) . ' total)');
+    // ── END DEDUPLICATION ──────────────────────────────────────────────────
+
     if (!function_exists('ptai_call_translation_ai')) {
         $log('ERROR: ptai_call_translation_ai() not found!');
-        return $content;
+        return array('content' => $content, 'translated_strings' => array());
     }
 
     $log('Translating block attribute strings...');
-    $log('Original attribute strings: ', $all_translatables);
-    $translated = ptai_call_translation_ai($all_translatables, $target_lang, $source_lang);
-    $log('Translated attribute strings: ', $translated);
-    if (empty($translated) || (is_array($translated) && isset($translated['success']) && $translated['success'] === false)) {
+    $log('Original attribute strings: ', $unique_strings);
+    $translated_unique = ptai_call_translation_ai($unique_strings, $target_lang, $source_lang);
+    $log('Translated attribute strings: ', $translated_unique);
+
+    if (empty($translated_unique) || (is_array($translated_unique) && isset($translated_unique['success']) && $translated_unique['success'] === false)) {
         $log('ERROR: Block attribute translation failed');
-        return $content;
+        return array('content' => $content, 'translated_strings' => array());
     }
 
     // Handle API response format
-    if (isset($translated['translations'])) {
-        $translated = $translated['translations'];
-    } elseif (isset($translated['texts'])) {
-        $translated = $translated['texts'];
+    if (isset($translated_unique['translations'])) {
+        $translated_unique = $translated_unique['translations'];
+    } elseif (isset($translated_unique['texts'])) {
+        $translated_unique = $translated_unique['texts'];
     }
 
-    // Build translations map per block comment
-    $block_translations = array(); // match_index => [attr_key => translated_value]
+    // Map unique translations back to all original indices
+    $translated = [];
+    foreach ($text_to_unique as $orig_idx => $unique_idx) {
+        $translated[$orig_idx] = $translated_unique[$unique_idx] ?? $all_translatables[$orig_idx];
+    }
+
+    // Build translations map per block comment and track for innerHTML sync
+    $block_translations = array(); // match_index => [path => translated_value]
 
     foreach ($block_map as $text_index => $info) {
         if (!isset($translated[$text_index])) {
@@ -599,40 +776,49 @@ function ptai_translate_block_attributes($content, $target_lang, $source_lang, $
             continue;
         }
 
-        $match_index = $info['match_index'];
-        $attr_key = $info['attr_key'];
+        $match_index      = $info['match_index'];
+        $path             = $info['path'];
+        $original_value   = $info['attr_value'];
+        $translated_value = $translated[$text_index];
 
         if (!isset($block_translations[$match_index])) {
             $block_translations[$match_index] = array();
         }
-        $block_translations[$match_index][$attr_key] = $translated[$text_index];
+        $block_translations[$match_index][$path] = $translated_value;
+
+        // Track original => translated for innerHTML sync and Step 1 skip check.
+        // Use trimmed original as key so the lookup stays consistent.
+        $trimmed_original   = trim($original_value);
+        $trimmed_translated = is_string($translated_value) ? trim($translated_value) : $translated_value;
+        if ($trimmed_original !== '') {
+            $translated_strings[$trimmed_original] = $trimmed_translated;
+        }
     }
 
-    // Now replace in content, processing from end to start to preserve positions
-    // We need to rebuild matches with offsets
-    preg_match_all($pattern, $content, $all_matches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
+    // Group blocks by match_index for processing
+    $blocks_by_match = array();
+    foreach ($block_map as $text_index => $info) {
+        $match_index = $info['match_index'];
+        if (!isset($blocks_by_match[$match_index])) {
+            $blocks_by_match[$match_index] = $info;
+        }
+    }
 
-    // Sort by offset descending (process from end to start)
-    usort($all_matches, function ($a, $b) {
-        return $b[0][1] - $a[0][1];
+    // Build list and sort by offset descending (process from end to start)
+    // so that earlier offsets remain valid as we replace content
+    $blocks_to_process = array_values($blocks_by_match);
+    usort($blocks_to_process, function ($a, $b) {
+        return $b['offset'] - $a['offset'];
     });
 
-    foreach ($all_matches as $match) {
-        $full_match = $match[0][0];
-        $offset = $match[0][1];
-        $block_name = $match[1][0];
-        $attributes_json = isset($match[2][0]) ? $match[2][0] : '';
+    foreach ($blocks_to_process as $info) {
+        $full_match      = $info['full_match'];
+        $offset          = $info['offset'];
+        $block_name      = $info['block_name'];
+        $attributes_json = $info['attributes_json'];
+        $match_index     = $info['match_index'];
 
-        // Find if this block has translations
-        $match_index = null;
-        foreach ($block_map as $info) {
-            if ($info['full_match'] === $full_match) {
-                $match_index = $info['match_index'];
-                break;
-            }
-        }
-
-        if ($match_index === null || !isset($block_translations[$match_index])) {
+        if (!isset($block_translations[$match_index])) {
             continue;
         }
 
@@ -644,15 +830,15 @@ function ptai_translate_block_attributes($content, $target_lang, $source_lang, $
             continue;
         }
 
-        // Update attributes with translations
-        foreach ($translations as $attr_key => $translated_value) {
-            if (isset($attributes[$attr_key])) {
-                $attributes[$attr_key] = $translated_value;
-            }
+        // Update attributes with translations using dot-notation paths
+        foreach ($translations as $path => $translated_value) {
+            ptai_set_nested_value($attributes, $path, $translated_value);
         }
 
-        // Re-encode
-        $new_attributes_json = json_encode($attributes, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        // Re-encode using ptai_json_encode_block_attrs() which decodes ALL
+        // \uXXXX sequences universally, so block comments store real HTML
+        // characters (<strong> etc.) instead of unicode escape sequences.
+        $new_attributes_json = ptai_json_encode_block_attrs($attributes);
 
         // Check if self-closing
         $is_self_closing = preg_match('/\/\s*-->$/', $full_match);
@@ -661,13 +847,27 @@ function ptai_translate_block_attributes($content, $target_lang, $source_lang, $
         // Build new block comment
         $new_block_comment = '<!-- wp:' . $block_name . ' ' . $new_attributes_json . $closing;
 
-        // Replace in content
+        // Replace in content (offset-safe because we process end to start)
         $content = substr_replace($content, $new_block_comment, $offset, strlen($full_match));
 
         $log("Updated block '{$block_name}' attributes");
     }
 
-    return $content;
+    // Sync translated attribute values into innerHTML — no extra API call needed.
+    // Because attr values came from json_decode() they are clean HTML and match
+    // exactly what the block's innerHTML contains, so str_replace is safe.
+    foreach ($translated_strings as $original => $translated_val) {
+        if ($original !== $translated_val) {
+            $content = str_replace($original, $translated_val, $content);
+        }
+    }
+
+    $log('innerHTML sync applied: ' . count($translated_strings) . ' replacements');
+
+    return array(
+        'content'            => $content,
+        'translated_strings' => $translated_strings,
+    );
 }
 
 /**
@@ -677,9 +877,9 @@ function ptai_translate_block_attributes($content, $target_lang, $source_lang, $
  * preg_split breaks them apart. This function merges such segments to keep
  * inline tags intact.
  *
- * @param array  $segments    The segments from preg_split
+ * @param array  $segments          The segments from preg_split
  * @param string $delimiter_pattern Pattern used to split (to identify delimiters)
- * @param string $inline_tags Pipe-separated list of inline tag names
+ * @param string $inline_tags       Pipe-separated list of inline tag names
  * @return array Merged segments
  */
 function ptai_merge_inline_tag_segments($segments, $delimiter_pattern, $inline_tags)
@@ -706,7 +906,7 @@ function ptai_merge_inline_tag_segments($segments, $delimiter_pattern, $inline_t
         }
 
         // Check for unclosed inline tags in this segment
-        $tag_pattern = '/<(' . $inline_tags . ')\b[^>]*>/i';
+        $tag_pattern   = '/<(' . $inline_tags . ')\b[^>]*>/i';
         $close_pattern = '/<\/(' . $inline_tags . ')>/i';
 
         // Find all opening tags
@@ -735,7 +935,7 @@ function ptai_merge_inline_tag_segments($segments, $delimiter_pattern, $inline_t
             continue;
         }
 
-        // We have unclosed tags - look ahead to find where they close
+        // We have unclosed tags — look ahead to find where they close
         $merged_content = $segment;
         $j = $i + 1;
         $found_closing = false;
@@ -780,11 +980,11 @@ function ptai_merge_inline_tag_segments($segments, $delimiter_pattern, $inline_t
                     continue;
                 }
                 // Count opens and closes of this tag in this segment
-                $close_count = substr_count(strtolower($next_segment), '</' . $tag_name . '>');
-                $open_count = substr_count(strtolower($next_segment), '<' . $tag_name);
+                $close_count      = substr_count(strtolower($next_segment), '</' . $tag_name . '>');
+                $open_count       = substr_count(strtolower($next_segment), '<' . $tag_name);
                 // Check if it's self-closed with />
                 $self_close_count = substr_count($next_segment, '/>');
-                $net_opens = $open_count - $close_count - $self_close_count;
+                $net_opens        = $open_count - $close_count - $self_close_count;
                 if ($net_opens > 0) {
                     for ($k = 0; $k < $net_opens; $k++) {
                         $open_stack[] = $tag_name;

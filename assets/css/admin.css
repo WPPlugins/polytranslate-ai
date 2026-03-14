@@ -1,3 +1,9 @@
+:root {
+  --ptai-first-color: #000000;
+  --ptai-second-color: #888;
+  --ptai-table-icon-bg: #0073aa66;
+}
+
 .polytranslate-ai-loader-overlay-container {
   display: none;
   position: fixed;
@@ -21,24 +27,85 @@ form.polytranslate-ai-settings-form .description {
   vertical-align: middle;
 }
 
-span.polytranslate-ai-pro-icon
- {
-    background-color: cadetblue;
-    color: #fff;
-    font-weight: bold;
-    padding: 0 10px;
-    border-radius: 3px;
-    display: inline-block;
-    vertical-align: middle;
-    font-size: 10px;
+span.polytranslate-ai-pro-icon {
+  background-color: cadetblue;
+  color: #fff;
+  font-weight: bold;
+  padding: 0 10px;
+  border-radius: 3px;
+  display: inline-block;
+  vertical-align: middle;
+  font-size: 10px;
 }
 
 /* DataTables */
 div.dt-container .dt-search input {
   background-color: #fff;
 }
-div.dt-container select.dt-input
- {
-    padding-right: 15px;
-    background-color: #fff;
+div.dt-container select.dt-input {
+  padding-right: 15px;
+  background-color: #fff;
+}
+
+.visibility-status {
+  font-style: italic;
+  font-size: 0.9em;
+}
+
+/** Checkbox checkbox-Toggle-switch Switch */
+input.checkbox-toggle-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 36px;
+  height: 18px;
+  background: #b4b9be;
+  border-radius: 18px;
+  position: relative;
+  cursor: pointer;
+  vertical-align: middle;
+  outline: none;
+  transition: background 0.2s;
+}
+
+input.checkbox-toggle-switch::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border-radius: 50%;
+  top: 50%;
+  left: 2px;
+  transform: translateY(-50%);
+  transition: left 0.2s;
+}
+
+input.checkbox-toggle-switch:checked {
+  background: #2271b1;
+}
+
+input.checkbox-toggle-switch:checked::after {
+  left: 18px;
+}
+
+/* Table Sorter Styles */
+table.tablesorter {
+  .group-header {
+    td {
+      .group-name {
+        font-size: small;
+      }
+    } 
+    &:not(.collapsed) td {
+      i {
+        border-bottom-color: var(--ptai-table-icon-bg);
+        border-right-color: var(--ptai-table-icon-bg);
+      }
+    }
+    &.collapsed td {
+      i {
+        border-left-color: var(--ptai-table-icon-bg);
+      }
+    }
+  }
 }

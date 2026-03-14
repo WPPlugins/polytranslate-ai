@@ -17,35 +17,35 @@ function polytranslate_ai_admin_menu()
   add_submenu_page(
     'polytranslate-ai',
     __('Polytranslate AI Settings', 'polytranslate-ai'), // page title
-    __('API', 'polytranslate-ai'), // menu title
+    __('Settings', 'polytranslate-ai'), // menu title
     'manage_options',
     'polytranslate-ai',
     'polytranslate_ai_settings_page'
   );
-  add_submenu_page(
-    'polytranslate-ai',
-    __('Polytranslate AI Settings', 'polytranslate-ai'), // page title
-    __('Translation', 'polytranslate-ai'), // menu title
-    'manage_options',
-    'polytranslate-ai&tab=translation',
-    'polytranslate_ai_settings_page'
-  );
-  add_submenu_page(
-    'polytranslate-ai',
-    __('Polytranslate AI Settings', 'polytranslate-ai'), // page title
-    __('Advanced', 'polytranslate-ai'), // menu title
-    'manage_options',
-    'polytranslate-ai&tab=advanced',
-    'polytranslate_ai_settings_page'
-  );
-  add_submenu_page(
-    'polytranslate-ai',
-    __('Polytranslate AI Settings', 'polytranslate-ai'), // page title
-    __('Register Strings', 'polytranslate-ai'), // menu title
-    'manage_options',
-    'polytranslate-ai&tab=strings',
-    'polytranslate_ai_translatable_strings_settings_page'
-  );
+  // add_submenu_page(
+  //   'polytranslate-ai',
+  //   __('Polytranslate AI Settings', 'polytranslate-ai'), // page title
+  //   __('Translation', 'polytranslate-ai'), // menu title
+  //   'manage_options',
+  //   'polytranslate-ai&tab=translation',
+  //   'polytranslate_ai_settings_page'
+  // );
+  // add_submenu_page(
+  //   'polytranslate-ai',
+  //   __('Polytranslate AI Settings', 'polytranslate-ai'), // page title
+  //   __('Advanced', 'polytranslate-ai'), // menu title
+  //   'manage_options',
+  //   'polytranslate-ai&tab=advanced',
+  //   'polytranslate_ai_settings_page'
+  // );
+  // add_submenu_page(
+  //   'polytranslate-ai',
+  //   __('Polytranslate AI Settings', 'polytranslate-ai'), // page title
+  //   __('Register Strings', 'polytranslate-ai'), // menu title
+  //   'manage_options',
+  //   'polytranslate-ai&tab=strings',
+  //   'polytranslate_ai_translatable_strings_settings_page'
+  // );
 }
 
 // Register settings
@@ -133,69 +133,55 @@ function polytranslate_ai_sanitize_advanced_options($input)
 }
 
 
-// Add this function to handle admin notices
-// add_action('admin_notices', 'polytranslate_ai_admin_notices');
-
-// function polytranslate_ai_admin_notices()
-// {
-//   // Only show on our plugin pages
-//   if (!isset($_GET['page']) || $_GET['page'] !== 'polytranslate-ai') {
-//     return;
-//   }
-
-//   // Check if settings were updated
-//   if (isset($_GET['settings-updated']) && $_GET['settings-updated'] == 'true') {
-//     echo '<div class="notice notice-success is-dismissible">';
-//     echo '<p><strong>' . esc_html__('Settings saved successfully!', 'polytranslate-ai') . '</strong></p>';
-//     echo '</div>';
-//   }
-// }
-
 // Polytranslate Settings page HTML
 function polytranslate_ai_settings_page()
 {
-  // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-  if (isset($_GET['tab'])) {
-    // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-    $active_tab = sanitize_key(wp_unslash($_GET['tab']));
-  } else {
-    $active_tab = 'api'; // Default tab
-  }
-
+  settings_errors();
 ?>
-  <div class="wrap">
+  <div class="wrap" x-data="{ 
+		tab: window.location.hash.substring(1) || 'api',
+		init() {
+			// Watch for form submissions
+			this.$el.querySelectorAll('form').forEach(form => {
+				form.addEventListener('submit', () => {
+					sessionStorage.setItem('rame_active_tab', this.tab);
+				});
+			});
+			
+			// Restore tab after redirect
+			const savedTab = sessionStorage.getItem('rame_active_tab');
+			if (savedTab) {
+				this.tab = savedTab;
+				window.location.hash = savedTab;
+				sessionStorage.removeItem('rame_active_tab');
+			}
+		}
+	}">
     <h1><?php esc_html_e('Polytranslate AI', 'polytranslate-ai'); ?></h1>
 
     <h2 class="nav-tab-wrapper">
-      <a href="?page=polytranslate-ai&tab=api"
-        class="nav-tab <?php echo $active_tab === 'api' ? 'nav-tab-active' : ''; ?>">
+      <a @click="tab = 'api'" href="#api"
+        class="nav-tab" :class="{ 'nav-tab-active' : tab==='api' }">
         <?php esc_html_e('API Settings', 'polytranslate-ai'); ?>
       </a>
-      <a href="?page=polytranslate-ai&tab=translation"
-        class="nav-tab <?php echo $active_tab === 'translation' ? 'nav-tab-active' : ''; ?>">
+      <a @click="tab = 'translation'" href="#translation"
+        class="nav-tab" :class="{ 'nav-tab-active' : tab==='translation' }">
         <?php esc_html_e('Translation Settings', 'polytranslate-ai'); ?>
       </a>
-      <a href="?page=polytranslate-ai&tab=advanced"
-        class="nav-tab <?php echo $active_tab === 'advanced' ? 'nav-tab-active' : ''; ?>">
+      <a @click="tab = 'advanced'" href="#advanced"
+        class="nav-tab" :class="{ 'nav-tab-active' : tab==='advanced' }">
         <?php esc_html_e('Advanced Settings', 'polytranslate-ai'); ?>
       </a>
-      <a href="?page=polytranslate-ai&tab=strings"
-        class="nav-tab <?php echo $active_tab === 'strings' ? 'nav-tab-active' : ''; ?>">
+      <a @click="tab = 'strings'" href="#strings"
+        class="nav-tab" :class="{'nav-tab-active' : tab==='strings' }">
         <?php esc_html_e('Register Strings', 'polytranslate-ai'); ?>
       </a>
     </h2>
 
-    <?php
-    if ($active_tab === 'api') {
-      polytranslate_ai_api_page(); // Render API settings
-    } elseif ($active_tab === 'translation') {
-      polytranslate_ai_translation_settings_page(); // Render translation settings
-    } elseif ($active_tab === 'advanced') {
-      polytranslate_ai_advanced_page(); // Render advanced settings
-    } elseif ($active_tab === 'strings') {
-      polytranslate_ai_translatable_strings_page(); // Render translatable strings settings
-    }
-    ?>
+    <div :style="tab !== 'api' ? 'visibility:hidden;height:0;overflow:hidden' : ''"><?php polytranslate_ai_api_page(); ?></div>
+    <div :style="tab !== 'translation' ? 'visibility:hidden;height:0;overflow:hidden' : ''"><?php polytranslate_ai_translation_settings_page(); ?></div>
+    <div :style="tab !== 'advanced' ? 'visibility:hidden;height:0;overflow:hidden' : ''"><?php polytranslate_ai_advanced_page(); ?></div>
+    <div :style="tab !== 'strings' ? 'visibility:hidden;height:0;overflow:hidden' : ''"><?php polytranslate_ai_translatable_strings_page(); ?></div>
   </div>
 <?php
 }

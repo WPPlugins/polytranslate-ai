@@ -29,7 +29,6 @@ function polytranslate_ai_advanced_page()
     <form method="post" action="options.php" class="polytranslate-ai-advanced-form">
       <?php
       settings_fields('polytranslate_ai_advanced_options');
-      settings_errors();
       ?>
 
       <!-- Enable Show Meta Fields Translation -->
@@ -41,7 +40,7 @@ function polytranslate_ai_advanced_page()
           <td>
             <p>
               <label>
-                <input type="checkbox" id="polytranslate_ai_show_meta_fields" name="polytranslate_ai_advanced_options[show_meta_fields]" <?php checked($show_meta_fields, 1); ?> />
+                <input type="checkbox" class="checkbox-toggle-switch" id="polytranslate_ai_show_meta_fields" name="polytranslate_ai_advanced_options[show_meta_fields]" <?php checked($show_meta_fields, 1); ?> />
                 <?php esc_html_e('Show Meta Fields', 'polytranslate-ai'); ?>
               </label>
             </p>
@@ -61,13 +60,13 @@ function polytranslate_ai_advanced_page()
       <!-- Post Types Meta Fields Section -->
       <h3><?php esc_html_e('Post Type Meta Fields', 'polytranslate-ai'); ?></h3>
       <input type="search" style="max-width: fit-content;" id="polytranslate-ai-posts-meta-fields-search" data-column="all" placeholder="<?php esc_attr_e('Search', 'polytranslate-ai'); ?>">
-      <div style="max-height:400px; overflow-y:auto; border:1px solid #ccd0d4; width:fit-content; margin-bottom:20px;">
-        <table id="polytranslate-ai-posts-meta-fields-table" class="form-table wp-list-table widefat fixed striped">
+      <div style="max-height:400px; overflow-y:auto; border:1px solid #ccd0d4; width:fit-content; margin:20px 0; visibility:hidden;" class="polytranslate-ai-table-wrapper">
+        <table id="polytranslate-ai-posts-meta-fields-table" class="form-table wp-list-table widefat fixed striped" style="margin: 0;">
           <thead>
             <tr>
-              <th><?php esc_html_e('Post Type', 'polytranslate-ai'); ?></th>
+              <th class="group-text"><?php esc_html_e('Post Type', 'polytranslate-ai'); ?></th>
               <th><?php esc_html_e('Meta Field', 'polytranslate-ai'); ?></th>
-              <th><?php esc_html_e('Translatable', 'polytranslate-ai'); ?></th>
+              <th class="group-text"><?php esc_html_e('Translatable', 'polytranslate-ai'); ?></th>
             </tr>
           </thead>
           <tbody>
@@ -82,10 +81,11 @@ function polytranslate_ai_advanced_page()
                     <td><?php echo esc_html($post_type_obj->name); ?></th>
                     <td><?php echo esc_html($key); ?></td>
                     <td>
-                      <input type="checkbox"
+                      <input type="checkbox" class="checkbox-toggle-switch"
                         name="polytranslate_ai_advanced_options[translatable_meta_post_types][<?php echo esc_attr($post_type_obj->name); ?>][]"
                         value="<?php echo esc_attr($key); ?>"
                         <?php checked($is_translatable, true); ?>>
+                      <span class="visibility-status"></span>
                     </td>
                   </tr>
             <?php endforeach;
@@ -99,13 +99,13 @@ function polytranslate_ai_advanced_page()
       <!-- Taxonomies Meta Fields Section -->
       <h3><?php esc_html_e('Taxonomy Meta Fields', 'polytranslate-ai'); ?></h3>
       <input type="search" style="max-width: fit-content;" id="polytranslate-ai-taxonomies-meta-fields-search" data-column="all" placeholder="<?php esc_attr_e('Search', 'polytranslate-ai'); ?>">
-      <div style="max-height:400px; overflow-y:auto; border:1px solid #ccd0d4; width:fit-content; margin-bottom:20px;">
-        <table id="polytranslate-ai-taxonomies-meta-fields-table" class="form-table wp-list-table widefat fixed striped">
+      <div style="max-height:400px; overflow-y:auto; border:1px solid #ccd0d4; width:fit-content; margin:20px 0; visibility:hidden;" class="polytranslate-ai-table-wrapper">
+        <table id="polytranslate-ai-taxonomies-meta-fields-table" class="form-table wp-list-table widefat fixed striped" style="margin: 0;">
           <thead>
             <tr>
-              <th><?php esc_html_e('Taxonomy Type', 'polytranslate-ai'); ?></th>
+              <th class="group-text"><?php esc_html_e('Taxonomy Type', 'polytranslate-ai'); ?></th>
               <th><?php esc_html_e('Meta Field', 'polytranslate-ai'); ?></th>
-              <th><?php esc_html_e('Translatable', 'polytranslate-ai'); ?></th>
+              <th class="group-text"><?php esc_html_e('Translatable', 'polytranslate-ai'); ?></th>
             </tr>
           </thead>
           <tbody>
@@ -120,10 +120,11 @@ function polytranslate_ai_advanced_page()
                     <td><?php echo esc_html($taxonomy_obj->name); ?></td>
                     <td><?php echo esc_html($key); ?></td>
                     <td>
-                      <input type="checkbox"
+                      <input type="checkbox" class="checkbox-toggle-switch"
                         name="polytranslate_ai_advanced_options[translatable_meta_taxonomies][<?php echo esc_attr($taxonomy_obj->name); ?>][]"
                         value="<?php echo esc_attr($key); ?>"
                         <?php checked($is_translatable, true); ?>>
+                      <span class="visibility-status"></span>
                     </td>
                   </tr>
             <?php endforeach;

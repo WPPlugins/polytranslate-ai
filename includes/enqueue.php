@@ -6,31 +6,39 @@ if ( !defined( 'ABSPATH' ) ) {
 // Enqueue admin JS
 add_action( 'admin_enqueue_scripts', function ( $hook ) {
     if ( $hook === 'toplevel_page_polytranslate-ai' ) {
-        // DataTables
-        wp_enqueue_style(
-            'jquery.tablesorter-css',
-            plugin_dir_url( __DIR__ ) . 'assets/css/tablesorter.theme.default.min.css',
+        // Alpinjs
+        wp_enqueue_script(
+            'alpine-js',
+            plugin_dir_url( __DIR__ ) . 'assets/js/alpinejs.min.js',
             [],
-            '2.31.3'
+            '3.15.8',
+            true
         );
         wp_enqueue_script(
             'jquery.tablesorter-js',
             plugin_dir_url( __DIR__ ) . 'assets/js/jquery.tablesorter.min.js',
-            [],
-            '2.31.3',
+            ['jquery'],
+            '2.32.0',
             true
         );
         wp_enqueue_script(
             'jquery.tablesorter.widgets-js',
-            plugin_dir_url( __DIR__ ) . 'assets/js/tablesorter.widget-filter.min.js',
-            [],
-            '2.31.3',
+            plugin_dir_url( __DIR__ ) . 'assets/js/jquery.tablesorter.widgets.min.js',
+            ['jquery', 'jquery.tablesorter-js'],
+            '2.32.0',
+            true
+        );
+        wp_enqueue_script(
+            'tablesorter.widget-grouping-js',
+            plugin_dir_url( __DIR__ ) . 'assets/js/tablesorter.widget-grouping.min.js',
+            ['jquery', 'jquery.tablesorter-js'],
+            '2.32.0',
             true
         );
         wp_enqueue_script(
             'polytranslate-ai-advanced-tab-script',
             plugin_dir_url( __DIR__ ) . 'assets/js/advanced-tab.js',
-            array('jquery'),
+            ['jquery', 'jquery.tablesorter-js'],
             PTAI_PLUGIN_VERSION,
             true
         );
@@ -38,15 +46,27 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
     wp_enqueue_script(
         'polytranslate-ai-script',
         plugin_dir_url( __DIR__ ) . 'assets/js/admin.js',
-        array('jquery'),
+        ['jquery'],
         PTAI_PLUGIN_VERSION,
         true
     );
     // Enqueue CSS
     wp_enqueue_style(
+        'jquery.tablesorter-css',
+        plugin_dir_url( __DIR__ ) . 'assets/css/tablesorter.theme.default.min.css',
+        [],
+        '2.32.0'
+    );
+    wp_enqueue_style(
+        'tablesorter.widget-grouping-css',
+        plugin_dir_url( __DIR__ ) . 'assets/css/tablesorter.widget.grouping.min.css',
+        [],
+        '2.32.0'
+    );
+    wp_enqueue_style(
         'polytranslate-ai-style',
         plugin_dir_url( __DIR__ ) . 'assets/css/admin.css',
-        array(),
+        [],
         PTAI_PLUGIN_VERSION
     );
 } );

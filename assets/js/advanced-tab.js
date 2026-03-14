@@ -2,8 +2,10 @@ jQuery(document).ready(function ($) {
     
   //-------------------- Advanced Tab ------------//
   $("#polytranslate-ai-posts-meta-fields-table").tablesorter({
+    theme: 'blue',
     widthFixed: true,
-    widgets: ["filter", "zebra"],
+    widgets: ['filter', 'group', 'zebra'],
+    sortList: [[0, 0]],
     widgetOptions: {
       filter_external: '#polytranslate-ai-posts-meta-fields-search',
       filter_columnFilters: false,
@@ -12,8 +14,10 @@ jQuery(document).ready(function ($) {
   });
 
   $("#polytranslate-ai-taxonomies-meta-fields-table").tablesorter({
+    theme: 'blue',
     widthFixed: true,
-    widgets: ["filter", "zebra"],
+    widgets: ['filter', 'group', 'zebra'],
+    sortList: [[0, 0]],
     widgetOptions: {
       filter_external: '#polytranslate-ai-taxonomies-meta-fields-search',
       filter_columnFilters: false,
@@ -21,11 +25,18 @@ jQuery(document).ready(function ($) {
     }
   });
 
+  // Fix table sorter style loading
+  $('.polytranslate-ai-table-wrapper').css('visibility', 'visible');
+
   $("#polytranslate-ai-taxonomies-meta-fields-table input[type='checkbox'], #polytranslate-ai-posts-meta-fields-table input[type='checkbox']").change(function () {
-    $(this).closest('tr').find('td').css({
-      'background-color': this.checked ? '#00bcd4' : '',
-      'color': this.checked ? 'black' : ''
-    });
+    $cell = $(this).closest('tr').find('td');
+    if (this.checked) {
+      $cell.find('.visibility-status').text('(True)');
+    } else {
+      $cell.find('.visibility-status').text('');
+    }
+    // Update table for filtering
+    $(this).closest('table').trigger('update');
   });
 
   // Trigger change event for already checked checkboxes

@@ -85,7 +85,7 @@ function ptai_call_translation_ai($content, $targetLang, $sourceLang = '')
  */
 function ptai_get_translation_system_prompt($defaultLang, $langName, $sourceLang)
 {
-  $defaultLang = (!empty($sourceLang)) ? 'from '. $defaultLang : '';
+  $defaultLang = (!empty($sourceLang)) ? 'from ' . $defaultLang : '';
 
   return sprintf(
     'You are a professional translator. You MUST respond with ONLY valid JSON - nothing else.
@@ -178,7 +178,6 @@ function ptai_call_openrouter_batch($apiKey, $model, $texts, $langName, $default
 
   if ($decoded === null) {
     if (defined('WP_DEBUG') && WP_DEBUG) {
-
       error_log('[PTAI OpenRouter JSON Error] ' . json_last_error_msg() . ' | Content: ' . mb_substr($content, 0, 500));
     }
     return ['success' => false, 'error' => 'Invalid JSON response from OpenRouter: ' . json_last_error_msg()];
@@ -221,7 +220,6 @@ function ptai_call_openrouter_batch($apiKey, $model, $texts, $langName, $default
 
   // If all else fails, log what we got
   if (defined('WP_DEBUG') && WP_DEBUG) {
-
     error_log('[PTAI OpenRouter Parse Error] Could not extract translations. Response keys: ' . implode(', ', array_keys($decoded)));
   }
 
@@ -279,7 +277,6 @@ function ptai_call_openai_batch($apiKey, $model, $texts, $langName, $defaultLang
   $content = preg_replace('/\s*```$/', '', $content);
   $content = trim($content);
 
-
   $decoded = json_decode($content, true);
 
   if ($decoded === null) {
@@ -326,7 +323,6 @@ function ptai_call_openai_batch($apiKey, $model, $texts, $langName, $defaultLang
 
   // If all else fails, log what we got
   if (defined('WP_DEBUG') && WP_DEBUG) {
-
     error_log('[PTAI OpenAI Parse Error] Could not extract translations. Response keys: ' . implode(', ', array_keys($decoded)));
   }
 
@@ -429,8 +425,16 @@ function ptai_call_google_translate_batch($apiKey, $texts, $targetLang, $sourceL
   $results = [];
   foreach ($body['data']['translations'] as $translation) {
     $translatedText = $translation['translatedText'] ?? '';
+
     // Decode HTML entities returned by Google Translate
-    $results[] = html_entity_decode($translatedText, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $translatedText = html_entity_decode($translatedText, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+    // Google's HTML mode inserts spaces before punctuation and near HTML tags
+    // in all language pairs. Strip them here so callers receive clean text.
+    $translatedText = preg_replace('/\s+([.،,!?;:\)\]])/u', '$1', $translatedText);
+    $translatedText = preg_replace('/([\(\[])\s+/u', '$1', $translatedText);
+
+    $results[] = $translatedText;
   }
 
   return $results;

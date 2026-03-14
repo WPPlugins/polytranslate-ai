@@ -20,7 +20,6 @@ function polytranslate_ai_translation_settings_page()
 
   <form method="post" action="options.php" class="polytranslate-ai-settings-form">
     <?php settings_fields('polytranslate_ai_options'); ?>
-    <?php settings_errors(); ?>
 
     <table class="form-table">
       <!-- Translated Post Status -->
@@ -50,7 +49,7 @@ function polytranslate_ai_translation_settings_page()
           <!-- Enable Bulk Translation -->
           <p>
             <label>
-              <input <?php if (!$premium) echo 'disabled'; ?> type="checkbox"
+              <input <?php if (!$premium) echo 'disabled'; ?> type="checkbox" class="checkbox-toggle-switch"
                 id="polytranslate_ai_enable_bulk_translation" name="polytranslate_ai_options[enable_bulk_translation]"
                 <?php checked($enable_bulk_translation, 1); ?> />
               <?php esc_html_e('Bulk Translation', 'polytranslate-ai'); ?>
@@ -64,7 +63,7 @@ function polytranslate_ai_translation_settings_page()
           <!-- Translate SEO Meta Descriptions -->
           <p>
             <label>
-              <input <?php if (!$premium) echo 'disabled'; ?> type="checkbox"
+              <input <?php if (!$premium) echo 'disabled'; ?> type="checkbox" class="checkbox-toggle-switch"
                 id="polytranslate_ai_translate_seo_meta_descriptions"
                 name="polytranslate_ai_options[translate_seo_meta_descriptions]"
                 <?php checked($translate_seo_meta_descriptions, 1); ?> />
@@ -75,7 +74,7 @@ function polytranslate_ai_translation_settings_page()
           <!-- Translate SEO Meta Titles -->
           <p>
             <label>
-              <input <?php if (!$premium) echo 'disabled'; ?> type="checkbox"
+              <input <?php if (!$premium) echo 'disabled'; ?> type="checkbox" class="checkbox-toggle-switch"
                 id="polytranslate_ai_translate_seo_meta_titles"
                 name="polytranslate_ai_options[translate_seo_meta_titles]"
                 <?php checked($translate_seo_meta_titles, 1); ?> />
@@ -86,7 +85,7 @@ function polytranslate_ai_translation_settings_page()
           <!-- Translate Categories -->
           <p>
             <label>
-              <input <?php if (!$premium) echo 'disabled'; ?> type="checkbox" id="polytranslate_ai_translate_categories"
+              <input <?php if (!$premium) echo 'disabled'; ?> type="checkbox" class="checkbox-toggle-switch" id="polytranslate_ai_translate_categories"
                 name="polytranslate_ai_options[translate_categories]" <?php checked($translate_categories, 1); ?> />
               <?php esc_html_e('Translate Categories', 'polytranslate-ai'); ?>
             </label>
@@ -95,7 +94,7 @@ function polytranslate_ai_translation_settings_page()
           <!-- Translate Tags -->
           <p>
             <label>
-              <input <?php if (!$premium) echo 'disabled'; ?> type="checkbox" id="polytranslate_ai_translate_tags"
+              <input <?php if (!$premium) echo 'disabled'; ?> type="checkbox" class="checkbox-toggle-switch" id="polytranslate_ai_translate_tags"
                 name="polytranslate_ai_options[translate_tags]" <?php checked($translate_tags, 1); ?> />
               <?php esc_html_e('Translate Tags', 'polytranslate-ai'); ?>
             </label>
@@ -104,7 +103,7 @@ function polytranslate_ai_translation_settings_page()
           <!-- Translate Custom Taxonomies -->
           <p>
             <label>
-              <input <?php if (!$premium) echo 'disabled'; ?> type="checkbox"
+              <input <?php if (!$premium) echo 'disabled'; ?> type="checkbox" class="checkbox-toggle-switch"
                 id="polytranslate_ai_translate_custom_taxonomies"
                 name="polytranslate_ai_options[translate_custom_taxonomies]"
                 <?php checked($translate_custom_taxonomies, 1); ?> />
@@ -115,7 +114,7 @@ function polytranslate_ai_translation_settings_page()
           <!-- Translate Link Targets -->
           <p>
             <label>
-              <input type="checkbox" id="polytranslate_ai_translate_link_targets"
+              <input type="checkbox" class="checkbox-toggle-switch" id="polytranslate_ai_translate_link_targets"
                 name="polytranslate_ai_options[translate_link_targets]" <?php checked($translate_link_targets, 1); ?> />
               <?php esc_html_e('Translate Link Targets', 'polytranslate-ai'); ?>
             </label>
@@ -126,7 +125,7 @@ function polytranslate_ai_translation_settings_page()
           <!-- Use original publish date -->
           <p>
             <label>
-              <input <?php if (!$premium) echo 'disabled'; ?> type="checkbox" id="polytranslate_ai_original_publish_date"
+              <input <?php if (!$premium) echo 'disabled'; ?> type="checkbox" class="checkbox-toggle-switch" id="polytranslate_ai_original_publish_date"
                 name="polytranslate_ai_options[original_publish_date]" <?php checked($original_publish_date, 1); ?> />
               <?php esc_html_e('Preserve Original Date', 'polytranslate-ai'); ?>
             </label>
@@ -138,7 +137,7 @@ function polytranslate_ai_translation_settings_page()
           <!-- Use original publish author -->
           <p>
             <label>
-              <input <?php if (!$premium) echo 'disabled'; ?> type="checkbox" id="polytranslate_ai_original_publish_author"
+              <input <?php if (!$premium) echo 'disabled'; ?> type="checkbox" class="checkbox-toggle-switch" id="polytranslate_ai_original_publish_author"
                 name="polytranslate_ai_options[original_publish_author]" <?php checked($original_publish_author, 1); ?> />
               <?php esc_html_e('Preserve Original Author', 'polytranslate-ai'); ?>
             </label>

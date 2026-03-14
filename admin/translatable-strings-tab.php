@@ -13,7 +13,6 @@ function polytranslate_ai_translatable_strings_page()
 ?>
   <form method="post" action="options.php" class="polytranslate-ai-settings-form">
     <?php settings_fields('polytranslate_ai_strings'); ?>
-    <?php settings_errors(); ?>
     <table class="form-table">
       <tr>
         <th scope="row">
