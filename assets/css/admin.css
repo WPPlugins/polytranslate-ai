@@ -3,7 +3,9 @@
   --ptai-second-color: #888;
   --ptai-table-icon-bg: #0073aa66;
 }
-
+[x-cloak] {
+  display: none !important;
+}
 .polytranslate-ai-loader-overlay-container {
   display: none;
   position: fixed;
@@ -28,8 +30,6 @@ form.polytranslate-ai-settings-form .description {
 }
 
 span.polytranslate-ai-pro-icon {
-  background-color: cadetblue;
-  color: #fff;
   font-weight: bold;
   padding: 0 10px;
   border-radius: 3px;
@@ -95,7 +95,7 @@ table.tablesorter {
       .group-name {
         font-size: small;
       }
-    } 
+    }
     &:not(.collapsed) td {
       i {
         border-bottom-color: var(--ptai-table-icon-bg);
@@ -107,5 +107,92 @@ table.tablesorter {
         border-left-color: var(--ptai-table-icon-bg);
       }
     }
+  }
+}
+
+/** Polylang Strings Bulk Translation */
+#ptai-toolbar, #ptai-toolbar-free {
+  position: sticky;
+  top: 32px;
+  z-index: 99;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: #fff;
+  border: 1px solid #c3c4c7;
+  border-radius: 4px;
+  padding: 9px 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.07);
+  font-size: 13px;
+  strong {
+    font-size: 13px;
+  }
+  .ptai-status {
+    flex: 1;
+    min-width: 200px;
+    color: #555;
+  }
+
+  #ptai-prog-wrap {
+    flex-basis: 100%;
+    background: #f0f0f1;
+    border-radius: 3px;
+    overflow: hidden;
+    display: none;
+    #ptai-prog-bar {
+      height: 5px;
+      background: #2271b1;
+      width: 0;
+      transition: width 0.4s;
+    }
+  }
+  .ptai-filled {
+    background-color: #edfaef !important;
+    transition: background 0.4s;
+  }
+}
+
+/** Test Connection Button */
+button.ptai-test-connections {
+  .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    vertical-align: text-bottom;
+    margin-right: 5px;
+  }
+}
+.ptai-test-key-result {
+  margin-left: 8px;
+}
+
+/** Free vs Pro Comparison Table */
+.polytranslate-ai-free-vs-pro table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  th,
+  td {
+    padding: 8px;
+    border: 1px solid #ddd;
+    font-size: 16px;
+  }
+  th {
+    background-color: #f4f4f4;
+    font-weight: bold;
+  }
+  td {
+    background-color: #fff;
+  }
+}
+
+/** Free Buttons */
+#ptai-free-ai-bulk-button {
+  opacity: 0.6;
+  span.dashicons {
+    margin-right: 5px;
+    vertical-align: text-bottom;
   }
 }

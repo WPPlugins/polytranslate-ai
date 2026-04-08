@@ -101,6 +101,7 @@ function polytranslate_ai_sanitize_options($input)
   $sanitized['translate_link_targets'] = isset($input['translate_link_targets']) ? 1 : 0;
   $sanitized['original_publish_date'] = isset($input['original_publish_date']) ? 1 : 0;
   $sanitized['original_publish_author'] = isset($input['original_publish_author']) ? 1 : 0;
+  $sanitized['bulk_translate_polylang_strings'] = isset($input['bulk_translate_polylang_strings']) ? 1 : 0;
   return $sanitized;
 }
 
@@ -137,6 +138,8 @@ function polytranslate_ai_sanitize_advanced_options($input)
 function polytranslate_ai_settings_page()
 {
   settings_errors();
+  $premium = ptai_fs()->can_use_premium_code__premium_only() ? true : false;
+  $upgradeUrl = ptai_fs()->get_upgrade_url();
 ?>
   <div class="wrap" x-data="{ 
 		tab: window.location.hash.substring(1) || 'api',
@@ -168,20 +171,29 @@ function polytranslate_ai_settings_page()
         class="nav-tab" :class="{ 'nav-tab-active' : tab==='translation' }">
         <?php esc_html_e('Translation Settings', 'polytranslate-ai'); ?>
       </a>
-      <a @click="tab = 'advanced'" href="#advanced"
-        class="nav-tab" :class="{ 'nav-tab-active' : tab==='advanced' }">
-        <?php esc_html_e('Advanced Settings', 'polytranslate-ai'); ?>
-      </a>
       <a @click="tab = 'strings'" href="#strings"
         class="nav-tab" :class="{'nav-tab-active' : tab==='strings' }">
         <?php esc_html_e('Register Strings', 'polytranslate-ai'); ?>
       </a>
+      <a @click="tab = 'advanced'; $nextTick(() => jQuery('.polytranslate-ai-table-wrapper > table').trigger('update'))" href="#advanced"
+        class="nav-tab" :class="{ 'nav-tab-active' : tab==='advanced' }">
+        <?php if (!$premium) {
+          echo '<span title="' . esc_attr__('Upgrade to Pro to unlock advanced settings', 'polytranslate-ai') . '" class="dashicons dashicons-lock" style="color: #2271b1; vertical-align: text-bottom;"></span>';
+        } ?>
+        <?php esc_html_e('Advanced Settings', 'polytranslate-ai'); ?>
+      </a>
+      <a x-cloak x-show="ptaiData.isPro == false" @click="tab = 'free-vs-pro'" href="#free-vs-pro"
+        class="nav-tab" :class="{ 'nav-tab-active' : tab==='free-vs-pro' }">
+        <?php esc_html_e('Free vs Pro', 'polytranslate-ai'); ?>
+      </a>
+
     </h2>
 
-    <div :style="tab !== 'api' ? 'visibility:hidden;height:0;overflow:hidden' : ''"><?php polytranslate_ai_api_page(); ?></div>
-    <div :style="tab !== 'translation' ? 'visibility:hidden;height:0;overflow:hidden' : ''"><?php polytranslate_ai_translation_settings_page(); ?></div>
-    <div :style="tab !== 'advanced' ? 'visibility:hidden;height:0;overflow:hidden' : ''"><?php polytranslate_ai_advanced_page(); ?></div>
-    <div :style="tab !== 'strings' ? 'visibility:hidden;height:0;overflow:hidden' : ''"><?php polytranslate_ai_translatable_strings_page(); ?></div>
+    <div x-cloak x-show="tab === 'api'"><?php polytranslate_ai_api_page(); ?></div>
+    <div x-cloak x-show="tab === 'translation'"><?php polytranslate_ai_translation_settings_page(); ?></div>
+    <div x-cloak x-show="tab === 'advanced'"><?php polytranslate_ai_advanced_page(); ?></div>
+    <div x-cloak x-show="tab === 'strings'"><?php polytranslate_ai_translatable_strings_page(); ?></div>
+    <div x-cloak x-show="tab === 'free-vs-pro'"><?php polytranslate_ai_free_vs_pro_page(); ?></div>
   </div>
 <?php
 }

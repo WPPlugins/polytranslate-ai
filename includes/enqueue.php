@@ -12,7 +12,9 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
             plugin_dir_url( __DIR__ ) . 'assets/js/alpinejs.min.js',
             [],
             '3.15.8',
-            true
+            [
+                'strategy' => 'defer',
+            ]
         );
         wp_enqueue_script(
             'jquery.tablesorter-js',
@@ -42,7 +44,20 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
             PTAI_PLUGIN_VERSION,
             true
         );
+        wp_enqueue_style(
+            'jquery.tablesorter-css',
+            plugin_dir_url( __DIR__ ) . 'assets/css/tablesorter.theme.default.min.css',
+            [],
+            '2.32.0'
+        );
+        wp_enqueue_style(
+            'tablesorter.widget-grouping-css',
+            plugin_dir_url( __DIR__ ) . 'assets/css/tablesorter.widget.grouping.min.css',
+            [],
+            '2.32.0'
+        );
     }
+    // Enqueue outside of the main plugin page
     wp_enqueue_script(
         'polytranslate-ai-script',
         plugin_dir_url( __DIR__ ) . 'assets/js/admin.js',
@@ -50,19 +65,26 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
         PTAI_PLUGIN_VERSION,
         true
     );
-    // Enqueue CSS
-    wp_enqueue_style(
-        'jquery.tablesorter-css',
-        plugin_dir_url( __DIR__ ) . 'assets/css/tablesorter.theme.default.min.css',
-        [],
-        '2.32.0'
-    );
-    wp_enqueue_style(
-        'tablesorter.widget-grouping-css',
-        plugin_dir_url( __DIR__ ) . 'assets/css/tablesorter.widget.grouping.min.css',
-        [],
-        '2.32.0'
-    );
+    wp_localize_script( 'polytranslate-ai-script', 'ptaiData', [
+        'isPro' => ptai_fs()->can_use_premium_code__premium_only(),
+        'nonce' => wp_create_nonce( 'ptai_nonce' ),
+        'i18n'  => [
+            'testingConnection'    => __( 'Testing connection...', 'polytranslate-ai' ),
+            'connectionSuccessful' => __( 'Connection successful!', 'polytranslate-ai' ),
+            'connectionFailed'     => __( 'Connection failed. Please check your API key and try again.', 'polytranslate-ai' ),
+            'upgradeToPro'         => __( 'Upgrade to Pro', 'polytranslate-ai' ),
+            'bulkTranslate'        => __( 'Bulk Translate', 'polytranslate-ai' ),
+            'aiBulkTranslate'      => __( '🤖 AI Bulk Translate', 'polytranslate-ai' ),
+            'BtnFill'              => __( 'Fill Empty Translations', 'polytranslate-ai' ),
+            'BtnWorking'           => __( '⏳ Working…', 'polytranslate-ai' ),
+            'ErrorNothingToFill'   => __( '✅ Nothing to fill. Enable "Overwrite existing" to re-translate.', 'polytranslate-ai' ),
+            'ErrorGeneric'         => __( '❌ Error:', 'polytranslate-ai' ),
+            'Translating'          => __( 'Translating', 'polytranslate-ai' ),
+            'Strings'              => __( 'strings', 'polytranslate-ai' ),
+            'OverwriteExisting'    => __( 'Overwrite existing', 'polytranslate-ai' ),
+            'StatusDone'           => __( 'fields filled — review then click <em>Save Changes</em>.', 'polytranslate-ai' ),
+        ],
+    ] );
     wp_enqueue_style(
         'polytranslate-ai-style',
         plugin_dir_url( __DIR__ ) . 'assets/css/admin.css',

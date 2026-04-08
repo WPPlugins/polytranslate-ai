@@ -135,7 +135,7 @@ function ptai_call_openrouter_batch($apiKey, $model, $texts, $langName, $default
       'Authorization' => 'Bearer ' . $apiKey,
       'Content-Type'  => 'application/json',
       'HTTP-Referer'  => home_url(),
-      'X-Title'       => 'PolyTranslate AI'
+      'X-OpenRouter-Title'       => 'PolyTranslate AI'
     ],
     'body' => json_encode([
       'model' => $model,

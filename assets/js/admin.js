@@ -1,7 +1,7 @@
 jQuery(document).ready(function ($) {
 
   // Single translation handler
-  $(document).on('click', '#polytranslate-ai-translate-link', function (e) {
+  $(document).on('click', '.polytranslate-ai-translate-link', function (e) {
     e.preventDefault();
     const $link = $(this);
 
@@ -54,12 +54,54 @@ jQuery(document).ready(function ($) {
 
 
 
-
-
 });
 
 
+document.addEventListener('alpine:init', () => {
+  Alpine.data('ptaiApiTest', () => ({
+    nonce: ptaiData.nonce,
 
+    async testApiConnection(event) {
+      const button = event.currentTarget;
+      const provider = button.dataset.provider;
+      const td = button.closest('td');
+      const keyInput = td.querySelector('input[type="password"]');
 
+      if (!keyInput?.value.trim()) {
+        alert('Please enter your API key first');
+        return;
+      }
 
+      const apiKey = keyInput.value.trim();
+      const resultSpan = td.querySelector('.ptai-test-key-result');
+
+      button.disabled = true;
+      resultSpan.style.display = 'inline-block';
+      resultSpan.innerHTML = '<span style="color:#607d8b;">Testing...</span>';
+
+      const formData = new FormData();
+      formData.append('action', 'ptai_test_api_connection');
+      formData.append('nonce', this.nonce);
+      formData.append('provider', provider);
+      formData.append('api_key', apiKey);
+
+      try {
+        const res = await fetch(ajaxurl, {
+          method: 'POST',
+          body: formData
+        });
+        const data = await res.json();
+        if (data.success) {
+          resultSpan.innerHTML = `<span style="color:green;">✅ ${data.data}</span>`;
+          button.disabled = false;
+        } else {
+          resultSpan.innerHTML = `<span style="color:red;">❌ ${data.data}</span>`;
+        }
+      } catch (err) {
+        resultSpan.innerHTML = '<span style="color:red;">❌ Network error</span>';
+        console.error(err);
+      }
+    }
+  }));
+});
 

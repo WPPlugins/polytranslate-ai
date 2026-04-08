@@ -11,7 +11,7 @@ function polytranslate_ai_translate_content_ajax_handler() {
             wp_send_json_error( 'Invalid nonce', 403 );
         }
         // Check if the user has permission to edit posts
-        if ( !current_user_can( 'edit_posts' ) ) {
+        if ( !current_user_can( 'publish_posts' ) ) {
             wp_send_json_error( 'Permission denied', 403 );
         }
         // Validate and sanitize all input variables
@@ -91,6 +91,15 @@ function polytranslate_ai_translate_content_ajax_handler() {
                 'post_type'    => $postType,
                 'post_author'  => get_current_user_id(),
             ];
+            // Preserve original publish date and author if the option is enabled
+            if ( $originalPublishDate ) {
+                $newPost['post_date'] = $originalDate;
+                $newPost['post_date_gmt'] = get_gmt_from_date( $originalDate );
+            }
+            // Preserve original author if the option is enabled
+            if ( $originalPublishAuthor ) {
+                $newPost['post_author'] = (int) $post->post_author;
+            }
             $newPostId = wp_insert_post( $newPost );
             // Check if the post was created successfully
             if ( is_wp_error( $newPostId ) ) {
@@ -157,7 +166,7 @@ function polytranslate_ai_translate_content_ajax_handler() {
                     wp_set_post_tags( $newPostId, ptai_tags_relations( $id, $targetLang ) );
                 }
                 // Set product Type and variations for WooCommerce products
-                if ( $postType === 'product' ) {
+                if ( $postType === 'product' && function_exists( 'wc_get_product' ) ) {
                     ptai_set_product_type( $id, $newPostId );
                 }
             }
@@ -180,11 +189,21 @@ function polytranslate_ai_translate_content_ajax_handler() {
             }
             $sourceTitle = $sourceTerm->name;
             $sourceContent = $sourceTerm->description;
-            $translatedTitle = ptai_call_translation_ai( $sourceTitle, $targetLang, $sourceLang );
-            if ( isset( $translatedTitle['success'] ) && $translatedTitle['success'] === false ) {
-                wp_send_json_error( 'Translation failed: ' . $translatedTitle['error'], 500 );
+            // Translate title
+            $titleResult = ptai_call_translation_ai( [$sourceTitle], $targetLang, $sourceLang );
+            if ( is_array( $titleResult ) && isset( $titleResult['success'] ) && $titleResult['success'] === false ) {
+                wp_send_json_error( 'Translation failed: ' . $titleResult['error'], 500 );
             }
-            $translatedContent = ( !empty( $sourceContent ) ? ptai_call_translation_ai( $sourceContent, $targetLang, $sourceLang ) : '' );
+            $translatedTitle = ( is_array( $titleResult ) && isset( $titleResult[0] ) ? $titleResult[0] : $sourceTitle );
+            // Translate description
+            $translatedContent = '';
+            if ( !empty( $sourceContent ) ) {
+                $contentResult = ptai_call_translation_ai( [$sourceContent], $targetLang, $sourceLang );
+                if ( is_array( $contentResult ) && isset( $contentResult['success'] ) && $contentResult['success'] === false ) {
+                    wp_send_json_error( 'Translation failed: ' . $contentResult['error'], 500 );
+                }
+                $translatedContent = ( is_array( $contentResult ) && isset( $contentResult[0] ) ? $contentResult[0] : '' );
+            }
             // Create the translated term
             $parentCat = ptai_parent_category_relations( $termId, $targetLang );
             // Check if the Term exists in the target language To append new lang sulg
@@ -230,6 +249,9 @@ function polytranslate_ai_translate_content_ajax_handler() {
         //////////////////////////////////////////////////////// For Testing only
         // wp_send_json_success([$sourceTitle, $sourceContent, $translatedTitle, $translatedContent]);
         //===============================================================//
+        wp_send_json_success( [
+            'message' => 'Translation created successfully',
+        ] );
     } else {
         // Redirect to referrer page
         $referrer = wp_get_referer();

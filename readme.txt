@@ -1,10 +1,10 @@
 === PolyTranslate AI for Polylang ===
 Contributors: almhdy, freemius
 Tags: polylang, ai translation, automatic translation, translation, translate
-Requires at least: 6.2
+Requires at least: 6.4
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 4.1.0
+Stable tag: 5.0.0
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -20,15 +20,14 @@ AI automatic translation for Polylang. Translate posts, pages, WooCommerce, ACF,
 
 - Posts and Pages
 - Custom Post Types
-- WooCommerce Products
-- WooCommerce Product Variations
+- WooCommerce Products, Categories, Tags, Attributes & Brands
 - Categories and Tags
 - Custom Taxonomies
-- Advanced Custom Fields (ACF)
-- Meta Box custom fields
+- Custom Fields (ACF, Meta Box, etc.)
 - SEO meta data (Yoast, Rank Math, SEOPress, AIOSEO)
 - Elementor pages
 - Gutenberg block content
+- Polylang Strings
 
 This plugin enhances Polylang by adding professional AI translation capabilities directly inside the WordPress admin.
 
@@ -54,12 +53,17 @@ Your translated content is generated and saved as a normal Polylang translation.
 - **Any Custom Fields** - Universal custom field translation
 - **Categories & Tags** - Translate taxonomies
 - **Custom Taxonomies** - Translate any registered custom taxonomy
+- **Gutenberg Block Content** - Full block editor support
 - **Elementor Pages** - Full page builder support
 - **Bulk Translation** - Translate hundreds of posts at once
+- **Bulk Polylang Strings Translation** - Translate all registered strings in bulk
 - **Complete SEO Meta Translation** - (Yoast, Rank Math, SEOPress, All in One SEO Pack)
 - **Multiple AI Services** - OpenAI, DeepL, Google Translate, OpenRouter
 - **Smart Language Detection** - Automatically detects source language
 - **Translate Link Targets** - Automatically update post links to point to translated versions.
+- **Preserve Original Publish Date** - Keep the original post date on translations
+- **Preserve Original Author** - Keep the original post author on translations
+- **API Connection Test** - Test your API key directly from the settings page
 
 == FREE vs Premium ==
 
@@ -68,19 +72,26 @@ The **Free version** includes:
 ✅ Posts & Pages Translation
 ✅ Custom Post Types Translation
 ✅ WooCommerce Products Translation
-✅ Unlimited Translations
-✅ Multiple AI Services
-✅ Language Auto-Detection
+✅ WooCommerce Categories, Tags, Attributes & Brands
+✅ Categories, Tags & Custom Taxonomies Translation
+✅ Gutenberg Block Content Translation
 ✅ Translate Link Targets
+✅ Preserve Original Publish Date
+✅ Preserve Original Author
+✅ Register Polylang Strings
+✅ Unlimited Translations
+✅ Multiple AI Services (OpenAI, DeepL, Google, OpenRouter)
+✅ Language Auto-Detection
 
 The **Premium version** includes:
 
 ✨ Everything in Free, plus:
-✨ Categories, Tags & Custom Taxonomies Translation
+✨ Bulk Translation
+✨ Bulk Polylang Strings Auto Translation
 ✨ Custom Fields Translation (ACF, Meta Box, etc.)
 ✨ SEO Meta Translation
-✨ Bulk Translation
 ✨ Elementor Pages Support
+✨ Priority Support
 
 [How to Configure Api Settings](https://www.youtube.com/watch?v=5JHaU3IGB3o)
 
@@ -180,7 +191,7 @@ Yes! This plugin works with both the Classic Editor and Gutenberg block editor.
 Absolutely. Your content goes directly from your site to your chosen AI service using your API keys. We never see, store, or have access to your content or API keys.
 
 = Can I translate WooCommerce stores? =
-Yes! Both free and premium versions support WooCommerce. Premium adds product variations, categories, attributes, and advanced WooCommerce SEO meta translation.
+Yes! Both free and premium versions support WooCommerce products. The free version also includes categories, tags, attributes, and brands. Premium adds advanced WooCommerce SEO meta translation.
 
 = Does it work with page builders? =
 Premium version supports Elementor fully. Gutenberg works out of the box. Other page builders work for basic content - contact us for specific compatibility questions.
@@ -193,6 +204,21 @@ Premium version supports Elementor fully. Gutenberg works out of the box. Other 
 4. Bulk Translation.
 
 == Changelog ==
+
+= 5.0.0 =
+🚀 **NEW**: Move Categories, Tags & Custom Taxonomies translation to Free version
+🚀 **NEW**: Move WooCommerce categories, tags, attributes & brands translation to Free version
+🚀 **NEW**: Move Preserve publish date & author options to Free version
+🚀 **NEW**: Move Polylang register strings to Free version
+🚀 **NEW**: API connection test handler & endpoint in settings page
+⚡ **IMPROVED**: Bulk translation now continues on partial failures
+🔒 **SECURITY**: Capability check updated from edit_posts to publish_posts
+🔧 **FIXED**: Multiple translate links on same page
+🔧 **FIXED**: Broken link in row action
+🔧 **FIXED**: Source title sent as array instead of string
+🔧 **FIXED**: Fatal error when WooCommerce is inactive
+🔧 **FIXED**: Incomplete AJAX response in translation handler
+🔧 **FIXED**: Table header markup in advanced settings tab
 
 = 4.1.0 =
 🔧 **FIXED**: Nested array translation in block attributes

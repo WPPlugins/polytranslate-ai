@@ -15,7 +15,7 @@ function polytranslate_ai_api_page()
   $google_api_key = ptai_get_option('polytranslate_ai_api_options', 'google_api_key', '');
 ?>
 
-  <form method="post" action="options.php" class="polytranslate-ai-settings-form">
+  <form x-data="ptaiApiTest" method="post" action="options.php" class="polytranslate-ai-settings-form">
     <?php settings_fields('polytranslate_ai_api_options'); ?>
 
     <table class="form-table" id="polytranslate_ai_api_form_table">
@@ -49,6 +49,8 @@ function polytranslate_ai_api_page()
             value="<?php echo esc_attr($openrouter_api_key); ?>"
             class="required regular-text">
           <span style="margin: 5px;"><a style="text-decoration: none;" target="_blank" href="https://openrouter.ai/keys"><?php esc_html_e('Get API Key', 'polytranslate-ai'); ?></a></span>
+          <button class="button ptai-test-connections" @click.prevent="testApiConnection($event)" data-provider="OpenRouter"><span class="dashicons dashicons-yes-alt"></span><?php esc_html_e('Test Connection', 'polytranslate-ai'); ?></button>
+          <span class="ptai-test-key-result" style="display: none;"></span>
           <p class="description"><?php esc_html_e('Your OpenRouter.ai API key (starts with sk-or-v1-...)', 'polytranslate-ai'); ?></p>
         </td>
       </tr>
@@ -96,6 +98,8 @@ function polytranslate_ai_api_page()
             id="polytranslate_openai_api_key"
             class="required regular-text">
           <span style="margin: 5px;"><a style="text-decoration: none;" target="_blank" href="https://platform.openai.com/account/api-keys"><?php esc_html_e('Get API Key', 'polytranslate-ai'); ?></a></span>
+          <button class="button ptai-test-connections" @click.prevent="testApiConnection($event)" data-provider="OpenAI"><span class="dashicons dashicons-yes-alt"></span><?php esc_html_e('Test Connection', 'polytranslate-ai'); ?></button>
+          <span class="ptai-test-key-result" style="display: none;"></span>
           <p class="description"><?php esc_html_e('Your OpenAI API key (starts with sk-...)', 'polytranslate-ai'); ?></p>
         </td>
       </tr>
@@ -142,6 +146,8 @@ function polytranslate_ai_api_page()
             id="polytranslate_deepl_api_key"
             class="required regular-text">
           <span style="margin: 5px;"><a style="text-decoration: none;" target="_blank" href="https://www.deepl.com/translator"><?php esc_html_e('Get API Key', 'polytranslate-ai'); ?></a></span>
+          <button class="button ptai-test-connections" @click.prevent="testApiConnection($event)" data-provider="DeepL"><span class="dashicons dashicons-yes-alt"></span><?php esc_html_e('Test Connection', 'polytranslate-ai'); ?></button>
+          <span class="ptai-test-key-result" style="display: none;"></span>
         </td>
       </tr>
 
@@ -158,6 +164,8 @@ function polytranslate_ai_api_page()
             id="polytranslate_google_api_key"
             class="required regular-text">
           <span style="margin: 5px;"><a style="text-decoration: none;" target="_blank" href="https://cloud.google.com/translate/"><?php esc_html_e('Get API Key', 'polytranslate-ai'); ?></a></span>
+          <button class="button ptai-test-connections" @click.prevent="testApiConnection($event)" data-provider="Google"><span class="dashicons dashicons-yes-alt"></span><?php esc_html_e('Test Connection', 'polytranslate-ai'); ?></button>
+          <span class="ptai-test-key-result" style="display: none;"></span>
         </td>
       </tr>
 
