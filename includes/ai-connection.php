@@ -404,7 +404,8 @@ function ptai_call_google_translate_batch($apiKey, $texts, $targetLang, $sourceL
 
   $response = wp_remote_post($url, [
     'headers' => [
-      'Content-Type' => 'application/json'
+      'Content-Type' => 'application/json',
+      'Referer' => home_url(),
     ],
     'body' => json_encode($body),
     'timeout' => 240,

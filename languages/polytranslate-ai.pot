@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PolyTranslate AI for Polylang\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-08 09:52+0000\n"
+"POT-Creation-Date: 2026-05-07 02:56+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -52,11 +52,23 @@ msgstr ""
 msgid "API Settings"
 msgstr ""
 
-#: admin/bulk-actions.php:27 admin/restrictor.php:34 includes/enqueue.php:84
+#: admin/api-tab.php:178
+msgid ""
+"Avoid using thinking or reasoning models as they are designed for complex "
+"problem-solving and will cause slow responses or timeout errors during "
+"translation. This includes: DeepSeek R1, DeepSeek V4 Pro/Flash (thinking "
+"mode), Claude 3.7+ with reasoning, Gemini 2.5/3 Pro/Flash thinking variants, "
+"QwQ, any OpenAI o-series (o1, o3, o4-mini), GPT-5 Thinking variants, or any "
+"model with \"thinking\", \"reasoning\" or \"R1\" in its name. For OpenRouter "
+"and OpenAI, stick to standard fast models like GPT-4o mini or Gemini 2.5 "
+"Flash Lite."
+msgstr ""
+
+#: includes/enqueue.php:84 admin/restrictor.php:34 admin/bulk-actions.php:27
 msgid "Bulk Translate"
 msgstr ""
 
-#: admin/free-vs-pro-tab.php:32 admin/translation-tab.php:116
+#: admin/translation-tab.php:116 admin/free-vs-pro-tab.php:32
 msgid "Bulk Translation"
 msgstr ""
 
@@ -167,6 +179,15 @@ msgstr ""
 msgid "https://github.com/almhdy"
 msgstr ""
 
+#: admin/api-tab.php:182
+msgid ""
+"If your server has a limited AJAX timeout, AI models may not complete in "
+"time regardless of which model you choose. In this case we strongly "
+"recommend switching to Google Translate or DeepL from the API Engine "
+"selector above, as both are significantly faster and more reliable on shared "
+"hosting environments."
+msgstr ""
+
 #: admin/advanced-tab.php:52
 msgid "Items to Scan"
 msgstr ""
@@ -241,7 +262,7 @@ msgstr ""
 msgid "Post Type Meta Fields"
 msgstr ""
 
-#: admin/free-vs-pro-tab.php:26 admin/translation-tab.php:104
+#: admin/translation-tab.php:104 admin/free-vs-pro-tab.php:26
 msgid "Preserve Original Author"
 msgstr ""
 
@@ -359,11 +380,11 @@ msgstr ""
 msgid "Translate Custom Post Types"
 msgstr ""
 
-#: admin/free-vs-pro-tab.php:22 admin/translation-tab.php:74
+#: admin/translation-tab.php:74 admin/free-vs-pro-tab.php:22
 msgid "Translate Custom Taxonomies"
 msgstr ""
 
-#: admin/free-vs-pro-tab.php:24 admin/translation-tab.php:82
+#: admin/translation-tab.php:82 admin/free-vs-pro-tab.php:24
 msgid "Translate Link Targets"
 msgstr ""
 
@@ -395,7 +416,7 @@ msgstr ""
 msgid "Translation Settings"
 msgstr ""
 
-#: admin/advanced-tab.php:23 includes/enqueue.php:83
+#: includes/enqueue.php:83 admin/advanced-tab.php:23
 msgid "Upgrade to Pro"
 msgstr ""
 
@@ -467,12 +488,20 @@ msgstr ""
 msgid "⏳ Working…"
 msgstr ""
 
+#: admin/api-tab.php:177
+msgid "⚠️ Important: Model Selection Tips"
+msgstr ""
+
 #: includes/enqueue.php:88
 msgid "✅ Nothing to fill. Enable \"Overwrite existing\" to re-translate."
 msgstr ""
 
 #: includes/enqueue.php:89
 msgid "❌ Error:"
+msgstr ""
+
+#: admin/api-tab.php:181
+msgid "🏠 Shared Hosting Users"
 msgstr ""
 
 #: includes/enqueue.php:85

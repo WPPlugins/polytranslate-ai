@@ -172,6 +172,17 @@ function polytranslate_ai_api_page()
     </table>
 
     <?php submit_button(); ?>
+    <div class="notice notice-warning inline" style="margin: 15px 0 0 0; padding: 12px 15px; max-width:800px">
+      <p>
+        <strong><?php esc_html_e('⚠️ Important: Model Selection Tips', 'polytranslate-ai'); ?></strong><br><br>
+        <?php esc_html_e('Avoid using thinking or reasoning models as they are designed for complex problem-solving and will cause slow responses or timeout errors during translation. This includes: DeepSeek R1, DeepSeek V4 Pro/Flash (thinking mode), Claude 3.7+ with reasoning, Gemini 2.5/3 Pro/Flash thinking variants, QwQ, any OpenAI o-series (o1, o3, o4-mini), GPT-5 Thinking variants, or any model with "thinking", "reasoning" or "R1" in its name. For OpenRouter and OpenAI, stick to standard fast models like GPT-4o mini or Gemini 2.5 Flash Lite.', 'polytranslate-ai'); ?>
+      </p>
+      <p>
+        <strong><?php esc_html_e('🏠 Shared Hosting Users', 'polytranslate-ai'); ?></strong>:
+        <?php esc_html_e('If your server has a limited AJAX timeout, AI models may not complete in time regardless of which model you choose. In this case we strongly recommend switching to Google Translate or DeepL from the API Engine selector above, as both are significantly faster and more reliable on shared hosting environments.', 'polytranslate-ai'); ?>
+      </p>
+    </div>
+
   </form>
 
 <?php
