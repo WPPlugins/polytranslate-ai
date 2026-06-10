@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PolyTranslate AI for Polylang\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-07 02:56+0000\n"
+"POT-Creation-Date: 2026-06-10 07:42+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -16,7 +16,7 @@ msgstr ""
 "X-Loco-Version: 2.8.0; wp-6.8.3; php-8.4.5\n"
 "X-Domain: polytranslate-ai"
 
-#: admin/translatable-strings-tab.php:23
+#: admin/translatable-strings-tab.php:25
 msgid ""
 "Add or remove strings that will be registered with Polylang for translation. "
 "These strings will be available in Languages → Translations."
@@ -60,11 +60,11 @@ msgid ""
 "mode), Claude 3.7+ with reasoning, Gemini 2.5/3 Pro/Flash thinking variants, "
 "QwQ, any OpenAI o-series (o1, o3, o4-mini), GPT-5 Thinking variants, or any "
 "model with \"thinking\", \"reasoning\" or \"R1\" in its name. For OpenRouter "
-"and OpenAI, stick to standard fast models like GPT-4o mini or Gemini 2.5 "
+"and OpenAI, stick to standard fast models like GPT-4.1 mini or Gemini 2.5 "
 "Flash Lite."
 msgstr ""
 
-#: includes/enqueue.php:84 admin/restrictor.php:34 admin/bulk-actions.php:27
+#: admin/restrictor.php:34 admin/bulk-actions.php:27 includes/enqueue.php:84
 msgid "Bulk Translate"
 msgstr ""
 
@@ -124,13 +124,17 @@ msgstr ""
 msgid "Enable Features"
 msgstr ""
 
+#: admin/translatable-strings-tab.php:31
+msgid "Enable string replacement on default language"
+msgstr ""
+
 #: admin/advanced-tab.php:48
 msgid ""
 "Enable to show meta fields in the post and term list tables for selecting "
 "translatable fields."
 msgstr ""
 
-#: admin/translatable-strings-tab.php:22
+#: admin/translatable-strings-tab.php:24
 msgid "Enter one string per line."
 msgstr ""
 
@@ -208,6 +212,14 @@ msgstr ""
 msgid ""
 "Number of posts/terms to scan for meta fields. Higher numbers may impact "
 "performance."
+msgstr ""
+
+#: admin/translatable-strings-tab.php:38
+msgid "OFF (default):"
+msgstr ""
+
+#: admin/translatable-strings-tab.php:39
+msgid "ON:"
 msgstr ""
 
 #: admin/free-vs-pro-tab.php:28
@@ -323,11 +335,19 @@ msgstr ""
 msgid "Status for newly translated posts"
 msgstr ""
 
+#: admin/translatable-strings-tab.php:38
+msgid "String replacement is skipped on the default language."
+msgstr ""
+
+#: admin/translatable-strings-tab.php:39
+msgid "String replacement runs on all languages including the default one."
+msgstr ""
+
 #: includes/enqueue.php:91
 msgid "strings"
 msgstr ""
 
-#: admin/translatable-strings-tab.php:18
+#: admin/translatable-strings-tab.php:20
 msgid "Strings to Translate"
 msgstr ""
 
@@ -416,7 +436,7 @@ msgstr ""
 msgid "Translation Settings"
 msgstr ""
 
-#: includes/enqueue.php:83 admin/advanced-tab.php:23
+#: admin/advanced-tab.php:23 includes/enqueue.php:83
 msgid "Upgrade to Pro"
 msgstr ""
 

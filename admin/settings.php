@@ -67,7 +67,7 @@ function polytranslate_ai_strings_sanitize_callback($input)
   $sanitized = [];
   // Remove empty lines and sanitize each string
   $sanitized['translatable_strings'] = array_values(array_filter(array_map('sanitize_text_field', explode("\n", (string)($input['translatable_strings'] ?? '')))));
-
+  $sanitized['default_lang_replacement'] = isset($input['default_lang_replacement']) ? 1 : 0;
   return $sanitized;
 }
 

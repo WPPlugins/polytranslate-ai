@@ -2,9 +2,9 @@
 Contributors: almhdy, freemius
 Tags: polylang, ai translation, automatic translation, translation, translate
 Requires at least: 6.4
-Tested up to: 6.9
+Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 5.0.1
+Stable tag: 5.0.2
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -205,6 +205,9 @@ Premium version supports Elementor fully. Gutenberg works out of the box. Other 
 
 == Changelog ==
 
+= 5.0.2 =
+**IMPROVED**: Compatibility with WordPress 7.0
+🚀 **NEW**: option to enable string replacement on default language
 
 = 5.0.1 =
 🔧 **FIXED**: Referer header added to AI connection requests on google

@@ -5,9 +5,11 @@ if (!defined('ABSPATH')) exit;
   {
     private $strings = [];
     private $map     = [];
+    private $default_lang_replacement = 0;
 
     public function __construct()
     {
+      $this->default_lang_replacement = ptai_get_option('polytranslate_ai_strings', 'default_lang_replacement', 0);
       add_action('init',       [$this, 'load'], 1);
       add_action('admin_init', [$this, 'register_strings']);
       add_action('update_option_polytranslate_ai_strings', [$this, 'clear_cache']);
@@ -48,7 +50,7 @@ if (!defined('ABSPATH')) exit;
       if (
         function_exists('pll_current_language') &&
         function_exists('pll_default_language') &&
-        pll_current_language() === pll_default_language()
+        pll_current_language() === pll_default_language() && $this->default_lang_replacement === 0
       ) return;
 
       // Skip wp-admin (but NOT ajax — we handle that smartly in replace())

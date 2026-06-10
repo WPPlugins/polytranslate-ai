@@ -156,12 +156,14 @@ table.tablesorter {
 
 /** Test Connection Button */
 button.ptai-test-connections {
+  padding: revert !important;
   .dashicons {
     font-size: 16px;
     width: 16px;
     height: 16px;
-    vertical-align: text-bottom;
+    vertical-align: middle !important;
     margin-right: 5px;
+    line-height: 1 !important;
   }
 }
 .ptai-test-key-result {
@@ -193,6 +195,7 @@ button.ptai-test-connections {
   opacity: 0.6;
   span.dashicons {
     margin-right: 5px;
-    vertical-align: text-bottom;
+    vertical-align: text-top;
+    line-height: 1;
   }
 }
