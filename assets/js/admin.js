@@ -1,7 +1,7 @@
 jQuery(document).ready(function ($) {
 
   // Single translation handler
-  $(document).on('click', '.polytranslate-ai-translate-link', function (e) {
+  $(document).on('click', '.ptai-ai-translate-link', function (e) {
     e.preventDefault();
     const $link = $(this);
 
@@ -29,6 +29,88 @@ jQuery(document).ready(function ($) {
         alert(errorMessage);
       }
     });
+  });
+
+  // Single retranslate handler (posts & terms)
+  $(document).on('click', '.ptai-ai-retranslate-link', function (e) {
+    e.preventDefault();
+    const $link = $(this);
+
+    $.ajax({
+      url: $link.attr('href') + '&retranslate=true',
+      beforeSend: function () {
+        $('.polytranslate-ai-loader-overlay-container').show();
+      },
+      success: function () {
+        $('.polytranslate-ai-loader-overlay-container').hide();
+        window.location.reload();
+      },
+      error: function (xhr) {
+        $('.polytranslate-ai-loader-overlay-container').hide();
+        let errorMessage = "Retranslation failed: Unknown error";
+        if (xhr.responseJSON && xhr.responseJSON.data) {
+          errorMessage = xhr.responseJSON.data;
+        }
+        alert(errorMessage);
+      }
+    });
+  });
+
+  // Retranslate all handler (posts & terms)
+  $(document).on('click', '.ptai-ai-retranslate-all-link', function (e) {
+    e.preventDefault();
+    const selectedUrls = [];
+    // Get all target languages Links
+    const targetLanguages = $(this).closest('tr').find('td > a.ptai-ai-retranslate-link');
+    targetLanguages.each(function () {
+      const theUrl = $(this).attr('href');
+      selectedUrls.push(theUrl);
+    });
+
+    // Check if URLs were found
+    if (selectedUrls.length === 0) {
+      alert('No matching translations found for the selected language');
+      return;
+    }
+
+    // Process translations
+    // Helper to delay execution
+    function delay(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    let count = 0;
+    const promises = selectedUrls.map((url, idx) =>
+      delay(idx * 2000) // 2 seconds delay per request, sequentially spaced
+        .then(() => {
+          $('.polytranslate-ai-loader-overlay-container').show();
+          return $.ajax({
+            url: url + '&retranslate=true',
+            method: 'GET',
+            success: () => {
+              count++;
+              $('.polytranslate-ai-loader-overlay-container svg.loader-overlay text').text(count + '/' + selectedUrls.length);
+            },
+          });
+        })
+    );
+
+    Promise.allSettled(promises)
+      .then(results => {
+        const failed = results.filter(r => r.status === 'rejected');
+        const succeeded = results.filter(r => r.status === 'fulfilled').length;
+
+        $('.polytranslate-ai-loader-overlay-container svg.loader-overlay text').text(selectedUrls.length + '/' + selectedUrls.length);
+
+        setTimeout(() => {
+          $('.polytranslate-ai-loader-overlay-container').hide();
+          if (failed.length > 0) {
+            const errorMessages = failed.map(r => r.reason?.responseJSON?.data || 'Unknown error').join('\n');
+            alert(succeeded + ' translation(s) succeeded, ' + failed.length + ' failed:\n' + errorMessages);
+          }
+          window.location.reload();
+        }, 1000);
+      });
   });
 
   // AI Engine selection handler

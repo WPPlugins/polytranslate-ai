@@ -28,7 +28,7 @@ class PTAI_AI_Restrictor
             if ($('#ptai-free-ai-bulk-button').length) {
               return;
             }
-            if (!$('.row-actions .missing_translation .missing-translation-flag').length) {
+            if (!$('a.ptai-ai-translate-link').length) {
               return; // Ensure we only add if the missing translation flag is present
             }
             let button = '<a href="<?php echo esc_url($this->upgradeUrl); ?>" target="_blank" title="<?php esc_attr_e('Upgrade to Pro to unlock bulk translation', 'polytranslate-ai'); ?>" class="button" id="ptai-free-ai-bulk-button"><span class="dashicons dashicons-lock"></span><?php esc_html_e('Bulk Translate', 'polytranslate-ai'); ?></a>';

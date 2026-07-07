@@ -102,6 +102,7 @@ function polytranslate_ai_sanitize_options($input)
   $sanitized['original_publish_date'] = isset($input['original_publish_date']) ? 1 : 0;
   $sanitized['original_publish_author'] = isset($input['original_publish_author']) ? 1 : 0;
   $sanitized['bulk_translate_polylang_strings'] = isset($input['bulk_translate_polylang_strings']) ? 1 : 0;
+  $sanitized['automatic_retranslation_detection'] = isset($input['automatic_retranslation_detection']) ? 1 : 0;
   return $sanitized;
 }
 

@@ -4,7 +4,7 @@ Tags: polylang, ai translation, automatic translation, translation, translate
 Requires at least: 6.4
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 5.0.2
+Stable tag: 5.1.0
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -33,7 +33,7 @@ This plugin enhances Polylang by adding professional AI translation capabilities
 
 **This is NOT a standalone translation plugin** - it works exclusively with Polylang to add automatic translation capabilities.
 
-== 🚀 How It Works ==
+==  How It Works ==
 
 1. Install and configure Polylang.
 2. Install PolyTranslate AI.
@@ -92,6 +92,7 @@ The **Premium version** includes:
 ✨ SEO Meta Translation
 ✨ Elementor Pages Support
 ✨ Priority Support
+✨ Automatic Retranslation Detection
 
 [How to Configure Api Settings](https://www.youtube.com/watch?v=5JHaU3IGB3o)
 
@@ -205,60 +206,66 @@ Premium version supports Elementor fully. Gutenberg works out of the box. Other 
 
 == Changelog ==
 
+= 5.1.0 =
+* **NEW**: Add automatic retranslation detection option
+* **IMPROVED**: update plugin translations
+* **IMPROVED**: Remove default language on bulk translation
+* **IMPROVED**: style improvements
+
 = 5.0.2 =
-**IMPROVED**: Compatibility with WordPress 7.0
-🚀 **NEW**: option to enable string replacement on default language
+* **IMPROVED**: Compatibility with WordPress 7.0
+* **NEW**: option to enable string replacement on default language
 
 = 5.0.1 =
-🔧 **FIXED**: Referer header added to AI connection requests on google
-⚠️ **NOTICE**: Model selection tips added to API tab
-⚡ **IMPROVED**: Support most of Essential Addon fields.
+* **FIXED**: Referer header added to AI connection requests on google
+* **NOTICE**: Model selection tips added to API tab
+* **IMPROVED**: Support most of Essential Addon fields.
 
 = 5.0.0 =
-🚀 **NEW**: Move Categories, Tags & Custom Taxonomies translation to Free version
-🚀 **NEW**: Move WooCommerce categories, tags, attributes & brands translation to Free version
-🚀 **NEW**: Move Preserve publish date & author options to Free version
-🚀 **NEW**: Move Polylang register strings to Free version
-🚀 **NEW**: API connection test handler & endpoint in settings page
-⚡ **IMPROVED**: Bulk translation now continues on partial failures
-🔒 **SECURITY**: Capability check updated from edit_posts to publish_posts
-🔧 **FIXED**: Multiple translate links on same page
-🔧 **FIXED**: Broken link in row action
-🔧 **FIXED**: Source title sent as array instead of string
-🔧 **FIXED**: Fatal error when WooCommerce is inactive
-🔧 **FIXED**: Incomplete AJAX response in translation handler
-🔧 **FIXED**: Table header markup in advanced settings tab
+* **NEW**: Move Categories, Tags & Custom Taxonomies translation to Free version
+* **NEW**: Move WooCommerce categories, tags, attributes & brands translation to Free version
+* **NEW**: Move Preserve publish date & author options to Free version
+* **NEW**: Move Polylang register strings to Free version
+* **NEW**: API connection test handler & endpoint in settings page
+* **IMPROVED**: Bulk translation now continues on partial failures
+* **SECURITY**: Capability check updated from edit_posts to publish_posts
+* **FIXED**: Multiple translate links on same page
+* **FIXED**: Broken link in row action
+* **FIXED**: Source title sent as array instead of string
+* **FIXED**: Fatal error when WooCommerce is inactive
+* **FIXED**: Incomplete AJAX response in translation handler
+* **FIXED**: Table header markup in advanced settings tab
 
 = 4.1.0 =
-🔧 **FIXED**: Nested array translation in block attributes
-🔧 **FIXED**: JSON code handling in block attributes
-🔧 **FIXED**: Duplicate space in Google API calls
-🔧 **FIXED**: Redundant translations between block attributes and HTML blocks
-⚡ **IMPROVED**: Enhanced styling and performance
+* **FIXED**: Nested array translation in block attributes
+* **FIXED**: JSON code handling in block attributes
+* **FIXED**: Duplicate space in Google API calls
+* **FIXED**: Redundant translations between block attributes and HTML blocks
+* **IMPROVED**: Enhanced styling and performance
 
 = 4.0.0 =
-* 🚀 **NEW**: Automatic translation for polylang strings
-* 🚀 **NEW**: Option to register strings to polylang
-* ⚡ **IMPROVED**: Link target translation functionality
+* **NEW**: Automatic translation for polylang strings
+* **NEW**: Option to register strings to polylang
+* **IMPROVED**: Link target translation functionality
 
 = 3.0.2 =
-* 🔧 **FIXED**: Translation of content containing special characters
-* ⚡ **IMPROVED**: Block attributes translation for better Gutenberg compatibility
+* **FIXED**: Translation of content containing special characters
+* **IMPROVED**: Block attributes translation for better Gutenberg compatibility
 
 = 3.0.1 =
-* 🔧 **FIXED**: Could not extract translation array from response
+* **FIXED**: Could not extract translation array from response
 
 = 3.0.0 =
-* 🚀 **NEW**: Option to Preserve original publish author
-* 🚀 **NEW**: Smart batch translation for long content to prevent timeouts
-* 🚀 **NEW**: Reduced API cost by sending visible text only
-* 🚀 **NEW**: Rank Math focus keyword translation
-* ⚡ **IMPROVED**: Faster translation processing for large content
-* 🔧 **FIXED**: Gutenberg compatibility issues
+* **NEW**: Option to Preserve original publish author
+* **NEW**: Smart batch translation for long content to prevent timeouts
+* **NEW**: Reduced API cost by sending visible text only
+* **NEW**: Rank Math focus keyword translation
+* **IMPROVED**: Faster translation processing for large content
+* **FIXED**: Gutenberg compatibility issues
 
 
 = 2.2.0 =
-* 🚀 **NEW**: Added option to preserve original publish date
+* **NEW**: Added option to preserve original publish date
 
 = 2.1.3 =
 * Fixed Bugs
@@ -274,7 +281,7 @@ Premium version supports Elementor fully. Gutenberg works out of the box. Other 
 * Enchanced security
 
 = 2.1.0 =
-* 🚀 **NEW**: Add seo meta title translation support
+* **NEW**: Add seo meta title translation support
 * Fixed Bugs
 
 = 2.0.5 =
@@ -287,19 +294,19 @@ Premium version supports Elementor fully. Gutenberg works out of the box. Other 
 * Fixed Bugs
 
 = 2.0.2 =
-* 🚀 **NEW**: Add Translate Link Targets
+* **NEW**: Add Translate Link Targets
 
 = 2.0.1 =
 * Fixed Bugs
 
 = 2.0.0 =
-* 🚀 **NEW**: Advanced Custom Fields (ACF) complete integration - translate all ACF field types
-* 🚀 **NEW**: Meta Box plugin support - translate Meta Box custom fields  
-* 🚀 **NEW**: Universal custom fields translation - works with any custom field plugin
-* 🚀 **NEW**: Enhanced bulk translation with progress indicators
-* ⚡ **IMPROVED**: Faster translation processing for large content
-* ⚡ **IMPROVED**: Better error handling and user feedback
-* 🔧 **FIXED**: Minor UI improvements and bug fixes
+* **NEW**: Advanced Custom Fields (ACF) complete integration - translate all ACF field types
+* **NEW**: Meta Box plugin support - translate Meta Box custom fields  
+* **NEW**: Universal custom fields translation - works with any custom field plugin
+* **NEW**: Enhanced bulk translation with progress indicators
+* **IMPROVED**: Faster translation processing for large content
+* **IMPROVED**: Better error handling and user feedback
+* **FIXED**: Minor UI improvements and bug fixes
 
 = 1.1.0 =
 * NEW: Added compatibility for translating Elementor pages
@@ -307,6 +314,6 @@ Premium version supports Elementor fully. Gutenberg works out of the box. Other 
 * FIXED: Various stability improvements
 
 = 1.0.0 =
-* 🎉 Initial release with OpenAI, DeepL, Google Translate, and OpenRouter support
-* ✅ Free translation for posts, pages, and WooCommerce products
-* ✅ Premium features for taxonomies and SEO plugin integration
+* Initial release with OpenAI, DeepL, Google Translate, and OpenRouter support
+* Free translation for posts, pages, and WooCommerce products
+* Premium features for taxonomies and SEO plugin integration

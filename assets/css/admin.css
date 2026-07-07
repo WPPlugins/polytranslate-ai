@@ -199,3 +199,141 @@ button.ptai-test-connections {
     line-height: 1;
   }
 }
+
+/** Action Links */
+a.pll_column_flag {
+  display: inline-block;
+  margin-bottom: 2px;
+  margin-left: 1px;
+}
+#ptai-ai-action-link {
+  display: block;
+  width: fit-content;
+  &.ptai-ai-retranslate-all-link{
+    margin-top: 5px;
+  }
+  &.ptai-ai-retranslate-link{
+    margin-top: 5px;
+  }
+  &.ptai-ai-translate-link{
+    margin:5px 0 0 3px;
+  }
+}
+
+/** Meta fields debug table (row action) */
+.polytranslate-ai-meta-wrap {
+  margin: 8px 0 4px;
+  width: 100%;
+  min-width: 480px;
+  max-width: 760px;
+  max-height: 400px;
+  overflow: auto;
+  border: 1px solid #c3c4c7;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.polytranslate-ai-meta-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  background: linear-gradient(180deg, #f6f7f7 0%, #f0f0f1 100%);
+  border-bottom: 1px solid #c3c4c7;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1d2327;
+  letter-spacing: 0.01em;
+}
+.polytranslate-ai-meta-header .dashicons {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+  color: #2271b1;
+  line-height: 1;
+}
+.polytranslate-ai-meta-header .ptai-meta-count {
+  margin-left: auto;
+  background: #2271b1;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 4px 9px;
+  border-radius: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+table.polytranslate-ai-meta-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12.5px;
+  color: #1d2327;
+  background: #fff;
+}
+table.polytranslate-ai-meta-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #f6f7f7;
+  font-weight: 600;
+  text-align: left;
+  padding: 9px 14px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #50575e;
+  border-bottom: 1px solid #dcdcde;
+  white-space: nowrap;
+}
+table.polytranslate-ai-meta-table tbody td {
+  padding: 8px 14px;
+  border-bottom: 1px solid #f0f0f1;
+  vertical-align: top;
+  background: #fff;
+  transition: background-color 0.15s ease;
+}
+table.polytranslate-ai-meta-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+table.polytranslate-ai-meta-table tbody tr:hover td {
+  background-color: #f0f6fc;
+}
+table.polytranslate-ai-meta-table .ptai-meta-key {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  color: #2271b1;
+  font-weight: 500;
+  white-space: nowrap;
+  width: 1%;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-width: 240px;
+}
+table.polytranslate-ai-meta-table .ptai-meta-value {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  color: #2c3338;
+  max-width: 600px;
+}
+table.polytranslate-ai-meta-table .ptai-meta-empty td {
+  padding: 16px 14px;
+  text-align: center;
+  color: #646970;
+  font-style: italic;
+}
+
+@media (max-width: 782px) {
+  .polytranslate-ai-meta-wrap { max-height: 320px; min-width: 0; }
+  table.polytranslate-ai-meta-table thead th,
+  table.polytranslate-ai-meta-table tbody td { padding: 8px 10px; }
+  table.polytranslate-ai-meta-table .ptai-meta-key,
+  table.polytranslate-ai-meta-table .ptai-meta-value { max-width: 100%; }
+}

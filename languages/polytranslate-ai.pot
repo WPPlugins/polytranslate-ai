@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PolyTranslate AI for Polylang\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-10 07:42+0000\n"
+"POT-Creation-Date: 2026-07-05 21:28+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -16,6 +16,12 @@ msgstr ""
 "X-Loco-Version: 2.8.0; wp-6.8.3; php-8.4.5\n"
 "X-Domain: polytranslate-ai"
 
+#: admin/translation-tab.php:187
+msgid ""
+", any custom field not selected there will not trigger the update icon, even "
+"if it changes."
+msgstr ""
+
 #: admin/translatable-strings-tab.php:25
 msgid ""
 "Add or remove strings that will be registered with Polylang for translation. "
@@ -26,12 +32,16 @@ msgstr ""
 msgid "Add the AI model for translations."
 msgstr ""
 
-#: admin/translation-tab.php:85
+#: admin/translation-tab.php:86
 msgid "Adjust links in posts so they point to the translated content"
 msgstr ""
 
-#: admin/advanced-tab.php:39 admin/settings.php:183
+#: admin/advanced-tab.php:39 admin/settings.php:184
 msgid "Advanced Settings"
+msgstr ""
+
+#: admin/translation-tab.php:186
+msgid "Advanced Settings → Translatable Meta Fields"
 msgstr ""
 
 #. Description of the plugin
@@ -48,8 +58,12 @@ msgstr ""
 msgid "Almhdy"
 msgstr ""
 
-#: admin/settings.php:168
+#: admin/settings.php:169
 msgid "API Settings"
+msgstr ""
+
+#: admin/translation-tab.php:168
+msgid "Automatic Retranslation Detection"
 msgstr ""
 
 #: admin/api-tab.php:178
@@ -68,11 +82,11 @@ msgstr ""
 msgid "Bulk Translate"
 msgstr ""
 
-#: admin/translation-tab.php:116 admin/free-vs-pro-tab.php:32
+#: admin/translation-tab.php:117 admin/free-vs-pro-tab.php:32
 msgid "Bulk Translation"
 msgstr ""
 
-#: admin/bulk-actions.php:74
+#: admin/bulk-actions.php:76
 msgid "Cancel"
 msgstr ""
 
@@ -96,6 +110,10 @@ msgstr ""
 msgid "Connection successful!"
 msgstr ""
 
+#: admin/translation-tab.php:185
+msgid "Custom fields are only tracked if they're selected under "
+msgstr ""
+
 #: admin/advanced-tab.php:28
 msgid "Custom Fields Translation"
 msgstr ""
@@ -116,11 +134,11 @@ msgstr ""
 msgid "DeepL API Key"
 msgstr ""
 
-#: admin/translation-tab.php:40
+#: admin/translation-tab.php:41
 msgid "Draft"
 msgstr ""
 
-#: admin/translation-tab.php:48
+#: admin/translation-tab.php:49
 msgid "Enable Features"
 msgstr ""
 
@@ -154,7 +172,7 @@ msgstr ""
 msgid "Free"
 msgstr ""
 
-#: admin/settings.php:187
+#: admin/settings.php:188
 msgid "Free vs Pro"
 msgstr ""
 
@@ -196,16 +214,28 @@ msgstr ""
 msgid "Items to Scan"
 msgstr ""
 
-#: admin/translation-tab.php:107
+#: admin/translation-tab.php:108
 msgid "Keep the original author"
 msgstr ""
 
-#: admin/translation-tab.php:96
+#: admin/translation-tab.php:97
 msgid "Keep the original publish date"
 msgstr ""
 
 #: admin/advanced-tab.php:69 admin/advanced-tab.php:108
 msgid "Meta Field"
+msgstr ""
+
+#: admin/row-actions.php:364 admin/row-actions.php:365
+msgid "Meta fields"
+msgstr ""
+
+#: admin/row-actions.php:367
+msgid "Meta Key"
+msgstr ""
+
+#: admin/row-actions.php:368
+msgid "Meta Value"
 msgstr ""
 
 #: admin/advanced-tab.php:55
@@ -238,7 +268,7 @@ msgstr ""
 msgid "Overwrite existing"
 msgstr ""
 
-#: admin/translation-tab.php:38
+#: admin/translation-tab.php:39
 msgid "Pending Review"
 msgstr ""
 
@@ -250,11 +280,11 @@ msgstr ""
 msgid "Polylang Strings Bulk Auto Translation"
 msgstr ""
 
-#: admin/translation-tab.php:153
+#: admin/translation-tab.php:154
 msgid "Polylang Strings Bulk Translation"
 msgstr ""
 
-#: admin/settings.php:10 admin/settings.php:11 admin/settings.php:163
+#: admin/settings.php:10 admin/settings.php:11 admin/settings.php:164
 msgid "Polytranslate AI"
 msgstr ""
 
@@ -274,11 +304,11 @@ msgstr ""
 msgid "Post Type Meta Fields"
 msgstr ""
 
-#: admin/translation-tab.php:104 admin/free-vs-pro-tab.php:26
+#: admin/translation-tab.php:105 admin/free-vs-pro-tab.php:26
 msgid "Preserve Original Author"
 msgstr ""
 
-#: admin/translation-tab.php:93
+#: admin/translation-tab.php:94
 msgid "Preserve Original Date"
 msgstr ""
 
@@ -298,7 +328,7 @@ msgstr ""
 msgid "Pro Feature Notice:"
 msgstr ""
 
-#: admin/translation-tab.php:36
+#: admin/translation-tab.php:37
 msgid "Publish"
 msgstr ""
 
@@ -306,7 +336,7 @@ msgstr ""
 msgid "Register Polylang Strings"
 msgstr ""
 
-#: admin/settings.php:176
+#: admin/settings.php:177
 msgid "Register Strings"
 msgstr ""
 
@@ -314,16 +344,16 @@ msgstr ""
 msgid "Search"
 msgstr ""
 
-#: admin/translation-tab.php:131
+#: admin/translation-tab.php:132
 msgid "SEO Meta Descriptions Translation"
 msgstr ""
 
-#: admin/translation-tab.php:142
+#: admin/translation-tab.php:143
 msgid "SEO Meta Titles Translation"
 msgstr ""
 
 #. page title
-#: polytranslate-ai.php:127 admin/settings.php:20
+#: polytranslate-ai.php:134 admin/settings.php:20
 msgid "Settings"
 msgstr ""
 
@@ -331,7 +361,7 @@ msgstr ""
 msgid "Show Meta Fields"
 msgstr ""
 
-#: admin/translation-tab.php:42
+#: admin/translation-tab.php:43
 msgid "Status for newly translated posts"
 msgstr ""
 
@@ -351,7 +381,7 @@ msgstr ""
 msgid "Strings to Translate"
 msgstr ""
 
-#: admin/bulk-actions.php:75
+#: admin/bulk-actions.php:77
 msgid "Submit"
 msgstr ""
 
@@ -380,15 +410,21 @@ msgstr ""
 msgid "Testing connection..."
 msgstr ""
 
+#: admin/translation-tab.php:183
+msgid ""
+"This only tracks changes made while this option is enabled. If you disable "
+"it and re-enable it later, or if a translation was created before this "
+"feature existed, it won't automatically appear as outdated. To force it to "
+"show as needing an update, edit and save the original post: changing the "
+"title only updates the title, changing the content only updates the content, "
+"and so on for excerpt and tracked custom fields, each is tracked separately."
+msgstr ""
+
 #: admin/advanced-tab.php:70 admin/advanced-tab.php:109
 msgid "Translatable"
 msgstr ""
 
-#: admin/row-actions.php:92
-msgid "Translate"
-msgstr ""
-
-#: admin/translation-tab.php:56
+#: admin/translation-tab.php:57
 msgid "Translate Categories"
 msgstr ""
 
@@ -400,11 +436,11 @@ msgstr ""
 msgid "Translate Custom Post Types"
 msgstr ""
 
-#: admin/translation-tab.php:74 admin/free-vs-pro-tab.php:22
+#: admin/translation-tab.php:75 admin/free-vs-pro-tab.php:22
 msgid "Translate Custom Taxonomies"
 msgstr ""
 
-#: admin/translation-tab.php:82 admin/free-vs-pro-tab.php:24
+#: admin/translation-tab.php:83 admin/free-vs-pro-tab.php:24
 msgid "Translate Link Targets"
 msgstr ""
 
@@ -416,15 +452,21 @@ msgstr ""
 msgid "Translate SEO Meta Titles and Descriptions"
 msgstr ""
 
-#: admin/translation-tab.php:64
+#: admin/translation-tab.php:65
 msgid "Translate Tags"
+msgstr ""
+
+#. %s: Language name.
+#: admin/row-actions.php:178
+#, php-format
+msgid "Translate to %s"
 msgstr ""
 
 #: admin/free-vs-pro-tab.php:19
 msgid "Translate WooCommerce Products"
 msgstr ""
 
-#: admin/translation-tab.php:31
+#: admin/translation-tab.php:32
 msgid "Translated Post Status"
 msgstr ""
 
@@ -432,24 +474,34 @@ msgstr ""
 msgid "Translating"
 msgstr ""
 
-#: admin/settings.php:172
+#: admin/settings.php:173
 msgid "Translation Settings"
+msgstr ""
+
+#. %s: Language name.
+#: admin/row-actions.php:196 admin/row-actions.php:244
+#, php-format
+msgid "Update %s"
+msgstr ""
+
+#: admin/row-actions.php:227 admin/row-actions.php:275
+msgid "Update all translations"
 msgstr ""
 
 #: admin/advanced-tab.php:23 includes/enqueue.php:83
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: admin/translation-tab.php:133 admin/translation-tab.php:144
-#: admin/translation-tab.php:158
+#: admin/translation-tab.php:134 admin/translation-tab.php:145
+#: admin/translation-tab.php:159 admin/translation-tab.php:173
 msgid "Upgrade to Pro to Unlock"
 msgstr ""
 
-#: admin/translation-tab.php:121
+#: admin/translation-tab.php:122
 msgid "Upgrade to Pro to unlock"
 msgstr ""
 
-#: admin/settings.php:181
+#: admin/settings.php:182
 msgid "Upgrade to Pro to unlock advanced settings"
 msgstr ""
 
@@ -461,13 +513,20 @@ msgstr ""
 msgid "Upgrade to Pro ➜"
 msgstr ""
 
-#: admin/translation-tab.php:156
+#: admin/translation-tab.php:157
 msgid ""
 "When enabled, you can bulk translate Polylang strings from the Translatable "
 "Strings tab."
 msgstr ""
 
-#: admin/translation-tab.php:119
+#: admin/translation-tab.php:171
+msgid ""
+"When the original content is updated, PolyTranslate AI will automatically "
+"flag existing translations as outdated and show an update icon next to them "
+"in the post list, so you know exactly which translations need refreshing."
+msgstr ""
+
+#: admin/translation-tab.php:120
 msgid ""
 "When using Bulk Translation for Categories, Tags, or Custom Taxonomies, you "
 "must translate parent terms first before translating their child terms."
@@ -506,6 +565,10 @@ msgstr ""
 
 #: includes/enqueue.php:87
 msgid "⏳ Working…"
+msgstr ""
+
+#: admin/translation-tab.php:182
+msgid "⚠️ Important: Automatic Retranslation Detection Option"
 msgstr ""
 
 #: admin/api-tab.php:177
