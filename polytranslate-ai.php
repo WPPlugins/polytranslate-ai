@@ -3,12 +3,11 @@
 /**
  * Plugin Name: PolyTranslate AI for Polylang
  * Description: AI automatic translation for Polylang. Translate posts, pages, WooCommerce, ACF, SEO meta & custom fields using OpenAI, DeepL, Google or OpenRouter.
- * Version: 5.1.1
+ * Version: 5.1.2
  * Author: Almhdy
  * Text Domain: polytranslate-ai
  * Domain Path: /languages
  * Author URI: https://github.com/almhdy
- * Requires Plugins: polylang
  * License: GPLv3
  * License URI: https://opensource.org/licenses/GPL-3.0
  */
@@ -81,7 +80,7 @@ if ( function_exists( 'ptai_fs' ) ) {
         }
     }
 
-    define( 'PTAI_PLUGIN_VERSION', '5.1.1' );
+    define( 'PTAI_PLUGIN_VERSION', '5.1.2' );
     define( 'PTAI_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
     define( 'PTAI_INCLUDES_DIR', PTAI_PLUGIN_DIR . 'includes/' );
     define( 'PTAI_ADMIN_DIR', PTAI_PLUGIN_DIR . 'admin/' );
@@ -127,11 +126,3 @@ function ptai_fs_uninstall_cleanup() {
 
 // Register uninstall callback with Freemius.
 ptai_fs()->add_action( 'after_uninstall', 'ptai_fs_uninstall_cleanup' );
-// Polylang dependency slug to Polylang Pro
-add_filter( 'wp_plugin_dependencies_slug', 'ptai_convert_polylang_to_polylang_pro' );
-function ptai_convert_polylang_to_polylang_pro(  $slug  ) {
-    if ( 'polylang' === $slug ) {
-        $slug = 'polylang-pro';
-    }
-    return $slug;
-}
