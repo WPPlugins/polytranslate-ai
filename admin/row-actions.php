@@ -9,6 +9,10 @@ if (!defined('ABSPATH')) exit;
  * Always translates FROM the default-language original, even when viewing
  * a non-default row — chaining translation through an intermediate
  * language compounds errors, so every link resolves back to the source.
+ * The only exception: when no default-language original exists (content
+ * written directly in a non-default language), that post/term acts as its
+ * own source so every missing language — including the default one — can
+ * still be created from its row.
  */
 class PTAI_Row_Translations
 {
@@ -100,10 +104,15 @@ class PTAI_Row_Translations
             return '';
         }
 
-        // Always resolve back to the default-language original, even when viewing a non-default row
-        $default_id = $source_lang === $default_lang ? $post_id : pll_get_post($post_id, $default_lang);
+        // Always resolve back to the default-language original, even when viewing a non-default row.
+        $default_id  = $source_lang === $default_lang ? $post_id : pll_get_post($post_id, $default_lang);
+        $source_slug = $default_lang;
         if (!$default_id) {
-            return ''; // No default-language original to translate from
+            // No default-language original exists (e.g. the post was written directly in a
+            // non-default language): the post itself acts as the translation source so its
+            // row can create every missing language — including the default one.
+            $default_id  = $post_id;
+            $source_slug = $source_lang;
         }
 
         // The post's own language column — "update all" lives here, default-language rows only
@@ -124,7 +133,7 @@ class PTAI_Row_Translations
         }
 
         $lang = $this->get_language($target_slug);
-        return $lang ? $this->get_create_link('post_type=' . get_post_type($default_id) . '&id=' . $default_id, $default_lang, $lang) : '';
+        return $lang ? $this->get_create_link('post_type=' . get_post_type($default_id) . '&id=' . $default_id, $source_slug, $lang) : '';
     }
 
     private function get_term_flag_html($term_id, $target_slug, $default_lang)
@@ -143,10 +152,15 @@ class PTAI_Row_Translations
             return '';
         }
 
-        // Always resolve back to the default-language original, even when viewing a non-default row
-        $default_id = $source_lang === $default_lang ? $term_id : pll_get_term($term_id, $default_lang);
+        // Always resolve back to the default-language original, even when viewing a non-default row.
+        $default_id  = $source_lang === $default_lang ? $term_id : pll_get_term($term_id, $default_lang);
+        $source_slug = $default_lang;
         if (!$default_id) {
-            return '';
+            // No default-language original exists (e.g. the term was created directly in a
+            // non-default language): the term itself acts as the translation source so its
+            // row can create every missing language — including the default one.
+            $default_id  = $term_id;
+            $source_slug = $source_lang;
         }
 
         // The term's own language column — "update all" lives here, default-language rows only
@@ -167,7 +181,7 @@ class PTAI_Row_Translations
         }
 
         $lang = $this->get_language($target_slug);
-        return $lang ? $this->get_create_link("post_type={$term->taxonomy}&term_id={$default_id}", $default_lang, $lang) : '';
+        return $lang ? $this->get_create_link("post_type={$term->taxonomy}&term_id={$default_id}", $source_slug, $lang) : '';
     }
 
     /** Create a missing translation — goes through the original create endpoint. */
