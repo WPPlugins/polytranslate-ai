@@ -27,6 +27,7 @@ function polytranslate_ai_translate_content_ajax_handler() {
     $postType = sanitize_text_field( wp_unslash( $_REQUEST['post_type'] ) );
     $targetLang = sanitize_text_field( wp_unslash( $_REQUEST['slug'] ) );
     $sourceLang = sanitize_text_field( wp_unslash( $_REQUEST['source'] ) );
+    $preserveOriginalTitles = ptai_get_option( 'polytranslate_ai_options', 'preserve_original_titles', 0 );
     $translatedTitle = '';
     $translatedContent = '';
     // Check post type
@@ -63,9 +64,9 @@ function polytranslate_ai_translate_content_ajax_handler() {
             // For regular posts/pages, use the smart content handler (JSON array approach)
             $translatedContent = ( !empty( $sourceContent ) ? ptai_translate_content( $sourceContent, $targetLang, $sourceLang ) : '' );
         }
-        // Translate title using JSON array format (single item array)
+        // Translate title using JSON array format (single item array), or keep the original title when preserving is enabled
         $translatedTitle = $sourceTitle;
-        if ( !empty( $sourceTitle ) ) {
+        if ( !$preserveOriginalTitles && !empty( $sourceTitle ) ) {
             $titleResult = ptai_call_translation_ai( [$sourceTitle], $targetLang, $sourceLang );
             if ( is_array( $titleResult ) && isset( $titleResult['success'] ) && $titleResult['success'] === false ) {
                 wp_send_json_error( 'Translation failed: ' . $titleResult['error'], 500 );
@@ -195,12 +196,15 @@ function polytranslate_ai_translate_content_ajax_handler() {
         }
         $sourceTitle = $sourceTerm->name;
         $sourceContent = $sourceTerm->description;
-        // Translate title
-        $titleResult = ptai_call_translation_ai( [$sourceTitle], $targetLang, $sourceLang );
-        if ( is_array( $titleResult ) && isset( $titleResult['success'] ) && $titleResult['success'] === false ) {
-            wp_send_json_error( 'Translation failed: ' . $titleResult['error'], 500 );
+        // Translate title (or keep the original term name when preserving is enabled)
+        $translatedTitle = $sourceTitle;
+        if ( !$preserveOriginalTitles ) {
+            $titleResult = ptai_call_translation_ai( [$sourceTitle], $targetLang, $sourceLang );
+            if ( is_array( $titleResult ) && isset( $titleResult['success'] ) && $titleResult['success'] === false ) {
+                wp_send_json_error( 'Translation failed: ' . $titleResult['error'], 500 );
+            }
+            $translatedTitle = ( is_array( $titleResult ) && isset( $titleResult[0] ) ? $titleResult[0] : $sourceTitle );
         }
-        $translatedTitle = ( is_array( $titleResult ) && isset( $titleResult[0] ) ? $titleResult[0] : $sourceTitle );
         // Translate description
         $translatedContent = '';
         if ( !empty( $sourceContent ) ) {

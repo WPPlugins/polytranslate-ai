@@ -13,12 +13,13 @@ function polytranslate_ai_api_page()
   $openai_temperature = ptai_get_option('polytranslate_ai_api_options', 'openai_temperature', '0.1');
   $deepl_api_key = ptai_get_option('polytranslate_ai_api_options', 'deepl_api_key', '');
   $google_api_key = ptai_get_option('polytranslate_ai_api_options', 'google_api_key', '');
+  $custom_prompt = ptai_get_option('polytranslate_ai_api_options', 'custom_prompt', '');
 ?>
 
-  <form x-data="ptaiApiTest" method="post" action="options.php" class="polytranslate-ai-settings-form">
+  <form x-data="{ apiEngine: '<?php echo esc_attr($api_engine); ?>' }" method="post" action="options.php" class="polytranslate-ai-settings-form">
     <?php settings_fields('polytranslate_ai_api_options'); ?>
 
-    <table class="form-table" id="polytranslate_ai_api_form_table">
+    <table class="form-table" id="polytranslate_ai_api_form_table" x-data="ptaiApiTest">
 
       <!-- API Engine Selection -->
       <tr>
@@ -26,7 +27,7 @@ function polytranslate_ai_api_page()
           <label for="polytranslate_ai_api_engine"><?php esc_html_e('Choose API Engine', 'polytranslate-ai'); ?></label>
         </th>
         <td>
-          <select id="polytranslate_ai_api_engine" name="polytranslate_ai_api_options[api_engine]">
+          <select id="polytranslate_ai_api_engine" x-model="apiEngine" name="polytranslate_ai_api_options[api_engine]">
             <option value="OpenRouter" <?php selected($api_engine, 'OpenRouter'); ?>>OpenRouter</option>
             <option value="OpenAI" <?php selected($api_engine, 'OpenAI'); ?>>OpenAI</option>
             <option value="DeepL" <?php selected($api_engine, 'DeepL'); ?>>DeepL</option>
@@ -83,8 +84,6 @@ function polytranslate_ai_api_page()
           </p>
         </td>
       </tr>
-
-
       <!-- OpenAI API Key Configuration -->
       <tr class="section" data-section="OpenAI" style="display: none;">
         <th scope="row">
@@ -169,10 +168,23 @@ function polytranslate_ai_api_page()
         </td>
       </tr>
 
+      <!-- Custom Prompt (shared by OpenRouter & OpenAI) -->
+      <tr class="section" data-section="OpenAI OpenRouter" style="display: none;">
+        <th scope="row">
+          <label for="polytranslate_custom_prompt_openai"><?php esc_html_e('Custom AI Prompt', 'polytranslate-ai'); ?></label>
+        </th>
+        <td>
+          <textarea id="polytranslate_custom_prompt_openai" name="polytranslate_ai_api_options[custom_prompt]" rows="5" class="large-text code" placeholder="<?php esc_attr_e('e.g. Always use a formal tone, keep brand names untranslated, and adapt units to the target region.', 'polytranslate-ai'); ?>"><?php echo esc_textarea($custom_prompt); ?></textarea>
+          <p class="description">
+            <?php esc_html_e('Optional. Extra instructions appended to the AI system prompt for every translation request.', 'polytranslate-ai'); ?>
+          </p>
+        </td>
+      </tr>
+
     </table>
 
     <?php submit_button(); ?>
-    <div class="notice notice-warning inline" style="margin: 15px 0 0 0; padding: 12px 15px; max-width:800px">
+    <div x-cloak x-show="apiEngine === 'OpenAI' || apiEngine === 'OpenRouter'" class="notice notice-warning inline" style="margin: 15px 0 0 0; padding: 12px 15px; max-width:800px">
       <p>
         <strong><?php esc_html_e('⚠️ Important: Model Selection Tips', 'polytranslate-ai'); ?></strong><br><br>
         <?php esc_html_e('Avoid using thinking or reasoning models as they are designed for complex problem-solving and will cause slow responses or timeout errors during translation. This includes: DeepSeek R1, DeepSeek V4 Pro/Flash (thinking mode), Claude 3.7+ with reasoning, Gemini 2.5/3 Pro/Flash thinking variants, QwQ, any OpenAI o-series (o1, o3, o4-mini), GPT-5 Thinking variants, or any model with "thinking", "reasoning" or "R1" in its name. For OpenRouter and OpenAI, stick to standard fast models like GPT-4.1 mini or Gemini 2.5 Flash Lite.', 'polytranslate-ai'); ?>

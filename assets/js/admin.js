@@ -117,15 +117,15 @@ jQuery(document).ready(function ($) {
   const selectedEngine = $('#polytranslate_ai_api_form_table #polytranslate_ai_api_engine');
   const initial = selectedEngine.val();
 
-  $(`#polytranslate_ai_api_form_table .section[data-section='${initial}'] input.required`).attr('required', 'required'); // Add required attribute
-  $(`#polytranslate_ai_api_form_table .section[data-section='${initial}']`).show();
+  $(`#polytranslate_ai_api_form_table .section[data-section~='${initial}'] input.required`).attr('required', 'required'); // Add required attribute
+  $(`#polytranslate_ai_api_form_table .section[data-section~='${initial}']`).show();
 
   selectedEngine.on('change', function () {
     const selected = $(this).val();
     $('#polytranslate_ai_api_form_table .section input.required').removeAttr('required');
-    $(`#polytranslate_ai_api_form_table .section[data-section='${selected}'] input.required`).attr('required', 'required');
+    $(`#polytranslate_ai_api_form_table .section[data-section~='${selected}'] input.required`).attr('required', 'required');
     $('#polytranslate_ai_api_form_table .section').hide();
-    $(`#polytranslate_ai_api_form_table .section[data-section='${selected}']`).show();
+    $(`#polytranslate_ai_api_form_table .section[data-section~='${selected}']`).show();
   });
 
   // Update Range Input Value

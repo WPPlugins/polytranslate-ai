@@ -85,6 +85,7 @@ function polytranslate_ai_sanitize_api_options($input)
   $sanitized['openai_temperature'] = sanitize_text_field($input['openai_temperature'] ?? '0.1');
   $sanitized['deepl_api_key'] = sanitize_text_field($input['deepl_api_key'] ?? '');
   $sanitized['google_api_key'] = sanitize_text_field($input['google_api_key'] ?? '');
+  $sanitized['custom_prompt'] = isset($input['custom_prompt']) ? sanitize_textarea_field(wp_unslash($input['custom_prompt'])) : '';
   return $sanitized;
 }
 
@@ -101,6 +102,7 @@ function polytranslate_ai_sanitize_options($input)
   $sanitized['translate_link_targets'] = isset($input['translate_link_targets']) ? 1 : 0;
   $sanitized['original_publish_date'] = isset($input['original_publish_date']) ? 1 : 0;
   $sanitized['original_publish_author'] = isset($input['original_publish_author']) ? 1 : 0;
+  $sanitized['preserve_original_titles'] = isset($input['preserve_original_titles']) ? 1 : 0;
   $sanitized['bulk_translate_polylang_strings'] = isset($input['bulk_translate_polylang_strings']) ? 1 : 0;
   $sanitized['automatic_retranslation_detection'] = isset($input['automatic_retranslation_detection']) ? 1 : 0;
   return $sanitized;

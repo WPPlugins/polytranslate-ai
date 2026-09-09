@@ -11,7 +11,7 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
             'alpine-js',
             plugin_dir_url( __DIR__ ) . 'assets/js/alpinejs.min.js',
             [],
-            '3.15.8',
+            '3.17.2',
             [
                 'strategy' => 'defer',
             ]

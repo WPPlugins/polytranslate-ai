@@ -38,6 +38,11 @@ span.polytranslate-ai-pro-icon {
   font-size: 10px;
 }
 
+#polytranslate_custom_prompt,
+#polytranslate_custom_prompt_openai {
+ max-width: 500px;
+}
+
 /* DataTables */
 div.dt-container .dt-search input {
   background-color: #fff;

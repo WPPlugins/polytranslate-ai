@@ -87,7 +87,7 @@ function ptai_get_translation_system_prompt($defaultLang, $langName, $sourceLang
 {
   $defaultLang = (!empty($sourceLang)) ? 'from ' . $defaultLang : '';
 
-  return sprintf(
+  $prompt = sprintf(
     'You are a professional translator. You MUST respond with ONLY valid JSON - nothing else.
 
 MANDATORY RESPONSE FORMAT:
@@ -116,6 +116,14 @@ Output: {"translations": ["Bonjour", "<p>Monde</p>", "[gallery]"]}',
     $defaultLang,
     $langName
   );
+
+  // Append optional custom instructions configured by the site admin.
+  $customPrompt = ptai_get_option('polytranslate_ai_api_options', 'custom_prompt', '');
+  if (!empty(trim($customPrompt))) {
+    $prompt .= "\n\nADDITIONAL USER INSTRUCTIONS (you must still obey every JSON rule above):\n" . $customPrompt;
+  }
+
+  return $prompt;
 }
 
 /**

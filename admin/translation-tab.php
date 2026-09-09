@@ -15,6 +15,7 @@ function polytranslate_ai_translation_settings_page()
   $translate_link_targets = ptai_get_option('polytranslate_ai_options', 'translate_link_targets', 1);
   $original_publish_date = ptai_get_option('polytranslate_ai_options', 'original_publish_date', 0);
   $original_publish_author = ptai_get_option('polytranslate_ai_options', 'original_publish_author', 0);
+  $preserve_original_titles = ptai_get_option('polytranslate_ai_options', 'preserve_original_titles', 0);
   $bulk_translate_polylang_strings = ptai_get_option('polytranslate_ai_options', 'bulk_translate_polylang_strings', 0);
   $automatic_retranslation = ptai_get_option('polytranslate_ai_options', 'automatic_retranslation_detection', 0);
   $premium = ptai_fs()->can_use_premium_code__premium_only() ? true : false;
@@ -106,6 +107,17 @@ function polytranslate_ai_translation_settings_page()
             </label>
             <span style="vertical-align: middle;  color: #515962;"
               title="<?php esc_html_e('Keep the original author', 'polytranslate-ai'); ?>"
+              class="dashicons dashicons-info"></span>
+          </p>
+          <!-- Preserve Original Title -->
+          <p>
+            <label>
+              <input type="checkbox" class="checkbox-toggle-switch" id="polytranslate_ai_preserve_original_titles"
+                name="polytranslate_ai_options[preserve_original_titles]" <?php checked($preserve_original_titles, 1); ?> />
+              <?php esc_html_e('Preserve Original Title', 'polytranslate-ai'); ?>
+            </label>
+            <span style="vertical-align: middle; color: #515962;"
+              title="<?php esc_html_e('Keep the original title for translated posts, pages and terms instead of translating it. When enabled, titles are copied as-is from the original language.', 'polytranslate-ai'); ?>"
               class="dashicons dashicons-info"></span>
           </p>
           <!-- Enable Bulk Translation -->
