@@ -18,14 +18,14 @@ class PTAI_Test_Api_Connection
     check_ajax_referer('ptai_nonce', 'nonce');
 
     if (!current_user_can('manage_options')) {
-      wp_send_json_error('Unauthorized');
+      wp_send_json_error(esc_html__('Unauthorized', 'polytranslate-ai'));
     }
 
     $provider = sanitize_text_field(wp_unslash($_POST['provider'] ?? ''));
     $api_key  = sanitize_text_field(wp_unslash($_POST['api_key'] ?? ''));
 
     if (empty($api_key)) {
-      wp_send_json_error('API key is required');
+      wp_send_json_error(esc_html__('API key is required', 'polytranslate-ai'));
     }
 
     $response = null;
@@ -76,7 +76,7 @@ class PTAI_Test_Api_Connection
         break;
 
       default:
-        wp_send_json_error('Invalid provider');
+        wp_send_json_error(esc_html__('Invalid provider', 'polytranslate-ai'));
     }
 
     if (is_wp_error($response)) {
@@ -86,9 +86,15 @@ class PTAI_Test_Api_Connection
     $code = wp_remote_retrieve_response_code($response);
 
     if ($code !== 200) {
-      wp_send_json_error("HTTP $code - Check your API key and quota");
+      wp_send_json_error(
+        sprintf(
+          /* translators: %s: HTTP status code returned by the API. */
+          esc_html__('HTTP %s - Check your API key and quota', 'polytranslate-ai'),
+          $code
+        )
+      );
     }
-    wp_send_json_success('Connection successful!');
+    wp_send_json_success(esc_html__('Connection successful!', 'polytranslate-ai'));
   }
 }
 

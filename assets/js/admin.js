@@ -1,3 +1,5 @@
+const ptaiI18n = window.ptaiData?.i18n || {};
+
 jQuery(document).ready(function ($) {
 
   // Single translation handler
@@ -20,7 +22,7 @@ jQuery(document).ready(function ($) {
         $('.polytranslate-ai-loader-overlay-container').hide();
         //  console.log('Error:', status, error, xhr);
         // Extract error message
-        let errorMessage = "Translation failed: Unknown error";
+        let errorMessage = ptaiI18n.translationFailed || 'Translation failed: Unknown error';
         if (xhr.responseJSON && xhr.responseJSON.data) {
           errorMessage = xhr.responseJSON.data;
         }
@@ -47,7 +49,7 @@ jQuery(document).ready(function ($) {
       },
       error: function (xhr) {
         $('.polytranslate-ai-loader-overlay-container').hide();
-        let errorMessage = "Retranslation failed: Unknown error";
+        let errorMessage = ptaiI18n.retranslationFailed || 'Retranslation failed: Unknown error';
         if (xhr.responseJSON && xhr.responseJSON.data) {
           errorMessage = xhr.responseJSON.data;
         }
@@ -69,7 +71,7 @@ jQuery(document).ready(function ($) {
 
     // Check if URLs were found
     if (selectedUrls.length === 0) {
-      alert('No matching translations found for the selected language');
+      alert(ptaiI18n.noMatches || 'No matching translations found for the selected language');
       return;
     }
 
@@ -105,8 +107,11 @@ jQuery(document).ready(function ($) {
         setTimeout(() => {
           $('.polytranslate-ai-loader-overlay-container').hide();
           if (failed.length > 0) {
-            const errorMessages = failed.map(r => r.reason?.responseJSON?.data || 'Unknown error').join('\n');
-            alert(succeeded + ' translation(s) succeeded, ' + failed.length + ' failed:\n' + errorMessages);
+            const errorMessages = failed.map(r => r.reason?.responseJSON?.data || ptaiI18n.unknownError || 'Unknown error').join('\n');
+            const summary = (ptaiI18n.bulkResult || '%1$s translation(s) succeeded, %2$s failed:')
+              .replace('%1$s', succeeded)
+              .replace('%2$s', failed.length);
+            alert(summary + '\n' + errorMessages);
           }
           window.location.reload();
         }, 1000);
@@ -150,7 +155,7 @@ document.addEventListener('alpine:init', () => {
       const keyInput = td.querySelector('input[type="password"]');
 
       if (!keyInput?.value.trim()) {
-        alert('Please enter your API key first');
+        alert(ptaiI18n.enterApiKey || 'Please enter your API key first');
         return;
       }
 
@@ -159,7 +164,7 @@ document.addEventListener('alpine:init', () => {
 
       button.disabled = true;
       resultSpan.style.display = 'inline-block';
-      resultSpan.innerHTML = '<span style="color:#607d8b;">Testing...</span>';
+      resultSpan.innerHTML = '<span style="color:#607d8b;">' + (ptaiI18n.testingConnection || 'Testing...') + '</span>';
 
       const formData = new FormData();
       formData.append('action', 'ptai_test_api_connection');
@@ -180,7 +185,7 @@ document.addEventListener('alpine:init', () => {
           resultSpan.innerHTML = `<span style="color:red;">❌ ${data.data}</span>`;
         }
       } catch (err) {
-        resultSpan.innerHTML = '<span style="color:red;">❌ Network error</span>';
+        resultSpan.innerHTML = '<span style="color:red;">❌ ' + (ptaiI18n.networkError || 'Network error') + '</span>';
         console.error(err);
       }
     }

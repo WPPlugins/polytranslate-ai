@@ -178,6 +178,10 @@ function polytranslate_ai_settings_page()
         class="nav-tab" :class="{'nav-tab-active' : tab==='strings' }">
         <?php esc_html_e('Register Strings', 'polytranslate-ai'); ?>
       </a>
+      <a @click="tab = 'menu-sync'" href="#menu-sync"
+        class="nav-tab" :class="{ 'nav-tab-active' : tab==='menu-sync' }">
+        <?php esc_html_e('Menu Sync', 'polytranslate-ai'); ?>
+      </a>
       <a @click="tab = 'advanced'; $nextTick(() => jQuery('.polytranslate-ai-table-wrapper > table').trigger('update'))" href="#advanced"
         class="nav-tab" :class="{ 'nav-tab-active' : tab==='advanced' }">
         <?php if (!$premium) {
@@ -196,6 +200,7 @@ function polytranslate_ai_settings_page()
     <div x-cloak x-show="tab === 'translation'"><?php polytranslate_ai_translation_settings_page(); ?></div>
     <div x-cloak x-show="tab === 'advanced'"><?php polytranslate_ai_advanced_page(); ?></div>
     <div x-cloak x-show="tab === 'strings'"><?php polytranslate_ai_translatable_strings_page(); ?></div>
+    <div x-cloak x-show="tab === 'menu-sync'"><?php ptai_menu_sync_render_tab(); ?></div>
     <div x-cloak x-show="tab === 'free-vs-pro'"><?php polytranslate_ai_free_vs_pro_page(); ?></div>
   </div>
 <?php

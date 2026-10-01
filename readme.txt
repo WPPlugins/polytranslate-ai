@@ -1,10 +1,10 @@
 === PolyTranslate AI for Polylang ===
 Contributors: almhdy, freemius
 Tags: polylang, ai translation, automatic translation, translation, translate
-Requires at least: 6.4
+Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 5.2.0
+Stable tag: 5.3.0
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -61,6 +61,7 @@ Your translated content is generated and saved as a normal Polylang translation.
 - **Multiple AI Services** - OpenAI, DeepL, Google Translate, OpenRouter
 - **Smart Language Detection** - Automatically detects source language
 - **Translate Link Targets** - Automatically update post links to point to translated versions.
+- **Menu Sync** - Translated menus follow your default language menu automatically (items, order, links and settings).
 - **Preserve Original Publish Date** - Keep the original post date on translations
 - **Preserve Original Author** - Keep the original post author on translations
 - **API Connection Test** - Test your API key directly from the settings page
@@ -76,6 +77,7 @@ The **Free version** includes:
 ✅ Categories, Tags & Custom Taxonomies Translation
 ✅ Gutenberg Block Content Translation
 ✅ Translate Link Targets
+✅ Menu Sync
 ✅ Preserve Original Publish Date
 ✅ Preserve Original Author
 ✅ Register Polylang Strings
@@ -197,6 +199,13 @@ Yes! Both free and premium versions support WooCommerce products. The free versi
 = Does it work with page builders? =
 Premium version supports Elementor fully. Gutenberg works out of the box. Other page builders work for basic content - contact us for specific compatibility questions.
 
+= How does Menu Sync work? =
+Go to **PolyTranslate AI → Settings → Menu Sync** and turn on the menu locations you want to keep in sync. Every menu assigned to your default language becomes the reference: items, order, nesting, links, CSS classes, icons and any other menu item setting are mirrored into the menus of the languages you select.
+
+Two things worth knowing:
+* Page, archive and taxonomy items show the translated title from WordPress. Custom links keep the label from the reference menu. Once you edit a label in a translated menu, your text is kept and is not overwritten on later syncs.
+* Items without a translation, or whose translation is still a draft, are skipped and listed on the same screen as "waiting for translation" or "waiting for their translation to be published". After the translation is published, save the menu again (or click Sync now on the same screen) and the item appears.
+
 == Screenshots ==
 
 1. OpenAI API Settings.
@@ -205,6 +214,12 @@ Premium version supports Elementor fully. Gutenberg works out of the box. Other 
 4. Bulk Translation.
 
 == Changelog ==
+
+= 5.3.0 =
+* **NEW**: Menu Sync - translated menus follow your default language menu automatically (items, order, nesting, links, item settings)
+* **NEW**: Arabic (العربية), German, Spanish, French, Portuguese (Brazil) and Russian translations added
+* **IMPROVED**: All admin and AJAX messages are now translatable
+* **FIXED**: Admin language is now kept in AJAX requests
 
 = 5.2.0 =
 * **NEW**: Option to Custom AI Prompt
@@ -291,7 +306,7 @@ Premium version supports Elementor fully. Gutenberg works out of the box. Other 
 
 = 2.1.1 =
 * Fixed Bugs
-* Enchanced security
+* Enhanced security
 
 = 2.1.0 =
 * **NEW**: Add seo meta title translation support

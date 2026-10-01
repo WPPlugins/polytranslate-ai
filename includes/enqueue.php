@@ -56,6 +56,52 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
             [],
             '2.32.0'
         );
+        // Menu sync tab (only rendered when Polylang is available).
+        if ( class_exists( 'PTAI_Menu_Sync_Admin' ) ) {
+            wp_enqueue_script(
+                'polytranslate-ai-menu-sync-script',
+                plugin_dir_url( __DIR__ ) . 'assets/js/menu-sync.js',
+                [],
+                PTAI_PLUGIN_VERSION,
+                true
+            );
+            wp_enqueue_style(
+                'polytranslate-ai-menu-sync-style',
+                plugin_dir_url( __DIR__ ) . 'assets/css/menu-sync.css',
+                [],
+                PTAI_PLUGIN_VERSION
+            );
+            wp_localize_script( 'polytranslate-ai-menu-sync-script', 'ptaiMenuSyncData', [
+                'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+                'nonce'   => wp_create_nonce( 'ptai_nonce' ),
+                'pairs'   => PTAI_Menu_Sync_Admin::get_pairs(),
+                'i18n'    => [
+                    'saved'                => __( 'Saved', 'polytranslate-ai' ),
+                    'error'                => __( 'Something went wrong. Please try again.', 'polytranslate-ai' ),
+                    'notSyncing'           => __( 'Not syncing', 'polytranslate-ai' ),
+                    'syncing'              => __( 'Syncing %1$s of %2$s languages', 'polytranslate-ai' ),
+                    'synced'               => __( 'Synced', 'polytranslate-ai' ),
+                    'notSynced'            => __( 'Not synced', 'polytranslate-ai' ),
+                    'unavailable'          => __( 'Unavailable', 'polytranslate-ai' ),
+                    'noMenu'               => __( 'No menu assigned', 'polytranslate-ai' ),
+                    'noReference'          => __( 'Assign a menu to the default language first', 'polytranslate-ai' ),
+                    'sameMenu'             => __( 'Same menu', 'polytranslate-ai' ),
+                    'sameMenuFull'         => __( 'Same menu used for several languages.', 'polytranslate-ai' ),
+                    'conflict'             => __( 'Menu already synced from another menu', 'polytranslate-ai' ),
+                    'conflictShort'        => __( 'Already synced elsewhere', 'polytranslate-ai' ),
+                    'oneLanguage'          => __( 'Only one language is configured in Polylang.', 'polytranslate-ai' ),
+                    'reference'            => __( '%s · Reference', 'polytranslate-ai' ),
+                    'create'               => __( '%s · Create menu', 'polytranslate-ai' ),
+                    'createFor'            => __( 'Create a menu for %s', 'polytranslate-ai' ),
+                    'pendingOne'           => __( '%s item waiting for translation', 'polytranslate-ai' ),
+                    'pendingMany'          => __( '%s items waiting for translation', 'polytranslate-ai' ),
+                    'pendingPublishedOne'  => __( '%s item waiting for their translation to be published', 'polytranslate-ai' ),
+                    'pendingPublishedMany' => __( '%s items waiting for their translation to be published', 'polytranslate-ai' ),
+                    'syncNow'              => __( 'Sync now', 'polytranslate-ai' ),
+                    'syncingNow'           => __( 'Syncing… %1$s/%2$s', 'polytranslate-ai' ),
+                ],
+            ] );
+        }
     }
     // Enqueue outside of the main plugin page
     wp_enqueue_script(
@@ -75,6 +121,15 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
             'upgradeToPro'         => __( 'Upgrade to Pro', 'polytranslate-ai' ),
             'bulkTranslate'        => __( 'Bulk Translate', 'polytranslate-ai' ),
             'aiBulkTranslate'      => __( '🤖 AI Bulk Translate', 'polytranslate-ai' ),
+            'noTargetLanguage'     => __( 'Please select a target language', 'polytranslate-ai' ),
+            'noMatches'            => __( 'No matching translations found for the selected language', 'polytranslate-ai' ),
+            'unknownError'         => __( 'Unknown error', 'polytranslate-ai' ),
+            'translationFailed'    => __( 'Translation failed: Unknown error', 'polytranslate-ai' ),
+            'retranslationFailed'  => __( 'Retranslation failed: Unknown error', 'polytranslate-ai' ),
+            'bulkResult'           => __( '%1$s translation(s) succeeded, %2$s failed:', 'polytranslate-ai' ),
+            'enterApiKey'          => __( 'Please enter your API key first', 'polytranslate-ai' ),
+            'networkError'         => __( 'Network error', 'polytranslate-ai' ),
+            'valueTrue'            => __( '(True)', 'polytranslate-ai' ),
             'BtnFill'              => __( 'Fill Empty Translations', 'polytranslate-ai' ),
             'BtnWorking'           => __( '⏳ Working…', 'polytranslate-ai' ),
             'ErrorNothingToFill'   => __( '✅ Nothing to fill. Enable "Overwrite existing" to re-translate.', 'polytranslate-ai' ),

@@ -1,5 +1,7 @@
 jQuery(document).ready(function ($) {
-    
+
+  const ptaiI18n = window.ptaiData?.i18n || {};
+
   //-------------------- Advanced Tab ------------//
   $("#polytranslate-ai-posts-meta-fields-table").tablesorter({
     theme: 'blue',
@@ -31,7 +33,7 @@ jQuery(document).ready(function ($) {
   $("#polytranslate-ai-taxonomies-meta-fields-table input[type='checkbox'], #polytranslate-ai-posts-meta-fields-table input[type='checkbox']").change(function () {
     $cell = $(this).closest('tr').find('td');
     if (this.checked) {
-      $cell.find('.visibility-status').text('(True)');
+      $cell.find('.visibility-status').text(ptaiI18n.valueTrue || '(True)');
     } else {
       $cell.find('.visibility-status').text('');
     }

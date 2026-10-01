@@ -3,7 +3,7 @@
 /**
  * Plugin Name: PolyTranslate AI for Polylang
  * Description: AI automatic translation for Polylang. Translate posts, pages, WooCommerce, ACF, SEO meta & custom fields using OpenAI, DeepL, Google or OpenRouter.
- * Version: 5.2.0
+ * Version: 5.3.0
  * Author: Almhdy
  * Text Domain: polytranslate-ai
  * Domain Path: /languages
@@ -80,7 +80,29 @@ if ( function_exists( 'ptai_fs' ) ) {
         }
     }
 
-    define( 'PTAI_PLUGIN_VERSION', '5.2.0' );
+    /**
+     * Keep the admin language in PolyTranslate AI AJAX requests.
+     *
+     * Polylang treats every admin-ajax request as a front-end request unless it
+     * receives the `pll_ajax_backend` flag. That switches the locale to the
+     * front-end (default) language, so our AJAX responses would come back in
+     * the wrong language. Tell Polylang our own AJAX requests come from the admin.
+     *
+     * @param bool $is_ajax_on_front Whether Polylang treats the request as front-end ajax.
+     * @return bool
+     */
+    add_filter( 'pll_is_ajax_on_front', function ( $is_ajax_on_front ) {
+        if ( !wp_doing_ajax() ) {
+            return $is_ajax_on_front;
+        }
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only used to detect our own AJAX actions.
+        $ptai_action = ( isset( $_REQUEST['action'] ) && is_string( $_REQUEST['action'] ) ? sanitize_key( wp_unslash( $_REQUEST['action'] ) ) : '' );
+        if ( 0 === strpos( $ptai_action, 'ptai_' ) || 0 === strpos( $ptai_action, 'polytranslate_ai_' ) ) {
+            return false;
+        }
+        return $is_ajax_on_front;
+    } );
+    define( 'PTAI_PLUGIN_VERSION', '5.3.0' );
     define( 'PTAI_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
     define( 'PTAI_INCLUDES_DIR', PTAI_PLUGIN_DIR . 'includes/' );
     define( 'PTAI_ADMIN_DIR', PTAI_PLUGIN_DIR . 'admin/' );
@@ -102,6 +124,7 @@ if ( function_exists( 'ptai_fs' ) ) {
     require_once PTAI_INCLUDES_DIR . 'ai-connection.php';
     require_once PTAI_INCLUDES_DIR . 'api-test-handler.php';
     require_once PTAI_INCLUDES_DIR . 'polylang-synchronization.php';
+    require_once PTAI_INCLUDES_DIR . 'menu-sync.php';
     /**
      * Add settings link on plugin page
      */
@@ -118,10 +141,18 @@ if ( function_exists( 'ptai_fs' ) ) {
  * Cleanup plugin data after uninstall.
  */
 function ptai_fs_uninstall_cleanup() {
-    delete_post_meta_by_key( '_ptai_outdated_fields' );
     global $wpdb;
+    // Outdated fields: post meta.
+    delete_post_meta_by_key( '_ptai_outdated_fields' );
+    // Outdated fields: term meta.
     // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
     $wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->termmeta} WHERE meta_key = %s", '_ptai_outdated_fields' ) );
+    // Menu sync: settings and pending items.
+    delete_option( 'ptai_menu_sync' );
+    delete_option( 'ptai_menu_sync_pending' );
+    // Menu sync: item markers.
+    delete_post_meta_by_key( '_ptai_menu_sync_source' );
+    delete_post_meta_by_key( '_ptai_menu_sync_source_menu' );
 }
 
 // Register uninstall callback with Freemius.
