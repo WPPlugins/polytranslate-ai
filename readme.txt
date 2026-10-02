@@ -4,7 +4,7 @@ Tags: polylang, ai translation, automatic translation, translation, translate
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 5.3.0
+Stable tag: 5.3.1
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -214,6 +214,9 @@ Two things worth knowing:
 4. Bulk Translation.
 
 == Changelog ==
+
+= 5.3.1 =
+* **FIXED**: Fatal error when activating the premium version while the free version is active.
 
 = 5.3.0 =
 * **NEW**: Menu Sync - translated menus follow your default language menu automatically (items, order, nesting, links, item settings)

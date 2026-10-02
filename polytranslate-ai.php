@@ -3,7 +3,7 @@
 /**
  * Plugin Name: PolyTranslate AI for Polylang
  * Description: AI automatic translation for Polylang. Translate posts, pages, WooCommerce, ACF, SEO meta & custom fields using OpenAI, DeepL, Google or OpenRouter.
- * Version: 5.3.0
+ * Version: 5.3.1
  * Author: Almhdy
  * Text Domain: polytranslate-ai
  * Domain Path: /languages
@@ -102,7 +102,7 @@ if ( function_exists( 'ptai_fs' ) ) {
         }
         return $is_ajax_on_front;
     } );
-    define( 'PTAI_PLUGIN_VERSION', '5.3.0' );
+    define( 'PTAI_PLUGIN_VERSION', '5.3.1' );
     define( 'PTAI_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
     define( 'PTAI_INCLUDES_DIR', PTAI_PLUGIN_DIR . 'includes/' );
     define( 'PTAI_ADMIN_DIR', PTAI_PLUGIN_DIR . 'admin/' );
@@ -137,23 +137,19 @@ if ( function_exists( 'ptai_fs' ) ) {
     }
 
 }
-/**
- * Cleanup plugin data after uninstall.
- */
-function ptai_fs_uninstall_cleanup() {
-    global $wpdb;
-    // Outdated fields: post meta.
-    delete_post_meta_by_key( '_ptai_outdated_fields' );
-    // Outdated fields: term meta.
-    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-    $wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->termmeta} WHERE meta_key = %s", '_ptai_outdated_fields' ) );
-    // Menu sync: settings and pending items.
-    delete_option( 'ptai_menu_sync' );
-    delete_option( 'ptai_menu_sync_pending' );
-    // Menu sync: item markers.
-    delete_post_meta_by_key( '_ptai_menu_sync_source' );
-    delete_post_meta_by_key( '_ptai_menu_sync_source_menu' );
-}
+if ( !function_exists( 'ptai_fs_uninstall_cleanup' ) ) {
+    /**
+     * Cleanup plugin data after uninstall.
+     */
+    function ptai_fs_uninstall_cleanup() {
+        global $wpdb;
+        // Outdated fields: post meta.
+        delete_post_meta_by_key( '_ptai_outdated_fields' );
+        // Outdated fields: term meta.
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        $wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->termmeta} WHERE meta_key = %s", '_ptai_outdated_fields' ) );
+    }
 
-// Register uninstall callback with Freemius.
-ptai_fs()->add_action( 'after_uninstall', 'ptai_fs_uninstall_cleanup' );
+    // Register uninstall callback with Freemius.
+    ptai_fs()->add_action( 'after_uninstall', 'ptai_fs_uninstall_cleanup' );
+}
