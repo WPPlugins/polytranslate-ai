@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-10-01 12:23+0000\n"
-"PO-Revision-Date: 2026-10-01 13:57+0000\n"
+"PO-Revision-Date: 2026-10-08 17:07+0000\n"
 "X-Generator: Loco https://localise.biz/\n"
 "X-Domain: polytranslate-ai\n"
 "Language: de_DE\n"
@@ -348,9 +348,29 @@ msgstr ""
 "Translate oder DeepL im API-Engine-Auswahlfeld oben umzuschalten, da beide "
 "deutlich schneller und zuverlässiger in Shared Hosting-Umgebungen sind."
 
+#: includes/retranslation-handler.php:51 includes/translation-handler.php:17
+msgid "Invalid nonce"
+msgstr "Ungültiger Nonce"
+
+#: includes/translation-handler.php:44
+msgid "Invalid post ID"
+msgstr "Ungültige Post-ID"
+
 #: includes/api-test-handler.php:79
 msgid "Invalid provider"
 msgstr "Ungültiger Anbieter"
+
+#: includes/retranslation-handler.php:105
+msgid "Invalid source post"
+msgstr "Ungültiger Quell-Post"
+
+#: includes/retranslation-handler.php:262
+msgid "Invalid source term"
+msgstr "Ungültiger Quell-Begriff"
+
+#: includes/translation-handler.php:252
+msgid "Invalid term ID"
+msgstr "Ungültige Begriff-ID"
 
 #: admin/advanced-tab.php:52
 msgid "Items to Scan"
@@ -424,6 +444,30 @@ msgstr "Meta-Schlüssel"
 msgid "Meta Value"
 msgstr "Meta-Wert"
 
+#: includes/translation-handler.php:26
+msgid "Missing required parameters"
+msgstr "Fehlende erforderliche Parameter"
+
+#: includes/retranslation-handler.php:57
+msgid "Missing source ID"
+msgstr "Fehlende Quell-ID"
+
+#: includes/retranslation-handler.php:64
+msgid "Missing target language or ID"
+msgstr "Fehlende Ziel-Sprache oder ID"
+
+#: includes/retranslation-handler.php:93
+msgid "Missing target post ID"
+msgstr "Fehlende Ziel-Post-ID"
+
+#: includes/retranslation-handler.php:250
+msgid "Missing target term ID"
+msgstr "Fehlende Ziel-Begriff-ID"
+
+#: includes/retranslation-handler.php:72
+msgid "Missing taxonomy"
+msgstr "Fehlende Taxonomie"
+
 #: includes/enqueue.php:152
 msgid "Network error"
 msgstr "Netzwerkfehler"
@@ -493,6 +537,10 @@ msgstr "Vorhandene überschreiben"
 msgid "Pending Review"
 msgstr "Ausstehende Überprüfung"
 
+#: includes/retranslation-handler.php:54 includes/translation-handler.php:21
+msgid "Permission denied"
+msgstr "Zugriff verweigert"
+
 #: includes/enqueue.php:151
 msgid "Please enter your API key first"
 msgstr "Bitte gib zuerst deinen API-Schlüssel ein"
@@ -524,6 +572,12 @@ msgstr "PolyTranslate AI für Polylang"
 #: admin/settings.php:19
 msgid "Polytranslate AI Settings"
 msgstr "Polytranslate AI Einstellungen"
+
+#. %s: WordPress error message.
+#: includes/translation-handler.php:134
+#, php-format
+msgid "Post creation failed: %s"
+msgstr "Post-Erstellung fehlgeschlagen: %s"
 
 #: admin/advanced-tab.php:68
 msgid "Post Type"
@@ -573,6 +627,10 @@ msgstr "Polylang-Strings registrieren"
 msgid "Register Strings"
 msgstr "Strings registrieren"
 
+#: includes/retranslation-handler.php:81
+msgid "Retranslation failed"
+msgstr "Retranslation fehlgeschlagen"
+
 #: includes/enqueue.php:148
 msgid "Retranslation failed: Unknown error"
 msgstr "Retranslation fehlgeschlagen: Unbekannter Fehler"
@@ -611,7 +669,7 @@ msgid "SEO Meta Titles Translation"
 msgstr "Übersetzung der SEO-Meta-Titel"
 
 #. page title
-#: polytranslate-ai.php:134 admin/settings.php:20
+#: polytranslate-ai.php:160 admin/settings.php:20
 msgid "Settings"
 msgstr "Einstellungen"
 
@@ -677,6 +735,10 @@ msgstr "Synchronisiere %1$s von %2$s Sprachen"
 msgid "Syncing… %1$s/%2$s"
 msgstr "Synchronisiere… %1$s/%2$s"
 
+#: includes/retranslation-handler.php:99 includes/retranslation-handler.php:256
+msgid "Target is not a valid translation of this source"
+msgstr "Ziel ist keine gültige Übersetzung dieser Quelle"
+
 #: admin/bulk-actions.php:64
 msgid "Target language:"
 msgstr "Zielsprache:"
@@ -692,6 +754,16 @@ msgstr "Taxonomie-Typ"
 #: admin/api-tab.php:74 admin/api-tab.php:121
 msgid "Temperature"
 msgstr "Temperatur"
+
+#. %s: WordPress error message.
+#: includes/translation-handler.php:308
+#, php-format
+msgid "Term creation failed: %s"
+msgstr "Begriffserstellung fehlgeschlagen: %s"
+
+#: includes/translation-handler.php:311
+msgid "Term ID not returned"
+msgstr "Begriff-ID wurde nicht zurückgegeben"
 
 #: admin/api-tab.php:53 admin/api-tab.php:100 admin/api-tab.php:148
 #: admin/api-tab.php:166
@@ -790,9 +862,34 @@ msgstr "Übersetzter Beitragstatus"
 msgid "Translating"
 msgstr "Übersetzen"
 
+#. %s: error message from the translation API.
+#: includes/retranslation-handler.php:141
+#: includes/retranslation-handler.php:162
+#: includes/retranslation-handler.php:294
+#: includes/retranslation-handler.php:303 includes/translation-handler.php:87
+#: includes/translation-handler.php:100 includes/translation-handler.php:271
+#: includes/translation-handler.php:282
+#, php-format
+msgid "Translation failed: %s"
+msgstr "Übersetzung fehlgeschlagen: %s"
+
+#: includes/retranslation-handler.php:152
+#: includes/retranslation-handler.php:306 includes/translation-handler.php:78
+#: includes/translation-handler.php:285
+msgid ""
+"Translation failed: The AI response did not contain a valid translation. "
+"Please try again."
+msgstr ""
+"Übersetzung fehlgeschlagen: Die AI-Antwort enthielt keine gültige "
+"Übersetzung. Bitte versuche es erneut."
+
 #: includes/enqueue.php:147
 msgid "Translation failed: Unknown error"
 msgstr "Übersetzung fehlgeschlagen: Unbekannter Fehler"
+
+#: includes/translation-handler.php:51 includes/translation-handler.php:258
+msgid "Translation for this language already exists"
+msgstr "Übersetzung für diese Sprache existiert bereits"
 
 #: admin/settings.php:175
 msgid "Translation Settings"
@@ -831,6 +928,13 @@ msgstr "Aktualisiere %s"
 #: admin/row-actions.php:245 admin/row-actions.php:293
 msgid "Update all translations"
 msgstr "Alle Übersetzungen aktualisieren"
+
+#. %s: WordPress error message.
+#: includes/retranslation-handler.php:170
+#: includes/retranslation-handler.php:321
+#, php-format
+msgid "Update failed: %s"
+msgstr "Aktualisierung fehlgeschlagen: %s"
 
 #: admin/advanced-tab.php:23 includes/enqueue.php:141
 msgid "Upgrade to Pro"

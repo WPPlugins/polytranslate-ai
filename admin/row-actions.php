@@ -31,7 +31,7 @@ class PTAI_Row_Translations
         $this->translate_tags              = ptai_get_option('polytranslate_ai_options', 'translate_tags', 1);
         $this->translate_custom_taxonomies = ptai_get_option('polytranslate_ai_options', 'translate_custom_taxonomies', 1);
         $this->show_meta_fields            = ptai_get_option('polytranslate_ai_advanced_options', 'show_meta_fields', 0);
-        $this->automatic_retranslation = ptai_get_option('polytranslate_ai_options', 'automatic_retranslation_detection', 0);
+        $this->automatic_retranslation = ptai_get_option('polytranslate_ai_options', 'automatic_retranslation_detection', 1);
         $this->premium = ptai_fs()->can_use_premium_code__premium_only() ? true : false;
 
         add_action('admin_init', [$this, 'register_column_hooks']);

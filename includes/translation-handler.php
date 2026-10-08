@@ -14,15 +14,15 @@ function polytranslate_ai_translate_content_ajax_handler() {
     }
     // Check if the request is valid
     if ( !isset( $_REQUEST['_wpnonce'] ) || !wp_verify_nonce( sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) ), 'polytranslate-ai-nonce' ) ) {
-        wp_send_json_error( 'Invalid nonce', 403 );
+        wp_send_json_error( __( 'Invalid nonce', 'polytranslate-ai' ), 403 );
     }
     // Check if the user has permission to edit posts
     if ( !current_user_can( 'publish_posts' ) ) {
-        wp_send_json_error( 'Permission denied', 403 );
+        wp_send_json_error( __( 'Permission denied', 'polytranslate-ai' ), 403 );
     }
     // Validate and sanitize all input variables
     if ( !isset( $_REQUEST['post_type'], $_REQUEST['slug'], $_REQUEST['source'] ) ) {
-        wp_send_json_error( 'Missing required parameters', 400 );
+        wp_send_json_error( __( 'Missing required parameters', 'polytranslate-ai' ), 400 );
     }
     $postType = sanitize_text_field( wp_unslash( $_REQUEST['post_type'] ) );
     $targetLang = sanitize_text_field( wp_unslash( $_REQUEST['slug'] ) );
@@ -36,13 +36,13 @@ function polytranslate_ai_translate_content_ajax_handler() {
         $id = intval( $_REQUEST['id'] );
         $post = get_post( $id );
         if ( !$post ) {
-            wp_send_json_error( 'Invalid post ID', 400 );
+            wp_send_json_error( __( 'Invalid post ID', 'polytranslate-ai' ), 400 );
         }
         // Check for existing translation
         if ( function_exists( 'pll_get_post_translations' ) ) {
             $existingTranslations = pll_get_post_translations( $id );
             if ( !empty( $existingTranslations[$targetLang] ) ) {
-                wp_send_json_error( 'Translation for this language already exists', 409 );
+                wp_send_json_error( __( 'Translation for this language already exists', 'polytranslate-ai' ), 409 );
             }
         }
         $sourceTitle = $post->post_title;
@@ -64,12 +64,16 @@ function polytranslate_ai_translate_content_ajax_handler() {
             // For regular posts/pages, use the smart content handler (JSON array approach)
             $translatedContent = ( !empty( $sourceContent ) ? ptai_translate_content( $sourceContent, $targetLang, $sourceLang ) : '' );
         }
+        if ( !empty( $sourceContent ) && trim( $translatedContent ) === trim( $sourceContent ) ) {
+            wp_send_json_error( __( 'Translation failed: The AI response did not contain a valid translation. Please try again.', 'polytranslate-ai' ), 500 );
+        }
         // Translate title using JSON array format (single item array), or keep the original title when preserving is enabled
         $translatedTitle = $sourceTitle;
         if ( !$preserveOriginalTitles && !empty( $sourceTitle ) ) {
             $titleResult = ptai_call_translation_ai( [$sourceTitle], $targetLang, $sourceLang );
             if ( is_array( $titleResult ) && isset( $titleResult['success'] ) && $titleResult['success'] === false ) {
-                wp_send_json_error( 'Translation failed: ' . $titleResult['error'], 500 );
+                /* translators: %s: error message from the translation API. */
+                wp_send_json_error( sprintf( __( 'Translation failed: %s', 'polytranslate-ai' ), $titleResult['error'] ), 500 );
             }
             if ( is_array( $titleResult ) && isset( $titleResult[0] ) ) {
                 $translatedTitle = $titleResult[0];
@@ -80,7 +84,8 @@ function polytranslate_ai_translate_content_ajax_handler() {
         if ( !empty( $sourceExcerpt ) ) {
             $excerptResult = ptai_call_translation_ai( [$sourceExcerpt], $targetLang, $sourceLang );
             if ( is_array( $excerptResult ) && isset( $excerptResult['success'] ) && $excerptResult['success'] === false ) {
-                wp_send_json_error( 'Translation failed: ' . $excerptResult['error'], 500 );
+                /* translators: %s: error message from the translation API. */
+                wp_send_json_error( sprintf( __( 'Translation failed: %s', 'polytranslate-ai' ), $excerptResult['error'] ), 500 );
             }
             if ( is_array( $excerptResult ) && isset( $excerptResult[0] ) ) {
                 $translatedExcerpt = $excerptResult[0];
@@ -110,7 +115,8 @@ function polytranslate_ai_translate_content_ajax_handler() {
         $newPostId = wp_insert_post( $newPost );
         // Check if the post was created successfully
         if ( is_wp_error( $newPostId ) ) {
-            wp_send_json_error( 'Post creation failed: ' . $newPostId->get_error_message(), 500 );
+            /* translators: %s: WordPress error message. */
+            wp_send_json_error( sprintf( __( 'Post creation failed: %s', 'polytranslate-ai' ), $newPostId->get_error_message() ), 500 );
         }
         // 1. Copy all custom fields (metabox data)
         $meta = get_post_meta( $id );
@@ -185,13 +191,13 @@ function polytranslate_ai_translate_content_ajax_handler() {
         $taxonomy = $postType;
         $sourceTerm = get_term( $termId );
         if ( !$sourceTerm || is_wp_error( $sourceTerm ) ) {
-            wp_send_json_error( 'Invalid term ID', 400 );
+            wp_send_json_error( __( 'Invalid term ID', 'polytranslate-ai' ), 400 );
         }
         // Check for existing translation
         if ( function_exists( 'pll_get_term_translations' ) ) {
             $existingTranslations = pll_get_term_translations( $termId );
             if ( !empty( $existingTranslations[$targetLang] ) ) {
-                wp_send_json_error( 'Translation for this language already exists', 409 );
+                wp_send_json_error( __( 'Translation for this language already exists', 'polytranslate-ai' ), 409 );
             }
         }
         $sourceTitle = $sourceTerm->name;
@@ -201,7 +207,8 @@ function polytranslate_ai_translate_content_ajax_handler() {
         if ( !$preserveOriginalTitles ) {
             $titleResult = ptai_call_translation_ai( [$sourceTitle], $targetLang, $sourceLang );
             if ( is_array( $titleResult ) && isset( $titleResult['success'] ) && $titleResult['success'] === false ) {
-                wp_send_json_error( 'Translation failed: ' . $titleResult['error'], 500 );
+                /* translators: %s: error message from the translation API. */
+                wp_send_json_error( sprintf( __( 'Translation failed: %s', 'polytranslate-ai' ), $titleResult['error'] ), 500 );
             }
             $translatedTitle = ( is_array( $titleResult ) && isset( $titleResult[0] ) ? $titleResult[0] : $sourceTitle );
         }
@@ -210,9 +217,13 @@ function polytranslate_ai_translate_content_ajax_handler() {
         if ( !empty( $sourceContent ) ) {
             $contentResult = ptai_call_translation_ai( [$sourceContent], $targetLang, $sourceLang );
             if ( is_array( $contentResult ) && isset( $contentResult['success'] ) && $contentResult['success'] === false ) {
-                wp_send_json_error( 'Translation failed: ' . $contentResult['error'], 500 );
+                /* translators: %s: error message from the translation API. */
+                wp_send_json_error( sprintf( __( 'Translation failed: %s', 'polytranslate-ai' ), $contentResult['error'] ), 500 );
             }
-            $translatedContent = ( is_array( $contentResult ) && isset( $contentResult[0] ) ? $contentResult[0] : '' );
+            if ( !isset( $contentResult[0] ) || trim( $contentResult[0] ) === trim( $sourceContent ) ) {
+                wp_send_json_error( __( 'Translation failed: The AI response did not contain a valid translation. Please try again.', 'polytranslate-ai' ), 500 );
+            }
+            $translatedContent = $contentResult[0];
         }
         // Create the translated term
         $parentCat = ptai_parent_category_relations( $termId, $targetLang );
@@ -226,10 +237,11 @@ function polytranslate_ai_translate_content_ajax_handler() {
             'parent'      => $parentCat,
         ] );
         if ( is_wp_error( $newTerm ) ) {
-            wp_send_json_error( 'Term creation failed: ' . $newTerm->get_error_message(), 500 );
+            /* translators: %s: WordPress error message. */
+            wp_send_json_error( sprintf( __( 'Term creation failed: %s', 'polytranslate-ai' ), $newTerm->get_error_message() ), 500 );
         }
         if ( !isset( $newTerm['term_id'] ) ) {
-            wp_send_json_error( 'Term ID not returned', 500 );
+            wp_send_json_error( __( 'Term ID not returned', 'polytranslate-ai' ), 500 );
         }
         $newTermId = $newTerm['term_id'];
         // Copy all term meta (taxonomy term data)

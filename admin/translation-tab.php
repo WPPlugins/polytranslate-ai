@@ -6,9 +6,9 @@ function polytranslate_ai_translation_settings_page()
 {
   // Get current settings
   $post_status = ptai_get_option('polytranslate_ai_options', 'post_status', 'publish');
-  $translate_seo_meta_descriptions = ptai_get_option('polytranslate_ai_options', 'translate_seo_meta_descriptions', 0);
-  $translate_seo_meta_titles = ptai_get_option('polytranslate_ai_options', 'translate_seo_meta_titles', 0);
-  $enable_bulk_translation = ptai_get_option('polytranslate_ai_options', 'enable_bulk_translation', 0);
+  $translate_seo_meta_descriptions = ptai_get_option('polytranslate_ai_options', 'translate_seo_meta_descriptions', 1);
+  $translate_seo_meta_titles = ptai_get_option('polytranslate_ai_options', 'translate_seo_meta_titles', 1);
+  $enable_bulk_translation = ptai_get_option('polytranslate_ai_options', 'enable_bulk_translation', 1);
   $translate_categories = ptai_get_option('polytranslate_ai_options', 'translate_categories', 1);
   $translate_tags = ptai_get_option('polytranslate_ai_options', 'translate_tags', 1);
   $translate_custom_taxonomies = ptai_get_option('polytranslate_ai_options', 'translate_custom_taxonomies', 1);
@@ -16,8 +16,8 @@ function polytranslate_ai_translation_settings_page()
   $original_publish_date = ptai_get_option('polytranslate_ai_options', 'original_publish_date', 0);
   $original_publish_author = ptai_get_option('polytranslate_ai_options', 'original_publish_author', 0);
   $preserve_original_titles = ptai_get_option('polytranslate_ai_options', 'preserve_original_titles', 0);
-  $bulk_translate_polylang_strings = ptai_get_option('polytranslate_ai_options', 'bulk_translate_polylang_strings', 0);
-  $automatic_retranslation = ptai_get_option('polytranslate_ai_options', 'automatic_retranslation_detection', 0);
+  $bulk_translate_polylang_strings = ptai_get_option('polytranslate_ai_options', 'bulk_translate_polylang_strings', 1);
+  $automatic_retranslation = ptai_get_option('polytranslate_ai_options', 'automatic_retranslation_detection', 1);
   $premium = ptai_fs()->can_use_premium_code__premium_only() ? true : false;
   $upgradeUrl = ptai_fs()->get_upgrade_url();
 ?>

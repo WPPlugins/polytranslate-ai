@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-10-01 12:23+0000\n"
-"PO-Revision-Date: 2026-10-01 13:52+0000\n"
+"PO-Revision-Date: 2026-10-08 17:06+0000\n"
 "X-Generator: Loco https://localise.biz/\n"
 "X-Domain: polytranslate-ai\n"
 "Language: ru_RU\n"
@@ -345,9 +345,29 @@ msgstr ""
 "DeepL из селектора API Engine выше, так как оба значительно быстрее и "
 "надежнее в условиях общего хостинга."
 
+#: includes/retranslation-handler.php:51 includes/translation-handler.php:17
+msgid "Invalid nonce"
+msgstr "Недействительный nonce"
+
+#: includes/translation-handler.php:44
+msgid "Invalid post ID"
+msgstr "Недействительный ID поста"
+
 #: includes/api-test-handler.php:79
 msgid "Invalid provider"
 msgstr "Неверный провайдер"
+
+#: includes/retranslation-handler.php:105
+msgid "Invalid source post"
+msgstr "Недействительный исходный пост"
+
+#: includes/retranslation-handler.php:262
+msgid "Invalid source term"
+msgstr "Недействительный исходный термин"
+
+#: includes/translation-handler.php:252
+msgid "Invalid term ID"
+msgstr "Недействительный ID термина"
 
 #: admin/advanced-tab.php:52
 msgid "Items to Scan"
@@ -421,6 +441,30 @@ msgstr "Метаключ"
 msgid "Meta Value"
 msgstr "Метазначение"
 
+#: includes/translation-handler.php:26
+msgid "Missing required parameters"
+msgstr "Отсутствуют обязательные параметры"
+
+#: includes/retranslation-handler.php:57
+msgid "Missing source ID"
+msgstr "Отсутствует ID источника"
+
+#: includes/retranslation-handler.php:64
+msgid "Missing target language or ID"
+msgstr "Отсутствует целевой язык или ID"
+
+#: includes/retranslation-handler.php:93
+msgid "Missing target post ID"
+msgstr "Отсутствует целевой ID поста"
+
+#: includes/retranslation-handler.php:250
+msgid "Missing target term ID"
+msgstr "Отсутствует целевой ID термина"
+
+#: includes/retranslation-handler.php:72
+msgid "Missing taxonomy"
+msgstr "Отсутствует таксономия"
+
 #: includes/enqueue.php:152
 msgid "Network error"
 msgstr "Ошибка сети"
@@ -490,6 +534,10 @@ msgstr "Перезаписать существующее"
 msgid "Pending Review"
 msgstr "Ожидает проверки"
 
+#: includes/retranslation-handler.php:54 includes/translation-handler.php:21
+msgid "Permission denied"
+msgstr "Доступ запрещен"
+
 #: includes/enqueue.php:151
 msgid "Please enter your API key first"
 msgstr "Пожалуйста, сначала введите ваш API ключ"
@@ -521,6 +569,12 @@ msgstr "PolyTranslate AI для Polylang"
 #: admin/settings.php:19
 msgid "Polytranslate AI Settings"
 msgstr "Настройки Polytranslate AI"
+
+#. %s: WordPress error message.
+#: includes/translation-handler.php:134
+#, php-format
+msgid "Post creation failed: %s"
+msgstr "Не удалось создать пост: %s"
 
 #: admin/advanced-tab.php:68
 msgid "Post Type"
@@ -570,6 +624,10 @@ msgstr "Зарегистрировать строки Polylang"
 msgid "Register Strings"
 msgstr "Зарегистрировать строки"
 
+#: includes/retranslation-handler.php:81
+msgid "Retranslation failed"
+msgstr "Не удалось повторно перевести"
+
 #: includes/enqueue.php:148
 msgid "Retranslation failed: Unknown error"
 msgstr "Ошибка повторного перевода: Неизвестная ошибка"
@@ -607,7 +665,7 @@ msgid "SEO Meta Titles Translation"
 msgstr "Перевод SEO мета-заголовков"
 
 #. page title
-#: polytranslate-ai.php:134 admin/settings.php:20
+#: polytranslate-ai.php:160 admin/settings.php:20
 msgid "Settings"
 msgstr "Настройки"
 
@@ -672,6 +730,10 @@ msgstr "Синхронизация %1$s из %2$s языков"
 msgid "Syncing… %1$s/%2$s"
 msgstr "Синхронизация… %1$s/%2$s"
 
+#: includes/retranslation-handler.php:99 includes/retranslation-handler.php:256
+msgid "Target is not a valid translation of this source"
+msgstr "Цель не является действительным переводом этого источника"
+
 #: admin/bulk-actions.php:64
 msgid "Target language:"
 msgstr "Целевой язык:"
@@ -687,6 +749,16 @@ msgstr "Тип таксономии"
 #: admin/api-tab.php:74 admin/api-tab.php:121
 msgid "Temperature"
 msgstr "Температура"
+
+#. %s: WordPress error message.
+#: includes/translation-handler.php:308
+#, php-format
+msgid "Term creation failed: %s"
+msgstr "Не удалось создать термин: %s"
+
+#: includes/translation-handler.php:311
+msgid "Term ID not returned"
+msgstr "ID термина не возвращен"
 
 #: admin/api-tab.php:53 admin/api-tab.php:100 admin/api-tab.php:148
 #: admin/api-tab.php:166
@@ -786,9 +858,34 @@ msgstr "Переведенный статус записи"
 msgid "Translating"
 msgstr "Переводится"
 
+#. %s: error message from the translation API.
+#: includes/retranslation-handler.php:141
+#: includes/retranslation-handler.php:162
+#: includes/retranslation-handler.php:294
+#: includes/retranslation-handler.php:303 includes/translation-handler.php:87
+#: includes/translation-handler.php:100 includes/translation-handler.php:271
+#: includes/translation-handler.php:282
+#, php-format
+msgid "Translation failed: %s"
+msgstr "Не удалось перевести: %s"
+
+#: includes/retranslation-handler.php:152
+#: includes/retranslation-handler.php:306 includes/translation-handler.php:78
+#: includes/translation-handler.php:285
+msgid ""
+"Translation failed: The AI response did not contain a valid translation. "
+"Please try again."
+msgstr ""
+"Не удалось перевести: ответ ИИ не содержал действительного перевода. "
+"Пожалуйста, попробуйте снова."
+
 #: includes/enqueue.php:147
 msgid "Translation failed: Unknown error"
 msgstr "Ошибка перевода: Неизвестная ошибка"
+
+#: includes/translation-handler.php:51 includes/translation-handler.php:258
+msgid "Translation for this language already exists"
+msgstr "Перевод для этого языка уже существует"
 
 #: admin/settings.php:175
 msgid "Translation Settings"
@@ -827,6 +924,13 @@ msgstr "Обновить %s"
 #: admin/row-actions.php:245 admin/row-actions.php:293
 msgid "Update all translations"
 msgstr "Обновить все переводы"
+
+#. %s: WordPress error message.
+#: includes/retranslation-handler.php:170
+#: includes/retranslation-handler.php:321
+#, php-format
+msgid "Update failed: %s"
+msgstr "Не удалось обновить: %s"
 
 #: admin/advanced-tab.php:23 includes/enqueue.php:141
 msgid "Upgrade to Pro"

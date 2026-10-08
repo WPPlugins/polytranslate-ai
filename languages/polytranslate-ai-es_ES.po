@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-10-01 12:23+0000\n"
-"PO-Revision-Date: 2026-10-01 13:56+0000\n"
+"PO-Revision-Date: 2026-10-08 17:08+0000\n"
 "X-Generator: Loco https://localise.biz/\n"
 "X-Domain: polytranslate-ai\n"
 "Language: es_ES\n"
@@ -344,9 +344,29 @@ msgstr ""
 "desde el selector de motor API anterior, ya que ambos son significativamente "
 "más rápidos y confiables en entornos de alojamiento compartido."
 
+#: includes/retranslation-handler.php:51 includes/translation-handler.php:17
+msgid "Invalid nonce"
+msgstr "Nonce inválido"
+
+#: includes/translation-handler.php:44
+msgid "Invalid post ID"
+msgstr "ID de publicación inválido"
+
 #: includes/api-test-handler.php:79
 msgid "Invalid provider"
 msgstr "Proveedor inválido"
+
+#: includes/retranslation-handler.php:105
+msgid "Invalid source post"
+msgstr "Publicación de origen inválida"
+
+#: includes/retranslation-handler.php:262
+msgid "Invalid source term"
+msgstr "Término de origen inválido"
+
+#: includes/translation-handler.php:252
+msgid "Invalid term ID"
+msgstr "ID de término inválido"
 
 #: admin/advanced-tab.php:52
 msgid "Items to Scan"
@@ -420,6 +440,30 @@ msgstr "Clave meta"
 msgid "Meta Value"
 msgstr "Valor meta"
 
+#: includes/translation-handler.php:26
+msgid "Missing required parameters"
+msgstr "Faltan parámetros requeridos"
+
+#: includes/retranslation-handler.php:57
+msgid "Missing source ID"
+msgstr "Falta ID de origen"
+
+#: includes/retranslation-handler.php:64
+msgid "Missing target language or ID"
+msgstr "Falta idioma o ID de destino"
+
+#: includes/retranslation-handler.php:93
+msgid "Missing target post ID"
+msgstr "Falta ID de publicación de destino"
+
+#: includes/retranslation-handler.php:250
+msgid "Missing target term ID"
+msgstr "Falta ID de término de destino"
+
+#: includes/retranslation-handler.php:72
+msgid "Missing taxonomy"
+msgstr "Falta taxonomía"
+
 #: includes/enqueue.php:152
 msgid "Network error"
 msgstr "Error de red"
@@ -490,6 +534,10 @@ msgstr "Sobrescribir existente"
 msgid "Pending Review"
 msgstr "Pendiente de revisión"
 
+#: includes/retranslation-handler.php:54 includes/translation-handler.php:21
+msgid "Permission denied"
+msgstr "Permiso denegado"
+
 #: includes/enqueue.php:151
 msgid "Please enter your API key first"
 msgstr "Por favor, ingresa tu clave API primero"
@@ -521,6 +569,12 @@ msgstr "PolyTranslate IA para Polylang"
 #: admin/settings.php:19
 msgid "Polytranslate AI Settings"
 msgstr "Configuraciones de Polytranslate IA"
+
+#. %s: WordPress error message.
+#: includes/translation-handler.php:134
+#, php-format
+msgid "Post creation failed: %s"
+msgstr "Error al crear la publicación: %s"
 
 #: admin/advanced-tab.php:68
 msgid "Post Type"
@@ -570,6 +624,10 @@ msgstr "Registrar Cadenas de Polylang"
 msgid "Register Strings"
 msgstr "Registrar Cadenas"
 
+#: includes/retranslation-handler.php:81
+msgid "Retranslation failed"
+msgstr "Error en la retraducción"
+
 #: includes/enqueue.php:148
 msgid "Retranslation failed: Unknown error"
 msgstr "La re-traducción falló: Error desconocido"
@@ -608,7 +666,7 @@ msgid "SEO Meta Titles Translation"
 msgstr "Traducción de Títulos Meta de SEO"
 
 #. page title
-#: polytranslate-ai.php:134 admin/settings.php:20
+#: polytranslate-ai.php:160 admin/settings.php:20
 msgid "Settings"
 msgstr "Configuraciones"
 
@@ -674,6 +732,10 @@ msgstr "Sincronizando %1$s de %2$s idiomas"
 msgid "Syncing… %1$s/%2$s"
 msgstr "Sincronizando… %1$s/%2$s"
 
+#: includes/retranslation-handler.php:99 includes/retranslation-handler.php:256
+msgid "Target is not a valid translation of this source"
+msgstr "El destino no es una traducción válida de esta fuente"
+
 #: admin/bulk-actions.php:64
 msgid "Target language:"
 msgstr "Idioma objetivo:"
@@ -689,6 +751,16 @@ msgstr "Tipo de Taxonomía"
 #: admin/api-tab.php:74 admin/api-tab.php:121
 msgid "Temperature"
 msgstr "Temperatura"
+
+#. %s: WordPress error message.
+#: includes/translation-handler.php:308
+#, php-format
+msgid "Term creation failed: %s"
+msgstr "Error al crear el término: %s"
+
+#: includes/translation-handler.php:311
+msgid "Term ID not returned"
+msgstr "ID de término no devuelto"
 
 #: admin/api-tab.php:53 admin/api-tab.php:100 admin/api-tab.php:148
 #: admin/api-tab.php:166
@@ -789,9 +861,34 @@ msgstr "Estado de publicación traducido"
 msgid "Translating"
 msgstr "Traduciendo"
 
+#. %s: error message from the translation API.
+#: includes/retranslation-handler.php:141
+#: includes/retranslation-handler.php:162
+#: includes/retranslation-handler.php:294
+#: includes/retranslation-handler.php:303 includes/translation-handler.php:87
+#: includes/translation-handler.php:100 includes/translation-handler.php:271
+#: includes/translation-handler.php:282
+#, php-format
+msgid "Translation failed: %s"
+msgstr "Error en la traducción: %s"
+
+#: includes/retranslation-handler.php:152
+#: includes/retranslation-handler.php:306 includes/translation-handler.php:78
+#: includes/translation-handler.php:285
+msgid ""
+"Translation failed: The AI response did not contain a valid translation. "
+"Please try again."
+msgstr ""
+"Error en la traducción: La respuesta de la IA no contenía una traducción "
+"válida. Por favor, inténtalo de nuevo."
+
 #: includes/enqueue.php:147
 msgid "Translation failed: Unknown error"
 msgstr "Error de traducción: Error desconocido"
+
+#: includes/translation-handler.php:51 includes/translation-handler.php:258
+msgid "Translation for this language already exists"
+msgstr "La traducción para este idioma ya existe"
 
 #: admin/settings.php:175
 msgid "Translation Settings"
@@ -830,6 +927,13 @@ msgstr "Actualizar %s"
 #: admin/row-actions.php:245 admin/row-actions.php:293
 msgid "Update all translations"
 msgstr "Actualizar todas las traducciones"
+
+#. %s: WordPress error message.
+#: includes/retranslation-handler.php:170
+#: includes/retranslation-handler.php:321
+#, php-format
+msgid "Update failed: %s"
+msgstr "Error al actualizar: %s"
 
 #: admin/advanced-tab.php:23 includes/enqueue.php:141
 msgid "Upgrade to Pro"

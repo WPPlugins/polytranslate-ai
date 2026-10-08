@@ -100,7 +100,7 @@ TRANSLATION RULES:
 1. Translate each input text %s to %s
 2. Return translations in the exact same order as inputs
 3. Preserve ALL HTML tags, attributes, and structure - only translate visible text
-4. Do not translate HTML attributes like alt, title, aria-label, etc. - keep them unchanged
+4. When translating HTML, keep attribute values inside tags unchanged (alt, title, aria-label, etc.). Standalone strings are always translated, even if they came from such an attribute
 5. Do not translate placeholders like %%title%%, %%%%title%%%% and similar placeholders - keep them unchanged
 6. Preserve WordPress shortcodes like [shortcode], [/shortcode], [shortcode attr="value"] unchanged
 7. Do NOT add any text outside the JSON object - no markdown, no explanations
@@ -120,7 +120,7 @@ Output: {"translations": ["Bonjour", "<p>Monde</p>", "[gallery]"]}',
   // Append optional custom instructions configured by the site admin.
   $customPrompt = ptai_get_option('polytranslate_ai_api_options', 'custom_prompt', '');
   if (!empty(trim($customPrompt))) {
-    $prompt .= "\n\nADDITIONAL USER INSTRUCTIONS (you must still obey every JSON rule above):\n" . $customPrompt;
+    $prompt .= "\n\nUSER INSTRUCTIONS (HIGHEST PRIORITY for translation style, tone and terminology; you must still obey the rules above for the JSON format, the element count and order, and the HTML/shortcode/placeholder preservation):\n" . $customPrompt;
   }
 
   return $prompt;

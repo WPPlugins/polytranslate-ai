@@ -10,7 +10,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-01 12:23+0000\n"
+"POT-Creation-Date: 2026-10-08 17:05+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: Loco https://localise.biz/\n"
 "X-Domain: polytranslate-ai\n"
@@ -309,8 +309,28 @@ msgid ""
 "hosting environments."
 msgstr ""
 
+#: includes/retranslation-handler.php:51 includes/translation-handler.php:17
+msgid "Invalid nonce"
+msgstr ""
+
+#: includes/translation-handler.php:44
+msgid "Invalid post ID"
+msgstr ""
+
 #: includes/api-test-handler.php:79
 msgid "Invalid provider"
+msgstr ""
+
+#: includes/retranslation-handler.php:105
+msgid "Invalid source post"
+msgstr ""
+
+#: includes/retranslation-handler.php:262
+msgid "Invalid source term"
+msgstr ""
+
+#: includes/translation-handler.php:252
+msgid "Invalid term ID"
 msgstr ""
 
 #: admin/advanced-tab.php:52
@@ -382,6 +402,30 @@ msgstr ""
 msgid "Meta Value"
 msgstr ""
 
+#: includes/translation-handler.php:26
+msgid "Missing required parameters"
+msgstr ""
+
+#: includes/retranslation-handler.php:57
+msgid "Missing source ID"
+msgstr ""
+
+#: includes/retranslation-handler.php:64
+msgid "Missing target language or ID"
+msgstr ""
+
+#: includes/retranslation-handler.php:93
+msgid "Missing target post ID"
+msgstr ""
+
+#: includes/retranslation-handler.php:250
+msgid "Missing target term ID"
+msgstr ""
+
+#: includes/retranslation-handler.php:72
+msgid "Missing taxonomy"
+msgstr ""
+
 #: includes/enqueue.php:152
 msgid "Network error"
 msgstr ""
@@ -447,6 +491,10 @@ msgstr ""
 msgid "Pending Review"
 msgstr ""
 
+#: includes/retranslation-handler.php:54 includes/translation-handler.php:21
+msgid "Permission denied"
+msgstr ""
+
 #: includes/enqueue.php:151
 msgid "Please enter your API key first"
 msgstr ""
@@ -477,6 +525,12 @@ msgstr ""
 
 #: admin/settings.php:19
 msgid "Polytranslate AI Settings"
+msgstr ""
+
+#. %s: WordPress error message.
+#: includes/translation-handler.php:134
+#, php-format
+msgid "Post creation failed: %s"
 msgstr ""
 
 #: admin/advanced-tab.php:68
@@ -527,6 +581,10 @@ msgstr ""
 msgid "Register Strings"
 msgstr ""
 
+#: includes/retranslation-handler.php:81
+msgid "Retranslation failed"
+msgstr ""
+
 #: includes/enqueue.php:148
 msgid "Retranslation failed: Unknown error"
 msgstr ""
@@ -562,7 +620,7 @@ msgid "SEO Meta Titles Translation"
 msgstr ""
 
 #. page title
-#: polytranslate-ai.php:134 admin/settings.php:20
+#: polytranslate-ai.php:160 admin/settings.php:20
 msgid "Settings"
 msgstr ""
 
@@ -626,6 +684,10 @@ msgstr ""
 msgid "Syncing… %1$s/%2$s"
 msgstr ""
 
+#: includes/retranslation-handler.php:99 includes/retranslation-handler.php:256
+msgid "Target is not a valid translation of this source"
+msgstr ""
+
 #: admin/bulk-actions.php:64
 msgid "Target language:"
 msgstr ""
@@ -640,6 +702,16 @@ msgstr ""
 
 #: admin/api-tab.php:74 admin/api-tab.php:121
 msgid "Temperature"
+msgstr ""
+
+#. %s: WordPress error message.
+#: includes/translation-handler.php:308
+#, php-format
+msgid "Term creation failed: %s"
+msgstr ""
+
+#: includes/translation-handler.php:311
+msgid "Term ID not returned"
 msgstr ""
 
 #: admin/api-tab.php:53 admin/api-tab.php:100 admin/api-tab.php:148
@@ -731,8 +803,31 @@ msgstr ""
 msgid "Translating"
 msgstr ""
 
+#. %s: error message from the translation API.
+#: includes/retranslation-handler.php:141
+#: includes/retranslation-handler.php:162
+#: includes/retranslation-handler.php:294
+#: includes/retranslation-handler.php:303 includes/translation-handler.php:87
+#: includes/translation-handler.php:100 includes/translation-handler.php:271
+#: includes/translation-handler.php:282
+#, php-format
+msgid "Translation failed: %s"
+msgstr ""
+
+#: includes/retranslation-handler.php:152
+#: includes/retranslation-handler.php:306 includes/translation-handler.php:78
+#: includes/translation-handler.php:285
+msgid ""
+"Translation failed: The AI response did not contain a valid translation. "
+"Please try again."
+msgstr ""
+
 #: includes/enqueue.php:147
 msgid "Translation failed: Unknown error"
+msgstr ""
+
+#: includes/translation-handler.php:51 includes/translation-handler.php:258
+msgid "Translation for this language already exists"
 msgstr ""
 
 #: admin/settings.php:175
@@ -771,6 +866,13 @@ msgstr ""
 
 #: admin/row-actions.php:245 admin/row-actions.php:293
 msgid "Update all translations"
+msgstr ""
+
+#. %s: WordPress error message.
+#: includes/retranslation-handler.php:170
+#: includes/retranslation-handler.php:321
+#, php-format
+msgid "Update failed: %s"
 msgstr ""
 
 #: admin/advanced-tab.php:23 includes/enqueue.php:141

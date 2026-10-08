@@ -4,7 +4,7 @@ Tags: polylang, ai translation, automatic translation, translation, translate
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 5.3.2
+Stable tag: 5.3.3
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -214,6 +214,13 @@ Two things worth knowing:
 4. Bulk Translation.
 
 == Changelog ==
+
+= 5.3.3 =
+* **FIXED**: Translation is now aborted with an error message instead of creating a translation with untranslated content when the AI response is invalid
+* **FIXED**: Custom AI Prompt instructions now take priority and no longer prevent translation of image alt/title attribute values
+* **IMPROVED**: Premium features (Bulk Translation, SEO Meta, Bulk Polylang Strings, Automatic Retranslation) are now enabled by default
+* **IMPROVED**: Updated Freemius SDK to v2.13.5
+* **IMPROVED**: Updated translations
 
 = 5.3.2 =
 * **FIXED**: "Fill with AI" not detecting the fields on the Polylang Strings translations page in newer WordPress versions.
