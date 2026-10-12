@@ -13,6 +13,7 @@ if (!defined('ABSPATH')) exit;
       add_action('init',       [$this, 'load'], 1);
       add_action('admin_init', [$this, 'register_strings']);
       add_action('update_option_polytranslate_ai_strings', [$this, 'clear_cache']);
+      add_action('add_option_polytranslate_ai_strings', [$this, 'clear_cache']);
 
       // Clear map cache when Polylang string translations are saved
       add_action('pll_save_strings_translations', [$this, 'clear_map_cache']);

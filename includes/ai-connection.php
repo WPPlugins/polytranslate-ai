@@ -30,7 +30,7 @@ function ptai_call_translation_ai($content, $targetLang, $sourceLang = '')
   switch ($api_engine) {
     case 'OpenRouter':
       $apiKey = ptai_get_option('polytranslate_ai_api_options', 'openrouter_api_key', '');
-      $model = ptai_get_option('polytranslate_ai_api_options', 'openrouter_model', 'google/gemini-2.5-flash-lite');
+      $model = ptai_get_option('polytranslate_ai_api_options', 'openrouter_model', 'google/gemini-3.5-flash-lite');
       $temperature = (float) ptai_get_option('polytranslate_ai_api_options', 'openrouter_temperature', '0.1');
       if (empty($apiKey)) {
         return ['success' => false, 'error' => 'Please configure your OpenRouter AI API key'];
@@ -40,7 +40,7 @@ function ptai_call_translation_ai($content, $targetLang, $sourceLang = '')
 
     case 'OpenAI':
       $apiKey = ptai_get_option('polytranslate_ai_api_options', 'openai_api_key', '');
-      $model = ptai_get_option('polytranslate_ai_api_options', 'openai_model', 'gpt-4o-mini');
+      $model = ptai_get_option('polytranslate_ai_api_options', 'openai_model', 'gpt-4.1-mini');
       $temperature = (float) ptai_get_option('polytranslate_ai_api_options', 'openai_temperature', '0.1');
       if (empty($apiKey)) {
         return ['success' => false, 'error' => 'Please configure your OpenAI AI API key'];

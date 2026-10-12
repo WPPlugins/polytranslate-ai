@@ -4,7 +4,7 @@ Tags: polylang, ai translation, automatic translation, translation, translate
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 5.3.3
+Stable tag: 5.4.0
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -214,6 +214,16 @@ Two things worth knowing:
 4. Bulk Translation.
 
 == Changelog ==
+
+= 5.4.0 =
+* **NEW**: Translation status filters in post lists to find untranslated posts and posts that need an update
+* **IMPROVED**: Redesigned translation progress loader with a clear message, a timer and a progress counter
+* **IMPROVED**: Bulk Translate scrolls to the target language selector when clicked
+* **IMPROVED**: Updated default AI models (OpenRouter Gemini 3.5 Flash Lite, OpenAI GPT-4.1 mini)
+* **IMPROVED**: Updated translations
+* **FIXED**: Translation Settings no longer enable every option by themselves on the first save
+* **FIXED**: Register Strings no longer turns the first saved word into an array, and its cache is cleared on the first save
+* **FIXED**: aria_label attribute values are now translated
 
 = 5.3.3 =
 * **FIXED**: Translation is now aborted with an error message instead of creating a translation with untranslated content when the AI response is invalid

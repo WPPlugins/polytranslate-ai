@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-10-01 11:58+0000\n"
-"PO-Revision-Date: 2026-10-08 17:08+0000\n"
+"PO-Revision-Date: 2026-10-12 12:52+0000\n"
 "X-Generator: Loco https://localise.biz/\n"
 "X-Domain: polytranslate-ai\n"
 "Language: ar\n"
@@ -19,7 +19,7 @@ msgstr ""
 "X-Loco-Version: 2.8.9; wp-7.1.2; php-8.4.22"
 
 #. 1: number of successful translations, 2: number of failed translations.
-#: includes/enqueue.php:150
+#: includes/enqueue.php:152
 #, php-format
 msgid "%1$s translation(s) succeeded, %2$s failed:"
 msgstr "تمت ترجمة %1$s بنجاح، %2$s فشلت:"
@@ -60,7 +60,7 @@ msgstr "%s · إنشاء قائمة"
 msgid "%s · Reference"
 msgstr "%s · مرجع"
 
-#: includes/enqueue.php:153
+#: includes/enqueue.php:155
 msgid "(True)"
 msgstr "(صحيح)"
 
@@ -98,7 +98,7 @@ msgstr "أضف نموذج الذكاء الاصطناعي للترجمات."
 msgid "Adjust links in posts so they point to the translated content"
 msgstr "قم بضبط الروابط في المشاركات بحيث تشير إلى المحتوى المترجم"
 
-#: admin/advanced-tab.php:39 admin/settings.php:190
+#: admin/advanced-tab.php:39 admin/settings.php:193
 msgid "Advanced Settings"
 msgstr "الإعدادات المتقدمة"
 
@@ -119,6 +119,10 @@ msgstr ""
 msgid "AI Model"
 msgstr "نموذج الذكاء الاصطناعي"
 
+#: admin/list-filters.php:30
+msgid "All translation statuses"
+msgstr "جميع حالات الترجمة"
+
 #. Author of the plugin
 msgid "Almhdy"
 msgstr "المهدي"
@@ -131,7 +135,7 @@ msgstr "تمت المزامنة بالفعل في مكان آخر"
 msgid "API key is required"
 msgstr "مفتاح API مطلوب"
 
-#: admin/settings.php:171
+#: admin/settings.php:174
 msgid "API Settings"
 msgstr "إعدادات API"
 
@@ -271,13 +275,17 @@ msgstr "أدخل سلسلة واحدة لكل سطر."
 msgid "Feature"
 msgstr "ميزة"
 
-#: includes/enqueue.php:161
+#: includes/enqueue.php:163
 msgid "fields filled — review then click <em>Save Changes</em>."
 msgstr "تم ملء الحقول — راجع ثم انقر على <em>حفظ التغييرات</em>."
 
-#: includes/enqueue.php:154
+#: includes/enqueue.php:156
 msgid "Fill Empty Translations"
 msgstr "ملء الترجمات الفارغة"
+
+#: admin/list-filters.php:28
+msgid "Filter by translation status"
+msgstr "تصفية حسب حالة الترجمة"
 
 #. %s: menu location name.
 #: includes/menu-sync/admin.php:248
@@ -289,7 +297,7 @@ msgstr "لـ %s"
 msgid "Free"
 msgstr "مجاني"
 
-#: admin/settings.php:194
+#: admin/settings.php:197
 msgid "Free vs Pro"
 msgstr "مجاني مقابل احترافي"
 
@@ -400,7 +408,7 @@ msgstr "تمت مزامنة القائمة بالفعل من قائمة أخرى
 msgid "Menu locations"
 msgstr "مواقع القائمة"
 
-#: admin/settings.php:183
+#: admin/settings.php:186
 msgid "Menu Sync"
 msgstr "مزامنة القائمة"
 
@@ -456,7 +464,11 @@ msgstr "معرف المصطلح المستهدف مفقود"
 msgid "Missing taxonomy"
 msgstr "التصنيف مفقود"
 
-#: includes/enqueue.php:152
+#: admin/list-filters.php:47
+msgid "Needs update"
+msgstr "يحتاج إلى تحديث"
+
+#: includes/enqueue.php:154
 msgid "Network error"
 msgstr "خطأ في الشبكة"
 
@@ -516,7 +528,7 @@ msgid ""
 msgstr ""
 "اختياري. تعليمات إضافية مضافة إلى موجه نظام الذكاء الاصطناعي لكل طلب ترجمة."
 
-#: includes/enqueue.php:160
+#: includes/enqueue.php:162
 msgid "Overwrite existing"
 msgstr "استبدال الموجود"
 
@@ -528,7 +540,7 @@ msgstr "قيد المراجعة"
 msgid "Permission denied"
 msgstr "تم رفض الإذن"
 
-#: includes/enqueue.php:151
+#: includes/enqueue.php:153
 msgid "Please enter your API key first"
 msgstr "يرجى إدخال مفتاح API الخاص بك أولاً"
 
@@ -548,7 +560,7 @@ msgstr "ترجمة جماعية تلقائية لسلاسل Polylang"
 msgid "Polylang Strings Bulk Translation"
 msgstr "ترجمة جماعية لسلاسل Polylang"
 
-#: admin/settings.php:10 admin/settings.php:11 admin/settings.php:166
+#: admin/settings.php:10 admin/settings.php:11 admin/settings.php:169
 msgid "Polytranslate AI"
 msgstr "Polytranslate AI"
 
@@ -610,9 +622,13 @@ msgstr "نشر"
 msgid "Register Polylang Strings"
 msgstr "تسجيل سلاسل بوليلانغ"
 
-#: admin/settings.php:179
+#: admin/settings.php:182
 msgid "Register Strings"
 msgstr "تسجيل السلاسل"
+
+#: includes/enqueue.php:150
+msgid "Retranslating… please wait"
+msgstr "إعادة الترجمة... يرجى الانتظار"
 
 #: includes/retranslation-handler.php:81
 msgid "Retranslation failed"
@@ -655,7 +671,7 @@ msgid "SEO Meta Titles Translation"
 msgstr "ترجمة عناوين ميتا SEO"
 
 #. page title
-#: polytranslate-ai.php:160 admin/settings.php:20
+#: polytranslate-ai.php:161 admin/settings.php:20
 msgid "Settings"
 msgstr "الإعدادات"
 
@@ -679,7 +695,7 @@ msgstr "تم تخطي استبدال السلاسل في اللغة الافتر
 msgid "String replacement runs on all languages including the default one."
 msgstr "يتم تنفيذ استبدال السلاسل على جميع اللغات بما في ذلك اللغة الافتراضية."
 
-#: includes/enqueue.php:159
+#: includes/enqueue.php:161
 msgid "strings"
 msgstr "سلاسل"
 
@@ -844,9 +860,13 @@ msgstr "تتبع القوائم المترجمة تلقائيًا قائمة ا�
 msgid "Translated Post Status"
 msgstr "حالة المشاركة المترجمة"
 
-#: includes/enqueue.php:158
+#: includes/enqueue.php:160
 msgid "Translating"
 msgstr "يتم الترجمة"
+
+#: includes/enqueue.php:149
+msgid "Translating… please wait"
+msgstr "ترجمة... يرجى الانتظار"
 
 #. %s: error message from the translation API.
 #: includes/retranslation-handler.php:141
@@ -877,7 +897,7 @@ msgstr "فشلت الترجمة: خطأ غير معروف"
 msgid "Translation for this language already exists"
 msgstr "الترجمة لهذه اللغة موجودة بالفعل"
 
-#: admin/settings.php:175
+#: admin/settings.php:178
 msgid "Translation Settings"
 msgstr "إعدادات الترجمة"
 
@@ -904,6 +924,12 @@ msgstr "موقع قائمة أو لغة غير معروفة."
 #: includes/menu-sync/admin.php:529
 msgid "Unknown menu location."
 msgstr "موقع قائمة غير معروف."
+
+#. %s: language name.
+#: admin/list-filters.php:38
+#, php-format
+msgid "Untranslated in %s"
+msgstr "غير مترجم في %s"
 
 #. %s: Language name.
 #: admin/row-actions.php:214 admin/row-actions.php:262
@@ -935,7 +961,7 @@ msgstr "ترقية إلى النسخة الاحترافية لفتح القفل"
 msgid "Upgrade to Pro to unlock"
 msgstr "ترقية إلى النسخة الاحترافية لفتح القفل"
 
-#: admin/settings.php:188
+#: admin/settings.php:191
 msgid "Upgrade to Pro to unlock advanced settings"
 msgstr "ترقية إلى النسخة الاحترافية لفتح الإعدادات المتقدمة"
 
@@ -1013,7 +1039,7 @@ msgstr "• 0.2 - دقة متوازنة + قابلية القراءة (محتو�
 msgid "• 0.3 - Natural flow; contextual adaptation (Blog posts, narratives)"
 msgstr "• 0.3 - تدفق طبيعي؛ تكيف سياقي (مشاركات المدونات، السرد)"
 
-#: includes/enqueue.php:155
+#: includes/enqueue.php:157
 msgid "⏳ Working…"
 msgstr "⏳ جارٍ العمل…"
 
@@ -1025,11 +1051,11 @@ msgstr "⚠️ مهم: خيار الكشف التلقائي عن إعادة ال
 msgid "⚠️ Important: Model Selection Tips"
 msgstr "⚠️ مهم: نصائح اختيار النموذج"
 
-#: includes/enqueue.php:156
+#: includes/enqueue.php:158
 msgid "✅ Nothing to fill. Enable \"Overwrite existing\" to re-translate."
 msgstr "✅ لا يوجد شيء لملئه. قم بتمكين \"استبدال الموجود\" لإعادة الترجمة."
 
-#: includes/enqueue.php:157
+#: includes/enqueue.php:159
 msgid "❌ Error:"
 msgstr "❌ خطأ:"
 

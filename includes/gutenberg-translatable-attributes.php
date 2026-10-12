@@ -47,7 +47,7 @@ function ptai_get_translatable_attributes()
     'button_text',    // button text variants
     'link_text',      // link text
     'tooltip',        // tooltip text
-    ' aria_label',    // accessibility labels (note the leading space)
+    'aria_label',     // accessibility labels
     'aria-label',     // accessibility labels
     'headingTitle',    // common pattern for block titles
   );

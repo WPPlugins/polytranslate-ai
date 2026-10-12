@@ -1,5 +1,25 @@
 const ptaiI18n = window.ptaiData?.i18n || {};
 
+let ptaiLoaderTimer = null;
+
+window.ptaiShowLoader = function (message, total) {
+  let seconds = 0;
+  jQuery('.polytranslate-ai-loader-text').text(message || '');
+  jQuery('.polytranslate-ai-loader-timer').text('0s');
+  jQuery('.polytranslate-ai-loader-overlay-container svg.loader-overlay text').text(total ? '0/' + total : '');
+  clearInterval(ptaiLoaderTimer);
+  ptaiLoaderTimer = setInterval(function () {
+    seconds++;
+    jQuery('.polytranslate-ai-loader-timer').text(seconds + 's');
+  }, 1000);
+  jQuery('.polytranslate-ai-loader-overlay-container').show();
+};
+
+window.ptaiHideLoader = function () {
+  clearInterval(ptaiLoaderTimer);
+  jQuery('.polytranslate-ai-loader-overlay-container').hide();
+};
+
 jQuery(document).ready(function ($) {
 
   // Single translation handler
@@ -10,16 +30,16 @@ jQuery(document).ready(function ($) {
     $.ajax({
       url: $link.attr('href') + '&translate=true',
       beforeSend: function () {
-        $('.polytranslate-ai-loader-overlay-container').show();
+        ptaiShowLoader(ptaiI18n.translatingPleaseWait || 'Translating… please wait');
       },
       success: function (response) {
-        $('.polytranslate-ai-loader-overlay-container').hide();
+        ptaiHideLoader();
         window.location.reload();
         // For Testing only
         // console.log(response);
       },
       error: function (xhr, status, error) {
-        $('.polytranslate-ai-loader-overlay-container').hide();
+        ptaiHideLoader();
         //  console.log('Error:', status, error, xhr);
         // Extract error message
         let errorMessage = ptaiI18n.translationFailed || 'Translation failed: Unknown error';
@@ -41,14 +61,14 @@ jQuery(document).ready(function ($) {
     $.ajax({
       url: $link.attr('href') + '&retranslate=true',
       beforeSend: function () {
-        $('.polytranslate-ai-loader-overlay-container').show();
+        ptaiShowLoader(ptaiI18n.retranslatingPleaseWait || 'Retranslating… please wait');
       },
       success: function () {
-        $('.polytranslate-ai-loader-overlay-container').hide();
+        ptaiHideLoader();
         window.location.reload();
       },
       error: function (xhr) {
-        $('.polytranslate-ai-loader-overlay-container').hide();
+        ptaiHideLoader();
         let errorMessage = ptaiI18n.retranslationFailed || 'Retranslation failed: Unknown error';
         if (xhr.responseJSON && xhr.responseJSON.data) {
           errorMessage = xhr.responseJSON.data;
@@ -81,11 +101,12 @@ jQuery(document).ready(function ($) {
       return new Promise(resolve => setTimeout(resolve, ms));
     }
 
+    ptaiShowLoader(ptaiI18n.retranslatingPleaseWait || 'Retranslating… please wait', selectedUrls.length);
+
     let count = 0;
     const promises = selectedUrls.map((url, idx) =>
       delay(idx * 2000) // 2 seconds delay per request, sequentially spaced
         .then(() => {
-          $('.polytranslate-ai-loader-overlay-container').show();
           return $.ajax({
             url: url + '&retranslate=true',
             method: 'GET',
@@ -105,7 +126,7 @@ jQuery(document).ready(function ($) {
         $('.polytranslate-ai-loader-overlay-container svg.loader-overlay text').text(selectedUrls.length + '/' + selectedUrls.length);
 
         setTimeout(() => {
-          $('.polytranslate-ai-loader-overlay-container').hide();
+          ptaiHideLoader();
           if (failed.length > 0) {
             const errorMessages = failed.map(r => r.reason?.responseJSON?.data || ptaiI18n.unknownError || 'Unknown error').join('\n');
             const summary = (ptaiI18n.bulkResult || '%1$s translation(s) succeeded, %2$s failed:')

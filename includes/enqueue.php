@@ -115,29 +115,31 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
         'isPro' => ptai_fs()->can_use_premium_code__premium_only(),
         'nonce' => wp_create_nonce( 'ptai_nonce' ),
         'i18n'  => [
-            'testingConnection'    => __( 'Testing connection...', 'polytranslate-ai' ),
-            'connectionSuccessful' => __( 'Connection successful!', 'polytranslate-ai' ),
-            'connectionFailed'     => __( 'Connection failed. Please check your API key and try again.', 'polytranslate-ai' ),
-            'upgradeToPro'         => __( 'Upgrade to Pro', 'polytranslate-ai' ),
-            'bulkTranslate'        => __( 'Bulk Translate', 'polytranslate-ai' ),
-            'aiBulkTranslate'      => __( '🤖 AI Bulk Translate', 'polytranslate-ai' ),
-            'noTargetLanguage'     => __( 'Please select a target language', 'polytranslate-ai' ),
-            'noMatches'            => __( 'No matching translations found for the selected language', 'polytranslate-ai' ),
-            'unknownError'         => __( 'Unknown error', 'polytranslate-ai' ),
-            'translationFailed'    => __( 'Translation failed: Unknown error', 'polytranslate-ai' ),
-            'retranslationFailed'  => __( 'Retranslation failed: Unknown error', 'polytranslate-ai' ),
-            'bulkResult'           => __( '%1$s translation(s) succeeded, %2$s failed:', 'polytranslate-ai' ),
-            'enterApiKey'          => __( 'Please enter your API key first', 'polytranslate-ai' ),
-            'networkError'         => __( 'Network error', 'polytranslate-ai' ),
-            'valueTrue'            => __( '(True)', 'polytranslate-ai' ),
-            'BtnFill'              => __( 'Fill Empty Translations', 'polytranslate-ai' ),
-            'BtnWorking'           => __( '⏳ Working…', 'polytranslate-ai' ),
-            'ErrorNothingToFill'   => __( '✅ Nothing to fill. Enable "Overwrite existing" to re-translate.', 'polytranslate-ai' ),
-            'ErrorGeneric'         => __( '❌ Error:', 'polytranslate-ai' ),
-            'Translating'          => __( 'Translating', 'polytranslate-ai' ),
-            'Strings'              => __( 'strings', 'polytranslate-ai' ),
-            'OverwriteExisting'    => __( 'Overwrite existing', 'polytranslate-ai' ),
-            'StatusDone'           => __( 'fields filled — review then click <em>Save Changes</em>.', 'polytranslate-ai' ),
+            'testingConnection'       => __( 'Testing connection...', 'polytranslate-ai' ),
+            'connectionSuccessful'    => __( 'Connection successful!', 'polytranslate-ai' ),
+            'connectionFailed'        => __( 'Connection failed. Please check your API key and try again.', 'polytranslate-ai' ),
+            'upgradeToPro'            => __( 'Upgrade to Pro', 'polytranslate-ai' ),
+            'bulkTranslate'           => __( 'Bulk Translate', 'polytranslate-ai' ),
+            'aiBulkTranslate'         => __( '🤖 AI Bulk Translate', 'polytranslate-ai' ),
+            'noTargetLanguage'        => __( 'Please select a target language', 'polytranslate-ai' ),
+            'noMatches'               => __( 'No matching translations found for the selected language', 'polytranslate-ai' ),
+            'unknownError'            => __( 'Unknown error', 'polytranslate-ai' ),
+            'translationFailed'       => __( 'Translation failed: Unknown error', 'polytranslate-ai' ),
+            'retranslationFailed'     => __( 'Retranslation failed: Unknown error', 'polytranslate-ai' ),
+            'translatingPleaseWait'   => __( 'Translating… please wait', 'polytranslate-ai' ),
+            'retranslatingPleaseWait' => __( 'Retranslating… please wait', 'polytranslate-ai' ),
+            'bulkResult'              => __( '%1$s translation(s) succeeded, %2$s failed:', 'polytranslate-ai' ),
+            'enterApiKey'             => __( 'Please enter your API key first', 'polytranslate-ai' ),
+            'networkError'            => __( 'Network error', 'polytranslate-ai' ),
+            'valueTrue'               => __( '(True)', 'polytranslate-ai' ),
+            'BtnFill'                 => __( 'Fill Empty Translations', 'polytranslate-ai' ),
+            'BtnWorking'              => __( '⏳ Working…', 'polytranslate-ai' ),
+            'ErrorNothingToFill'      => __( '✅ Nothing to fill. Enable "Overwrite existing" to re-translate.', 'polytranslate-ai' ),
+            'ErrorGeneric'            => __( '❌ Error:', 'polytranslate-ai' ),
+            'Translating'             => __( 'Translating', 'polytranslate-ai' ),
+            'Strings'                 => __( 'strings', 'polytranslate-ai' ),
+            'OverwriteExisting'       => __( 'Overwrite existing', 'polytranslate-ai' ),
+            'StatusDone'              => __( 'fields filled — review then click <em>Save Changes</em>.', 'polytranslate-ai' ),
         ],
     ] );
     wp_enqueue_style(
@@ -150,6 +152,6 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
 // Enqueue Loader
 if ( is_admin() ) {
     add_action( 'admin_footer', function () {
-        echo '<div class="polytranslate-ai-loader-overlay-container" style="display:none;"><svg class="loader-overlay" width="60" height="60" viewBox="0 0 50 50"><defs><linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#000"></stop><stop offset="100%" stop-color="#000"></stop></linearGradient></defs><circle cx="25" cy="25" r="20" fill="none" stroke="url(#gradient)" stroke-width="4" stroke-dasharray="31.4 31.4"><animateTransform attributeName="transform" type="rotate" from="0 25 25" to="360 25 25" dur="1s" repeatCount="indefinite"></animateTransform></circle><text x="25" y="28" text-anchor="middle" font-size="10" fill="#000" font-weight="bold"></text></svg></div>';
+        echo '<div class="polytranslate-ai-loader-overlay-container" style="display:none;"><div class="polytranslate-ai-loader-box"><svg class="loader-overlay" width="44" height="44" viewBox="0 0 50 50"><circle class="loader-overlay-track" cx="25" cy="25" r="20" fill="none" stroke="#e5e7eb" stroke-width="5"></circle><circle class="loader-overlay-arc" cx="25" cy="25" r="20" fill="none" stroke="#1d2327" stroke-width="5" stroke-linecap="round" stroke-dasharray="80 45.6"><animateTransform attributeName="transform" type="rotate" from="0 25 25" to="360 25 25" dur="0.9s" repeatCount="indefinite"></animateTransform></circle><text x="25" y="29" text-anchor="middle" font-size="11" fill="#1d2327" font-weight="600"></text></svg><div class="polytranslate-ai-loader-text"></div><div class="polytranslate-ai-loader-timer"></div></div></div>';
     } );
 }

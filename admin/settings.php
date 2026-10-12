@@ -63,8 +63,9 @@ function polytranslate_ai_register_settings() {
 function polytranslate_ai_strings_sanitize_callback(  $input  ) {
     $sanitized = [];
     // Remove empty lines and sanitize each string
-    $sanitized['translatable_strings'] = array_values( array_filter( array_map( 'sanitize_text_field', explode( "\n", (string) ($input['translatable_strings'] ?? '') ) ) ) );
-    $sanitized['default_lang_replacement'] = ( isset( $input['default_lang_replacement'] ) ? 1 : 0 );
+    $translatable_strings = $input['translatable_strings'] ?? '';
+    $sanitized['translatable_strings'] = array_values( array_filter( array_map( 'sanitize_text_field', ( is_array( $translatable_strings ) ? $translatable_strings : explode( "\n", $translatable_strings ) ) ) ) );
+    $sanitized['default_lang_replacement'] = ( !empty( $input['default_lang_replacement'] ) ? 1 : 0 );
     return $sanitized;
 }
 
@@ -72,10 +73,10 @@ function polytranslate_ai_sanitize_api_options(  $input  ) {
     $sanitized = [];
     $sanitized['api_engine'] = sanitize_text_field( $input['api_engine'] ?? 'OpenRouter' );
     $sanitized['openrouter_api_key'] = sanitize_text_field( $input['openrouter_api_key'] ?? '' );
-    $sanitized['openrouter_model'] = sanitize_text_field( $input['openrouter_model'] ?? 'google/gemini-2.5-flash-lite' );
+    $sanitized['openrouter_model'] = sanitize_text_field( $input['openrouter_model'] ?? 'google/gemini-3.5-flash-lite' );
     $sanitized['openrouter_temperature'] = sanitize_text_field( $input['openrouter_temperature'] ?? '0.1' );
     $sanitized['openai_api_key'] = sanitize_text_field( $input['openai_api_key'] ?? '' );
-    $sanitized['openai_model'] = sanitize_text_field( $input['openai_model'] ?? 'gpt-4o-mini' );
+    $sanitized['openai_model'] = sanitize_text_field( $input['openai_model'] ?? 'gpt-4.1-mini' );
     $sanitized['openai_temperature'] = sanitize_text_field( $input['openai_temperature'] ?? '0.1' );
     $sanitized['deepl_api_key'] = sanitize_text_field( $input['deepl_api_key'] ?? '' );
     $sanitized['google_api_key'] = sanitize_text_field( $input['google_api_key'] ?? '' );
@@ -86,13 +87,13 @@ function polytranslate_ai_sanitize_api_options(  $input  ) {
 function polytranslate_ai_sanitize_options(  $input  ) {
     $sanitized = [];
     $sanitized['post_status'] = sanitize_text_field( $input['post_status'] ?? 'publish' );
-    $sanitized['translate_categories'] = ( isset( $input['translate_categories'] ) ? 1 : 0 );
-    $sanitized['translate_tags'] = ( isset( $input['translate_tags'] ) ? 1 : 0 );
-    $sanitized['translate_custom_taxonomies'] = ( isset( $input['translate_custom_taxonomies'] ) ? 1 : 0 );
-    $sanitized['translate_link_targets'] = ( isset( $input['translate_link_targets'] ) ? 1 : 0 );
-    $sanitized['original_publish_date'] = ( isset( $input['original_publish_date'] ) ? 1 : 0 );
-    $sanitized['original_publish_author'] = ( isset( $input['original_publish_author'] ) ? 1 : 0 );
-    $sanitized['preserve_original_titles'] = ( isset( $input['preserve_original_titles'] ) ? 1 : 0 );
+    $sanitized['translate_categories'] = ( !empty( $input['translate_categories'] ) ? 1 : 0 );
+    $sanitized['translate_tags'] = ( !empty( $input['translate_tags'] ) ? 1 : 0 );
+    $sanitized['translate_custom_taxonomies'] = ( !empty( $input['translate_custom_taxonomies'] ) ? 1 : 0 );
+    $sanitized['translate_link_targets'] = ( !empty( $input['translate_link_targets'] ) ? 1 : 0 );
+    $sanitized['original_publish_date'] = ( !empty( $input['original_publish_date'] ) ? 1 : 0 );
+    $sanitized['original_publish_author'] = ( !empty( $input['original_publish_author'] ) ? 1 : 0 );
+    $sanitized['preserve_original_titles'] = ( !empty( $input['preserve_original_titles'] ) ? 1 : 0 );
     return $sanitized;
 }
 
@@ -108,8 +109,8 @@ function polytranslate_ai_sanitize_advanced_options(  $input  ) {
     foreach ( $input['translatable_meta_taxonomies'] ?? [] as $taxonomy => $fields ) {
         $sanitized['translatable_meta_taxonomies'][$taxonomy] = array_map( 'sanitize_text_field', (array) $fields );
     }
-    $sanitized['show_meta_fields'] = ( isset( $input['show_meta_fields'] ) ? 1 : 0 );
-    $sanitized['items_to_scan'] = ( isset( $input['items_to_scan'] ) ? intval( $input['items_to_scan'] ) : 50 );
+    $sanitized['show_meta_fields'] = ( !empty( $input['show_meta_fields'] ) ? 1 : 0 );
+    $sanitized['items_to_scan'] = ( isset( $input['items_to_scan'] ) ? intval( $input['items_to_scan'] ) : 100 );
     return $sanitized;
 }
 

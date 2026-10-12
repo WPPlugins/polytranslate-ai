@@ -6,10 +6,10 @@ function polytranslate_ai_api_page()
   // Get current settings
   $api_engine = ptai_get_option('polytranslate_ai_api_options', 'api_engine', 'OpenRouter');
   $openrouter_api_key = ptai_get_option('polytranslate_ai_api_options', 'openrouter_api_key', '');
-  $openrouter_model = ptai_get_option('polytranslate_ai_api_options', 'openrouter_model', 'google/gemini-2.5-flash-lite');
+  $openrouter_model = ptai_get_option('polytranslate_ai_api_options', 'openrouter_model', 'google/gemini-3.5-flash-lite');
   $openrouter_temperature = ptai_get_option('polytranslate_ai_api_options', 'openrouter_temperature', '0.1');
   $openai_api_key = ptai_get_option('polytranslate_ai_api_options', 'openai_api_key', '');
-  $openai_model = ptai_get_option('polytranslate_ai_api_options', 'openai_model', 'gpt-4o-mini');
+  $openai_model = ptai_get_option('polytranslate_ai_api_options', 'openai_model', 'gpt-4.1-mini');
   $openai_temperature = ptai_get_option('polytranslate_ai_api_options', 'openai_temperature', '0.1');
   $deepl_api_key = ptai_get_option('polytranslate_ai_api_options', 'deepl_api_key', '');
   $google_api_key = ptai_get_option('polytranslate_ai_api_options', 'google_api_key', '');

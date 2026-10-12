@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-10-01 12:23+0000\n"
-"PO-Revision-Date: 2026-10-08 17:08+0000\n"
+"PO-Revision-Date: 2026-10-12 12:53+0000\n"
 "X-Generator: Loco https://localise.biz/\n"
 "X-Domain: polytranslate-ai\n"
 "Language: fr_FR\n"
@@ -18,7 +18,7 @@ msgstr ""
 "X-Loco-Version: 2.8.9; wp-7.1.2; php-8.4.22"
 
 #. 1: number of successful translations, 2: number of failed translations.
-#: includes/enqueue.php:150
+#: includes/enqueue.php:152
 #, php-format
 msgid "%1$s translation(s) succeeded, %2$s failed:"
 msgstr "%1$s traduction(s) réussie(s), %2$s échouée(s) :"
@@ -59,7 +59,7 @@ msgstr "%s · Créer un menu"
 msgid "%s · Reference"
 msgstr "%s · Référence"
 
-#: includes/enqueue.php:153
+#: includes/enqueue.php:155
 msgid "(True)"
 msgstr "(Vrai)"
 
@@ -99,7 +99,7 @@ msgstr ""
 "Ajustez les liens dans les articles pour qu'ils pointent vers le contenu "
 "traduit"
 
-#: admin/advanced-tab.php:39 admin/settings.php:190
+#: admin/advanced-tab.php:39 admin/settings.php:193
 msgid "Advanced Settings"
 msgstr "Paramètres avancés"
 
@@ -120,6 +120,10 @@ msgstr ""
 msgid "AI Model"
 msgstr "Modèle d'IA"
 
+#: admin/list-filters.php:30
+msgid "All translation statuses"
+msgstr "Tous les statuts de traduction"
+
 #. Author of the plugin
 msgid "Almhdy"
 msgstr "Almhdy"
@@ -132,7 +136,7 @@ msgstr "Déjà synchronisé ailleurs"
 msgid "API key is required"
 msgstr "Une clé API est requise"
 
-#: admin/settings.php:171
+#: admin/settings.php:174
 msgid "API Settings"
 msgstr "Paramètres API"
 
@@ -278,15 +282,19 @@ msgstr "Entrez une chaîne par ligne."
 msgid "Feature"
 msgstr "Fonctionnalité"
 
-#: includes/enqueue.php:161
+#: includes/enqueue.php:163
 msgid "fields filled — review then click <em>Save Changes</em>."
 msgstr ""
 "champs remplis — vérifiez puis cliquez sur <em>Enregistrer les "
 "modifications</em>."
 
-#: includes/enqueue.php:154
+#: includes/enqueue.php:156
 msgid "Fill Empty Translations"
 msgstr "Remplir les traductions vides"
+
+#: admin/list-filters.php:28
+msgid "Filter by translation status"
+msgstr "Filtrer par statut de traduction"
 
 #. %s: menu location name.
 #: includes/menu-sync/admin.php:248
@@ -298,7 +306,7 @@ msgstr "pour %s"
 msgid "Free"
 msgstr "Gratuit"
 
-#: admin/settings.php:194
+#: admin/settings.php:197
 msgid "Free vs Pro"
 msgstr "Gratuit vs Pro"
 
@@ -412,7 +420,7 @@ msgstr "Menu déjà synchronisé depuis un autre menu"
 msgid "Menu locations"
 msgstr "Emplacements de menu"
 
-#: admin/settings.php:183
+#: admin/settings.php:186
 msgid "Menu Sync"
 msgstr "Synchronisation de menu"
 
@@ -469,7 +477,11 @@ msgstr "ID de terme cible manquant"
 msgid "Missing taxonomy"
 msgstr "Taxonomie manquante"
 
-#: includes/enqueue.php:152
+#: admin/list-filters.php:47
+msgid "Needs update"
+msgstr "Nécessite une mise à jour"
+
+#: includes/enqueue.php:154
 msgid "Network error"
 msgstr "Erreur réseau"
 
@@ -530,7 +542,7 @@ msgstr ""
 "Optionnel. Instructions supplémentaires ajoutées à l'invite du système IA "
 "pour chaque demande de traduction."
 
-#: includes/enqueue.php:160
+#: includes/enqueue.php:162
 msgid "Overwrite existing"
 msgstr "Écraser l'existant"
 
@@ -542,7 +554,7 @@ msgstr "En attente de révision"
 msgid "Permission denied"
 msgstr "Permission refusée"
 
-#: includes/enqueue.php:151
+#: includes/enqueue.php:153
 msgid "Please enter your API key first"
 msgstr "Veuillez d'abord entrer votre clé API"
 
@@ -562,7 +574,7 @@ msgstr "Traduction automatique en masse des chaînes Polylang"
 msgid "Polylang Strings Bulk Translation"
 msgstr "Traduction en masse des chaînes Polylang"
 
-#: admin/settings.php:10 admin/settings.php:11 admin/settings.php:166
+#: admin/settings.php:10 admin/settings.php:11 admin/settings.php:169
 msgid "Polytranslate AI"
 msgstr "Polytranslate IA"
 
@@ -624,9 +636,13 @@ msgstr "Publier"
 msgid "Register Polylang Strings"
 msgstr "Enregistrer les chaînes Polylang"
 
-#: admin/settings.php:179
+#: admin/settings.php:182
 msgid "Register Strings"
 msgstr "Enregistrer les chaînes"
+
+#: includes/enqueue.php:150
+msgid "Retranslating… please wait"
+msgstr "Retraduction en cours… veuillez patienter"
 
 #: includes/retranslation-handler.php:81
 msgid "Retranslation failed"
@@ -670,7 +686,7 @@ msgid "SEO Meta Titles Translation"
 msgstr "Traduction des titres méta SEO"
 
 #. page title
-#: polytranslate-ai.php:160 admin/settings.php:20
+#: polytranslate-ai.php:161 admin/settings.php:20
 msgid "Settings"
 msgstr "Paramètres"
 
@@ -696,7 +712,7 @@ msgstr ""
 "Le remplacement de chaîne s'applique à toutes les langues, y compris la "
 "langue par défaut."
 
-#: includes/enqueue.php:159
+#: includes/enqueue.php:161
 msgid "strings"
 msgstr "chaînes"
 
@@ -860,9 +876,13 @@ msgstr ""
 msgid "Translated Post Status"
 msgstr "Statut de l'article traduit"
 
-#: includes/enqueue.php:158
+#: includes/enqueue.php:160
 msgid "Translating"
 msgstr "Traduction en cours"
+
+#: includes/enqueue.php:149
+msgid "Translating… please wait"
+msgstr "Traduction en cours… veuillez patienter"
 
 #. %s: error message from the translation API.
 #: includes/retranslation-handler.php:141
@@ -893,7 +913,7 @@ msgstr "Échec de la traduction : erreur inconnue"
 msgid "Translation for this language already exists"
 msgstr "La traduction pour cette langue existe déjà"
 
-#: admin/settings.php:175
+#: admin/settings.php:178
 msgid "Translation Settings"
 msgstr "Paramètres de traduction"
 
@@ -920,6 +940,12 @@ msgstr "Emplacement de menu ou langue inconnue."
 #: includes/menu-sync/admin.php:529
 msgid "Unknown menu location."
 msgstr "Emplacement de menu inconnu."
+
+#. %s: language name.
+#: admin/list-filters.php:38
+#, php-format
+msgid "Untranslated in %s"
+msgstr "Non traduit en %s"
 
 #. %s: Language name.
 #: admin/row-actions.php:214 admin/row-actions.php:262
@@ -951,7 +977,7 @@ msgstr "Passer à la version Pro pour débloquer"
 msgid "Upgrade to Pro to unlock"
 msgstr "Passer à la version Pro pour débloquer"
 
-#: admin/settings.php:188
+#: admin/settings.php:191
 msgid "Upgrade to Pro to unlock advanced settings"
 msgstr "Passer à la version Pro pour débloquer les paramètres avancés"
 
@@ -1038,7 +1064,7 @@ msgid "• 0.3 - Natural flow; contextual adaptation (Blog posts, narratives)"
 msgstr ""
 "• 0.3 - Flux naturel ; adaptation contextuelle (Articles de blog, récits)"
 
-#: includes/enqueue.php:155
+#: includes/enqueue.php:157
 msgid "⏳ Working…"
 msgstr "⏳ En cours…"
 
@@ -1050,11 +1076,11 @@ msgstr "⚠️ Important : Option de détection de retraduction automatique"
 msgid "⚠️ Important: Model Selection Tips"
 msgstr "⚠️ Important : Conseils de sélection de modèle"
 
-#: includes/enqueue.php:156
+#: includes/enqueue.php:158
 msgid "✅ Nothing to fill. Enable \"Overwrite existing\" to re-translate."
 msgstr "✅ Rien à remplir. Activez \"Écraser l'existant\" pour retraduire."
 
-#: includes/enqueue.php:157
+#: includes/enqueue.php:159
 msgid "❌ Error:"
 msgstr "❌ Erreur :"
 
