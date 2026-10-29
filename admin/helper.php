@@ -186,3 +186,39 @@ function ptai_get_meta_keys_for_taxonomy($taxonomy, $limit = 50)
     return !in_array($key, $excluded_keys, true);
   });
 }
+
+function ptai_should_skip_meta_key($meta_key)
+{
+  $exact = [
+    '_edit_lock',
+    '_edit_last',
+    '_thumbnail_id',
+    '_wp_old_slug',
+    '_icl_lang_duplicate_of',
+    '_polylang_translation',
+    '_pll_language',
+    '_pll_trid',
+    '_ptai_outdated_fields',
+    '_seopress_robots_primary_cat',
+    '_yoast_wpseo_content_score',
+    '_yoast_wpseo_seo_title_score',
+    '_yoast_wpseo_meta_description_score',
+    '_yoast_wpseo_inclusive_language_score',
+    '_yoast_wpseo_estimated-reading-time-minutes',
+    'rank_math_seo_score',
+    'rank_math_contentai_score',
+    'rank_math_internal_links_processed'
+  ];
+
+  if (in_array($meta_key, $exact, true)) {
+    return true;
+  }
+
+  foreach (['_ptai_', '_yoast_wpseo_primary_', 'rank_math_primary_'] as $prefix) {
+    if (0 === strpos($meta_key, $prefix)) {
+      return true;
+    }
+  }
+
+  return false;
+}

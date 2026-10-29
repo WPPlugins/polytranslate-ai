@@ -332,8 +332,8 @@ table.polytranslate-ai-meta-table .ptai-meta-key {
   font-weight: 500;
   white-space: nowrap;
   width: 1%;
-  text-overflow: ellipsis;
-  overflow: hidden;
+  overflow: auto;
+  scrollbar-width: thin;
   max-width: 240px;
 }
 table.polytranslate-ai-meta-table .ptai-meta-value {

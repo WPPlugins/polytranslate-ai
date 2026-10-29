@@ -123,20 +123,11 @@ function polytranslate_ai_translate_content_ajax_handler() {
         if ( !empty( $meta ) ) {
             foreach ( $meta as $key => $values ) {
                 // Skip Polylang and WordPress core fields if needed
-                if ( in_array( $key, [
-                    '_edit_lock',
-                    '_edit_last',
-                    '_thumbnail_id',
-                    '_wp_old_slug',
-                    '_icl_lang_duplicate_of',
-                    '_polylang_translation',
-                    '_pll_language',
-                    '_pll_trid'
-                ] ) ) {
+                if ( ptai_should_skip_meta_key( $key ) ) {
                     continue;
                 }
                 foreach ( $values as $value ) {
-                    add_post_meta( $newPostId, $key, maybe_unserialize( $value ) );
+                    add_post_meta( $newPostId, $key, wp_slash( maybe_unserialize( $value ) ) );
                 }
             }
         }
@@ -156,6 +147,13 @@ function polytranslate_ai_translate_content_ajax_handler() {
                 $translations[$targetLang] = $newPostId;
                 // Save the updated translations
                 pll_save_post_translations( $translations );
+            }
+            if ( function_exists( 'pll_get_post_translations' ) ) {
+                $linkedTranslations = (array) pll_get_post_translations( $newPostId );
+                if ( !isset( $linkedTranslations[$sourceLang] ) || (int) $linkedTranslations[$sourceLang] !== (int) $id ) {
+                    wp_delete_post( $newPostId, true );
+                    wp_send_json_error( __( 'The translated post was created but could not be linked to the source post, so it was removed. Please set a language for the source post and try again.', 'polytranslate-ai' ), 500 );
+                }
             }
             // 1. Categories relations
             $catRelations = ptai_categories_relations( $id, $targetLang, $postType );
@@ -248,8 +246,11 @@ function polytranslate_ai_translate_content_ajax_handler() {
         $meta = get_term_meta( $termId );
         if ( !empty( $meta ) ) {
             foreach ( $meta as $key => $values ) {
+                if ( ptai_should_skip_meta_key( $key ) ) {
+                    continue;
+                }
                 foreach ( $values as $value ) {
-                    add_term_meta( $newTermId, $key, maybe_unserialize( $value ) );
+                    add_term_meta( $newTermId, $key, wp_slash( maybe_unserialize( $value ) ) );
                 }
             }
         }
@@ -265,6 +266,13 @@ function polytranslate_ai_translate_content_ajax_handler() {
                 $translations[$targetLang] = $newTermId;
                 // Save the updated translations
                 pll_save_term_translations( $translations );
+            }
+        }
+        if ( function_exists( 'pll_get_term_translations' ) ) {
+            $linkedTermTranslations = (array) pll_get_term_translations( $newTermId );
+            if ( !isset( $linkedTermTranslations[$sourceLang] ) || (int) $linkedTermTranslations[$sourceLang] !== (int) $termId ) {
+                wp_delete_term( $newTermId, $taxonomy );
+                wp_send_json_error( __( 'The translated term was created but could not be linked to the source term, so it was removed. Please set a language for the source term.', 'polytranslate-ai' ), 500 );
             }
         }
     }

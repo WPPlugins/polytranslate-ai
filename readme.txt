@@ -4,7 +4,7 @@ Tags: polylang, ai translation, automatic translation, translation, translate
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 5.4.0
+Stable tag: 5.5.0
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -214,6 +214,16 @@ Two things worth knowing:
 4. Bulk Translation.
 
 == Changelog ==
+
+= 5.5.0 =
+* **NEW**: Translation status filters for taxonomy term lists, with an "Untranslated in …" option per language
+* **IMPROVED**: A new translation gets its language and translation group as soon as it is created, so SEO plugins build indexables with the correct language and permalink
+* **FIXED**: Custom fields are copied once and no longer duplicated on the source post, and internal fields (outdated/sync flags, edit locks, SEO primary-term and score data) are no longer copied to translations
+* **FIXED**: Elementor data and serialized custom fields keep their backslashes when copied
+* **FIXED**: Creating a translation no longer unlinks the other languages already in its translation group
+* **FIXED**: The new translation is deleted instead of left orphaned when Polylang cannot link it to its source
+* **FIXED**: Translation status filters in post lists now work with Polylang's untranslated filter and add a "Needs update" option
+* **FIXED**: Long meta keys are no longer cut off in the meta settings table 
 
 = 5.4.0 =
 * **NEW**: Translation status filters in post lists to find untranslated posts and posts that need an update
