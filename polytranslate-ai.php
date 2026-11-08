@@ -3,7 +3,7 @@
 /**
  * Plugin Name: PolyTranslate AI for Polylang
  * Description: AI automatic translation for Polylang. Translate posts, pages, WooCommerce, ACF, SEO meta & custom fields using OpenAI, DeepL, Google or OpenRouter.
- * Version: 5.5.0
+ * Version: 6.0.0
  * Author: Almhdy
  * Text Domain: polytranslate-ai
  * Domain Path: /languages
@@ -102,7 +102,7 @@ if ( function_exists( 'ptai_fs' ) ) {
         }
         return $is_ajax_on_front;
     } );
-    define( 'PTAI_PLUGIN_VERSION', '5.5.0' );
+    define( 'PTAI_PLUGIN_VERSION', '6.0.0' );
     define( 'PTAI_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
     define( 'PTAI_INCLUDES_DIR', PTAI_PLUGIN_DIR . 'includes/' );
     define( 'PTAI_ADMIN_DIR', PTAI_PLUGIN_DIR . 'admin/' );
@@ -115,6 +115,10 @@ if ( function_exists( 'ptai_fs' ) ) {
     require_once PTAI_ADMIN_DIR . 'translatable-strings-tab.php';
     require_once PTAI_ADMIN_DIR . 'free-vs-pro-tab.php';
     require_once PTAI_ADMIN_DIR . 'helper.php';
+    // One-time option migration. Safe to delete after every site is on schema 2.
+    if ( file_exists( PTAI_ADMIN_DIR . 'migrations/advanced-options-migration-v2.php' ) ) {
+        require_once PTAI_ADMIN_DIR . 'migrations/advanced-options-migration-v2.php';
+    }
     require_once PTAI_ADMIN_DIR . 'row-actions.php';
     require_once PTAI_ADMIN_DIR . 'polylang-register-strings.php';
     require_once PTAI_ADMIN_DIR . 'restrictor.php';

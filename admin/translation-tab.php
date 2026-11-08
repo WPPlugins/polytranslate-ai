@@ -30,7 +30,7 @@ function polytranslate_ai_translation_settings_page()
       <tr>
         <th scope="row">
           <label
-            for="polytranslate_ai_post_status"><?php esc_html_e('Translated Post Status', 'polytranslate-ai'); ?></label>
+            for="polytranslate_ai_post_status"><?php esc_html_e('Translation Status', 'polytranslate-ai'); ?></label>
         </th>
         <td>
           <select id="polytranslate_ai_post_status" name="polytranslate_ai_options[post_status]">
@@ -41,13 +41,13 @@ function polytranslate_ai_translation_settings_page()
             <option value="draft" <?php selected($post_status, 'draft'); ?>>
               <?php esc_html_e('Draft', 'polytranslate-ai'); ?></option>
           </select>
-          <p class="description"><?php esc_html_e('Status for newly translated posts', 'polytranslate-ai'); ?></p>
+          <p class="description"><?php esc_html_e('Status for newly translated posts, pages, and custom post types.', 'polytranslate-ai'); ?></p>
         </td>
       </tr>
       <!-- Enable Features -->
       <tr>
         <th scope="row">
-          <label><?php esc_html_e('Enable Features', 'polytranslate-ai'); ?></label>
+          <label><?php esc_html_e('Translation Features', 'polytranslate-ai'); ?></label>
         </th>
         <td>
           <!-- Translate Categories -->
@@ -81,10 +81,10 @@ function polytranslate_ai_translation_settings_page()
             <label>
               <input type="checkbox" class="checkbox-toggle-switch" id="polytranslate_ai_translate_link_targets"
                 name="polytranslate_ai_options[translate_link_targets]" <?php checked($translate_link_targets, 1); ?> />
-              <?php esc_html_e('Translate Link Targets', 'polytranslate-ai'); ?>
+              <?php esc_html_e('Update Internal Links in Translations', 'polytranslate-ai'); ?>
             </label>
             <span style="vertical-align: middle;  color: #515962;"
-              title="<?php esc_html_e('Adjust links in posts so they point to the translated content', 'polytranslate-ai'); ?>"
+              title="<?php esc_html_e('Update internal links in translated content to point to the translated pages.', 'polytranslate-ai'); ?>"
               class="dashicons dashicons-info"></span>
           </p>
           <!-- Use original publish date -->
@@ -92,10 +92,10 @@ function polytranslate_ai_translation_settings_page()
             <label>
               <input type="checkbox" class="checkbox-toggle-switch" id="polytranslate_ai_original_publish_date"
                 name="polytranslate_ai_options[original_publish_date]" <?php checked($original_publish_date, 1); ?> />
-              <?php esc_html_e('Preserve Original Date', 'polytranslate-ai'); ?>
+              <?php esc_html_e('Preserve Original Publish Date', 'polytranslate-ai'); ?>
             </label>
             <span style="vertical-align: middle;  color: #515962;"
-              title="<?php esc_html_e('Keep the original publish date', 'polytranslate-ai'); ?>"
+              title="<?php esc_html_e('Keep the original publish date on translations.', 'polytranslate-ai'); ?>"
               class="dashicons dashicons-info"></span>
           </p>
           <!-- Use original publish author -->
@@ -106,7 +106,7 @@ function polytranslate_ai_translation_settings_page()
               <?php esc_html_e('Preserve Original Author', 'polytranslate-ai'); ?>
             </label>
             <span style="vertical-align: middle;  color: #515962;"
-              title="<?php esc_html_e('Keep the original author', 'polytranslate-ai'); ?>"
+              title="<?php esc_html_e('Keep the original author on translations.', 'polytranslate-ai'); ?>"
               class="dashicons dashicons-info"></span>
           </p>
           <!-- Preserve Original Title -->
@@ -126,10 +126,10 @@ function polytranslate_ai_translation_settings_page()
               <input <?php if (!$premium) echo 'disabled'; ?> type="checkbox" class="checkbox-toggle-switch"
                 id="polytranslate_ai_enable_bulk_translation" name="polytranslate_ai_options[enable_bulk_translation]"
                 <?php checked($enable_bulk_translation, 1); ?> />
-              <?php esc_html_e('Bulk Translation', 'polytranslate-ai'); ?>
+              <?php esc_html_e('AI Bulk Translation', 'polytranslate-ai'); ?>
             </label>
             <span style="vertical-align: middle; color: #515962;"
-              title="<?php esc_html_e('When using Bulk Translation for Categories, Tags, or Custom Taxonomies, you must translate parent terms first before translating their child terms.', 'polytranslate-ai'); ?>"
+              title="<?php esc_html_e('When using AI Bulk Translation for Categories, Tags, or Custom Taxonomies, you must translate parent terms first before translating their child terms.', 'polytranslate-ai'); ?>"
               class="dashicons dashicons-info"></span>
             <?php if (!$premium) echo '<a style="text-decoration: none;" href="' . esc_url($upgradeUrl) . '" title="' . esc_attr__('Upgrade to Pro to unlock', 'polytranslate-ai') . '"><span class="dashicons dashicons-lock"></span></a>'; ?>
 
@@ -141,9 +141,9 @@ function polytranslate_ai_translation_settings_page()
                 id="polytranslate_ai_translate_seo_meta_descriptions"
                 name="polytranslate_ai_options[translate_seo_meta_descriptions]"
                 <?php checked($translate_seo_meta_descriptions, 1); ?> />
-              <?php esc_html_e('SEO Meta Descriptions Translation', 'polytranslate-ai'); ?>
+              <?php esc_html_e('AI Translation of SEO Meta Descriptions', 'polytranslate-ai'); ?>
             </label>
-            <?php if (!$premium) echo '<a style="text-decoration: none;" href="' . esc_url($upgradeUrl) . '" title="' . esc_attr__('Upgrade to Pro to Unlock', 'polytranslate-ai') . '"><span class="dashicons dashicons-lock"></span></a>'; ?>
+            <?php if (!$premium) echo '<a style="text-decoration: none;" href="' . esc_url($upgradeUrl) . '" title="' . esc_attr__('Upgrade to Pro to unlock', 'polytranslate-ai') . '"><span class="dashicons dashicons-lock"></span></a>'; ?>
           </p>
           <!-- Translate SEO Meta Titles -->
           <p>
@@ -152,9 +152,9 @@ function polytranslate_ai_translation_settings_page()
                 id="polytranslate_ai_translate_seo_meta_titles"
                 name="polytranslate_ai_options[translate_seo_meta_titles]"
                 <?php checked($translate_seo_meta_titles, 1); ?> />
-              <?php esc_html_e('SEO Meta Titles Translation', 'polytranslate-ai'); ?>
+              <?php esc_html_e('AI Translation of SEO Meta Titles', 'polytranslate-ai'); ?>
             </label>
-            <?php if (!$premium) echo '<a style="text-decoration: none;" href="' . esc_url($upgradeUrl) . '" title="' . esc_attr__('Upgrade to Pro to Unlock', 'polytranslate-ai') . '"><span class="dashicons dashicons-lock"></span></a>'; ?>
+            <?php if (!$premium) echo '<a style="text-decoration: none;" href="' . esc_url($upgradeUrl) . '" title="' . esc_attr__('Upgrade to Pro to unlock', 'polytranslate-ai') . '"><span class="dashicons dashicons-lock"></span></a>'; ?>
           </p>
           <!-- Polylang Strings Bulk Translation -->
           <p>
@@ -163,12 +163,12 @@ function polytranslate_ai_translation_settings_page()
                 id="polytranslate_ai_bulk_translate_polylang_strings"
                 name="polytranslate_ai_options[bulk_translate_polylang_strings]"
                 <?php checked($bulk_translate_polylang_strings, 1); ?> />
-              <?php esc_html_e('Polylang Strings Bulk Translation', 'polytranslate-ai'); ?>
+              <?php esc_html_e('Bulk AI Translation of Polylang Strings', 'polytranslate-ai'); ?>
             </label>
             <span style="vertical-align: middle; color: #515962;"
-              title="<?php esc_html_e('When enabled, you can bulk translate Polylang strings from the Translatable Strings tab.', 'polytranslate-ai'); ?>"
+              title="<?php esc_html_e('When enabled, you can bulk translate Polylang strings from the Register Strings tab.', 'polytranslate-ai'); ?>"
               class="dashicons dashicons-info"></span>
-            <?php if (!$premium) echo '<a style="text-decoration: none;" href="' . esc_url($upgradeUrl) . '" title="' . esc_attr__('Upgrade to Pro to Unlock', 'polytranslate-ai') . '"><span class="dashicons dashicons-lock"></span></a>'; ?>
+            <?php if (!$premium) echo '<a style="text-decoration: none;" href="' . esc_url($upgradeUrl) . '" title="' . esc_attr__('Upgrade to Pro to unlock', 'polytranslate-ai') . '"><span class="dashicons dashicons-lock"></span></a>'; ?>
           </p>
           <!-- Automatic Retranslation Detection -->
           <p>
@@ -182,7 +182,7 @@ function polytranslate_ai_translation_settings_page()
             <span style="vertical-align: middle; color: #515962;"
               title="<?php esc_html_e('When the original content is updated, PolyTranslate AI will automatically flag existing translations as outdated and show an update icon next to them in the post list, so you know exactly which translations need refreshing.', 'polytranslate-ai'); ?>"
               class="dashicons dashicons-info"></span>
-            <?php if (!$premium) echo '<a style="text-decoration: none;" href="' . esc_url($upgradeUrl) . '" title="' . esc_attr__('Upgrade to Pro to Unlock', 'polytranslate-ai') . '"><span class="dashicons dashicons-lock"></span></a>'; ?>
+            <?php if (!$premium) echo '<a style="text-decoration: none;" href="' . esc_url($upgradeUrl) . '" title="' . esc_attr__('Upgrade to Pro to unlock', 'polytranslate-ai') . '"><span class="dashicons dashicons-lock"></span></a>'; ?>
           </p>
         </td>
       </tr>
@@ -192,11 +192,11 @@ function polytranslate_ai_translation_settings_page()
     <div class="notice notice-warning inline" style="margin: 15px 0 0 0; padding: 12px 15px; max-width:800px">
       <p>
         <strong><?php esc_html_e('⚠️ Important: Automatic Retranslation Detection Option', 'polytranslate-ai'); ?></strong><br><br>
-        <?php esc_html_e('This only tracks changes made while this option is enabled. If you disable it and re-enable it later, or if a translation was created before this feature existed, it won\'t automatically appear as outdated. To force it to show as needing an update, edit and save the original post: changing the title only updates the title, changing the content only updates the content, and so on for excerpt and tracked custom fields, each is tracked separately.', 'polytranslate-ai'); ?>
+        <?php esc_html_e('Only changes made while this option is enabled are tracked. To flag older translations, edit and save the original. Titles, content, excerpts, and custom fields are tracked separately.', 'polytranslate-ai'); ?>
         <br>
-        <?php esc_html_e('Custom fields are only tracked if they\'re selected under ', 'polytranslate-ai'); ?>
-        <strong><?php esc_html_e('Advanced Settings → Translatable Meta Fields', 'polytranslate-ai'); ?></strong>
-        <?php esc_html_e(', any custom field not selected there will not trigger the update icon, even if it changes.', 'polytranslate-ai'); ?>
+        <?php esc_html_e('Custom fields are only tracked if their behavior is set to ', 'polytranslate-ai'); ?>
+        <strong><?php esc_html_e('Translate under Advanced Settings → Custom Fields Translation & Sync', 'polytranslate-ai'); ?></strong>.
+        <?php esc_html_e("Fields set to Sync, Copy once, or Don't copy are not tracked.", 'polytranslate-ai'); ?>
       </p>
     </div>
   </form>

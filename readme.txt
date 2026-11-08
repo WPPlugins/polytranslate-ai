@@ -4,7 +4,7 @@ Tags: polylang, ai translation, automatic translation, translation, translate
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 5.5.0
+Stable tag: 6.0.0
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -12,9 +12,7 @@ AI automatic translation for Polylang. Translate posts, pages, WooCommerce, ACF,
 
 == Description ==
 
-[youtube https://www.youtube.com/watch?v=C7j_cFFcTTo]
-
-AI automatic translation for Polylang. Translate posts, pages, WooCommerce, ACF, SEO meta & custom fields using OpenAI, DeepL, Google or OpenRouter.
+[Watch PolyTranslate AI in action](https://www.youtube.com/watch?v=C7j_cFFcTTo)
 
 **With one click, you can automatically translate:**
 
@@ -23,48 +21,46 @@ AI automatic translation for Polylang. Translate posts, pages, WooCommerce, ACF,
 - WooCommerce Products, Categories, Tags, Attributes & Brands
 - Categories and Tags
 - Custom Taxonomies
-- Custom Fields (ACF, Meta Box, etc.)
-- SEO meta data (Yoast, Rank Math, SEOPress, AIOSEO)
-- Elementor pages
+- AI Custom Fields Translation (ACF, Meta Box, etc.) — Pro
+- SEO meta data (Yoast, Rank Math, SEOPress, AIOSEO) — Pro
+- Elementor pages — Pro
 - Gutenberg block content
-- Polylang Strings
+- Polylang Strings (bulk AI translation) — Pro
 
 This plugin enhances Polylang by adding professional AI translation capabilities directly inside the WordPress admin.
 
 **This is NOT a standalone translation plugin** - it works exclusively with Polylang to add automatic translation capabilities.
 
-==  How It Works ==
+== How It Works ==
 
 1. Install and configure Polylang.
 2. Install PolyTranslate AI.
-3. Add your preferred AI provider API key.
-4. Click the Translate button inside the editor.
+3. Add your preferred AI provider API key in PolyTranslate AI → Settings.
+4. Open the list of the content you want to translate (Pages, Posts, Products, or a taxonomy).
+5. On the row of the original item, find the column of the language you want to translate into and click the PolyTranslate AI flag icon (the small language flag next to Polylang's "+" icon).
 
-Your translated content is generated and saved as a normal Polylang translation.
+   The flag only appears when that translation does not exist yet. There is no Translate button inside the editor.
+
+6. PolyTranslate AI translates the title, content and excerpt, creates the translation, links it to the original, and saves it with the status chosen in Settings → Translation Settings.
+
+Your translated content is saved as a normal Polylang translation.
 
 == Key Features ==
 
-- **Posts & Pages Translation** - Translate any content instantly
-- **Custom Post Types Translation** - Works with any custom post type
-- **WooCommerce Products Translation** - Product titles, descriptions, and short descriptions
-- **WooCommerce Product Variations & Attributes** Sync Product Variations & Attributes
-- **Advanced Custom Fields (ACF) Support** - All field types including repeaters
-- **Meta Box Fields** - Complete Meta Box plugin support
-- **Any Custom Fields** - Universal custom field translation
-- **Categories & Tags** - Translate taxonomies
-- **Custom Taxonomies** - Translate any registered custom taxonomy
-- **Gutenberg Block Content** - Full block editor support
-- **Elementor Pages** - Full page builder support
-- **Bulk Translation** - Translate hundreds of posts at once
-- **Bulk Polylang Strings Translation** - Translate all registered strings in bulk
-- **Complete SEO Meta Translation** - (Yoast, Rank Math, SEOPress, All in One SEO Pack)
+- **Per-field Polylang Custom Fields Sync** - Choose which custom fields Polylang syncs.
 - **Multiple AI Services** - OpenAI, DeepL, Google Translate, OpenRouter
 - **Smart Language Detection** - Automatically detects source language
-- **Translate Link Targets** - Automatically update post links to point to translated versions.
+- **Update Internal Links in Translations** - Automatically update post links to point to translated versions.
 - **Menu Sync** - Translated menus follow your default language menu automatically (items, order, links and settings).
 - **Preserve Original Publish Date** - Keep the original post date on translations
 - **Preserve Original Author** - Keep the original post author on translations
-- **API Connection Test** - Test your API key directly from the settings page
+- **AI Custom Fields Translation (Pro)** - All field types including repeaters
+- **Meta Box Fields (Pro)** - Complete Meta Box plugin support
+- **Any Custom Fields (Pro)** - Universal custom field translation
+- **Elementor Page Translation (Pro)** - Full page builder support
+- **AI Bulk Translation (Pro)** - Translate hundreds of posts at once
+- **Bulk AI Translation of Polylang Strings (Pro)** - Translate all registered strings in bulk
+- **AI SEO Meta Translation (Pro)** - (Yoast, Rank Math, SEOPress, All in One SEO Pack)
 
 == FREE vs Premium ==
 
@@ -76,7 +72,8 @@ The **Free version** includes:
 ✅ WooCommerce Categories, Tags, Attributes & Brands
 ✅ Categories, Tags & Custom Taxonomies Translation
 ✅ Gutenberg Block Content Translation
-✅ Translate Link Targets
+✅ Update Internal Links in Translations
+✅ Per-field Polylang Custom Fields Sync
 ✅ Menu Sync
 ✅ Preserve Original Publish Date
 ✅ Preserve Original Author
@@ -88,21 +85,17 @@ The **Free version** includes:
 The **Premium version** includes:
 
 ✨ Everything in Free, plus:
-✨ Bulk Translation
-✨ Bulk Polylang Strings Auto Translation
-✨ Custom Fields Translation (ACF, Meta Box, etc.)
-✨ SEO Meta Translation
-✨ Elementor Pages Support
+✨ AI Bulk Translation
+✨ Bulk AI Translation of Polylang Strings
+✨ AI Custom Fields Translation (ACF, Meta Box, etc.)
+✨ AI SEO Meta Translation
+✨ Elementor Page Translation
 ✨ Priority Support
 ✨ Automatic Retranslation Detection
 
 [How to Configure Api Settings](https://www.youtube.com/watch?v=5JHaU3IGB3o)
 
-[youtube https://www.youtube.com/watch?v=5JHaU3IGB3o]
-
 [Translate ACF & Custom Meta Fields in WordPress](https://www.youtube.com/watch?v=9Hx3v5b_Tbc)
-
-[youtube https://www.youtube.com/watch?v=9Hx3v5b_Tbc]
 
 == External Services ==
 
@@ -111,7 +104,7 @@ PolyTranslate AI connects to third-party translation APIs when you trigger trans
 1. OpenAI  
    - Links: [Terms](https://openai.com/policies/terms-of-use) | [Privacy](https://openai.com/policies/privacy-policy)
 
-2. DeepL Pro  
+2. DeepL API (Free and Pro)
    - Links: [Terms](https://www.deepl.com/pro-license/) | [Privacy](https://www.deepl.com/privacy/)
 
 3. Google Translate API  
@@ -147,18 +140,14 @@ PolyTranslate AI connects to third-party translation APIs when you trigger trans
    - Save settings
 
 4. **Start Translating**
-   - Edit any post/page/product in Polylang
-   - Click the **Translate** button added by this addon
-   - Select target languages
-   - Watch automatic translation happen!
+   - Go to Pages, Posts, Products, or the taxonomy list
+   - Make sure the language columns are visible in Screen Options
+   - On the original item's row, click the PolyTranslate AI flag in the target language column
+   - Wait for the translation to finish, then open the new translation to review it
 
 [How to Configure Api Settings](https://www.youtube.com/watch?v=5JHaU3IGB3o)
 
-[youtube https://www.youtube.com/watch?v=5JHaU3IGB3o]
-
 [Translate ACF & Custom Meta Fields in WordPress](https://www.youtube.com/watch?v=9Hx3v5b_Tbc)
-
-[youtube https://www.youtube.com/watch?v=9Hx3v5b_Tbc] 
 
 == Frequently Asked Questions ==
 
@@ -187,8 +176,11 @@ No. You can translate to as many languages as you want. Polylang handles the lan
 = What happens if I uninstall the plugin? Do all translations get lost or are they still there? =
 All translations will still be there. This plugin only adds automatic translation capabilities. Once content is translated and saved, it becomes part of your WordPress database just like any other content.
 
+= Where do I start a translation? =
+Go to Pages, Posts, or Products. Make sure the original item has a language assigned in Polylang and the language columns are visible in Screen Options. On the row of the original item, click the PolyTranslate AI flag in the column of the language you want to create. The flag only appears when that translation does not exist yet. There is no Translate button inside the editor. If you already created an empty translation manually, remove it first so the flag reappears.
+
 = Does this plugin support the classic editor? =
-Yes! This plugin works with both the Classic Editor and Gutenberg block editor.
+Yes. Translation is not tied to the editor: PolyTranslate AI translates the saved title, content and excerpt, so Gutenberg and the Classic Editor both work. Translation is started from the content list, not from a button inside the editor.
 
 = Is my content secure? =
 Absolutely. Your content goes directly from your site to your chosen AI service using your API keys. We never see, store, or have access to your content or API keys.
@@ -210,10 +202,30 @@ Two things worth knowing:
 
 1. OpenAI API Settings.
 2. OpenRouter API Settings.
-3. Single Translation.
-4. Bulk Translation.
+3. Single translation from the content list.
+4. AI Bulk Translation.
 
 == Changelog ==
+
+= 6.0.0 =
+* **NEW**: Per-field custom field behavior. Every custom field now has its own choice of Default, Sync, Copy once, Don't copy, or Translate (Pro), set from Advanced Settings for each post type and taxonomy. Translate copies the field once, then translates it with AI.
+* **NEW**: Bulk apply a behavior to every field in a table at once, with optional multi-select exceptions.
+* **NEW**: Per-field Polylang custom field synchronization for posts and terms, available in both Free and Pro.
+* **IMPROVED**: Custom field handling for existing installs is migrated automatically. Fields previously marked as translatable become Translate.
+* **IMPROVED**: ACF protected `_field_name` rows are hidden from Advanced Settings; the public field row remains the one you edit.
+* **IMPROVED**: Clearer settings screens, with a Polylang status badge, language count, and a consistent "AI …" naming for Pro features.
+* **IMPROVED**: The behavior controls in Advanced Settings have clearer labels for screen readers.
+* **IMPROVED**: Advanced Settings tables sort and group by the chosen behavior and stay readable while filtering.
+* **IMPROVED**: Advanced Settings table groups can be collapsed and expanded by clicking a group header.
+* **IMPROVED**: Saving Advanced Settings stores only the fields currently shown, so hidden fields and fields outside the scan limit no longer keep old choices.
+* **IMPROVED**: Advanced Settings hides internal WordPress, SEO, builder, and multilingual fields while keeping content fields such as SEO focus keywords and image alt text available.
+* **IMPROVED**: Updated bundled translations and fixed plural forms in Arabic, German, Spanish, French, Portuguese, and Russian.
+* **FIXED**: Real ACF field keys (including subfields) are never sent to the AI translator, even when the field is set to Translate. Values that only look like `field_…` are still translated.
+* **FIXED**: AI-translated custom field values keep their backslashes.
+* **FIXED**: `_wpb_` custom fields are visible in Advanced Settings.
+* **FIXED**: Rank Math score fields are excluded from the custom field lists.
+* **FIXED**: oEmbed cache fields (`_oembed_*`) are no longer copied to translations; WordPress regenerates the cache when needed.
+* **FIXED**: `_wp_old_date` and Yoast SEO `_yoast_wpseo_linkdex` / `_yoast_wpseo_wordproof_timestamp` are no longer copied to translations. 
 
 = 5.5.0 =
 * **NEW**: Translation status filters for taxonomy term lists, with an "Untranslated in …" option per language
@@ -239,7 +251,6 @@ Two things worth knowing:
 * **FIXED**: Translation is now aborted with an error message instead of creating a translation with untranslated content when the AI response is invalid
 * **FIXED**: Custom AI Prompt instructions now take priority and no longer prevent translation of image alt/title attribute values
 * **IMPROVED**: Premium features (Bulk Translation, SEO Meta, Bulk Polylang Strings, Automatic Retranslation) are now enabled by default
-* **IMPROVED**: Updated Freemius SDK to v2.13.5
 * **IMPROVED**: Updated translations
 
 = 5.3.2 =

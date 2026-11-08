@@ -1,37 +1,43 @@
 <?php
 
 /**
- * Disable synchronization of specific custom fields in Polylang.
+ * Apply the plugin's per-field choices to Polylang custom field synchronization.
  */
 if (! defined('ABSPATH')) exit;
 
 class Ptai_Polylang_Synchronization
 {
-    private $post_meta_fields;
-    private $taxonomy_meta_fields;
-
     public function __construct()
     {
-        $this->post_meta_fields = ptai_get_option('polytranslate_ai_advanced_options', 'translatable_meta_post_types', []);
-        $this->taxonomy_meta_fields = ptai_get_option('polytranslate_ai_advanced_options', 'translatable_meta_taxonomies', []);
-        add_filter('pll_copy_post_metas', [$this, 'disable_polylang_meta_sync'], 10, 2);
-        add_filter('pll_copy_term_metas', [$this, 'disable_polylang_meta_sync'], 10, 2);
+        // Run after Polylang's wpml-config handler (priority 20).
+        add_filter('pll_copy_post_metas', [$this, 'filter_post_metas'], 30, 4);
+        add_filter('pll_copy_term_metas', [$this, 'filter_term_metas'], 30, 4);
     }
 
-    public function disable_polylang_meta_sync($metas, $sync)
+    public function filter_post_metas($metas, $sync = false, $from = 0, $to = 0)
     {
-        // Only proceed if synchronization is enabled
-        if (! $sync) {
+        if (! is_array($metas)) {
             return $metas;
         }
-        $postArrValues = array_values($this->post_meta_fields);
-        $taxArrValues = array_values($this->taxonomy_meta_fields);
-        $mergedArray = array_unique(array_merge(...$postArrValues, ...$taxArrValues));
-        // Define the meta keys you want to EXCLUDE from sync
-        $exclude_keys = $mergedArray;
 
-        // Remove those keys from the sync list
-        $metas = array_diff($metas, $exclude_keys);
+        $post_type = $from ? get_post_type($from) : false;
+        if ($post_type) {
+            $metas = ptai_apply_meta_sync_choices($metas, $post_type, false, true, $sync);
+        }
+
+        return $metas;
+    }
+
+    public function filter_term_metas($metas, $sync = false, $from = 0, $to = 0)
+    {
+        if (! is_array($metas)) {
+            return $metas;
+        }
+
+        $term = $from ? get_term($from) : false;
+        if ($term && ! is_wp_error($term)) {
+            $metas = ptai_apply_meta_sync_choices($metas, $term->taxonomy, true, true, $sync);
+        }
 
         return $metas;
     }

@@ -129,7 +129,7 @@ jQuery(document).ready(function ($) {
           ptaiHideLoader();
           if (failed.length > 0) {
             const errorMessages = failed.map(r => r.reason?.responseJSON?.data || ptaiI18n.unknownError || 'Unknown error').join('\n');
-            const summary = (ptaiI18n.bulkResult || '%1$s translation(s) succeeded, %2$s failed:')
+            const summary = (ptaiI18n.bulkResult || 'Succeeded: %1$s · Failed: %2$s')
               .replace('%1$s', succeeded)
               .replace('%2$s', failed.length);
             alert(summary + '\n' + errorMessages);

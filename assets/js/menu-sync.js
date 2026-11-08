@@ -157,7 +157,7 @@
       } else if (isDefault) {
         chip = document.createElement('span');
         chip.className = 'ptai-ms-chip is-reference';
-        chip.textContent = (i18n.reference || '%s · Reference').replace('%s', language.name);
+        chip.textContent = (i18n.reference || '%s · Default').replace('%s', language.name);
       } else if (language.state === 'unavailable') {
         chip = document.createElement('span');
         chip.className = 'ptai-ms-chip is-disabled';

@@ -17,7 +17,7 @@ add_action('plugins_loaded', 'ptai_menu_sync_bootstrap', 20);
 function ptai_menu_sync_render_tab()
 {
   if (!class_exists('PTAI_Menu_Sync_Admin')) {
-    echo '<p>' . esc_html__('Menu sync requires Polylang.', 'polytranslate-ai') . '</p>';
+    echo '<p>' . esc_html__('Menu Sync requires Polylang.', 'polytranslate-ai') . '</p>';
     return;
   }
 

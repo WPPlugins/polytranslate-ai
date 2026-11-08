@@ -49,6 +49,7 @@ function ptai_get_outdated_source_ids($ids, $type, $default_lang)
 
 function ptai_get_untranslated_filter()
 {
+  // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only filter parameter.
   return isset($_GET['untranslated_in']) ? sanitize_key(wp_unslash($_GET['untranslated_in'])) : '';
 }
 
@@ -86,6 +87,7 @@ function ptai_filter_outdated_posts_query($query)
     'no_found_rows' => true,
     'update_post_meta_cache' => false,
     'update_post_term_cache' => false,
+    // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Single-key lookup; no value comparison.
     'meta_key' => '_ptai_outdated_fields',
     'lang' => '',
   ]);
@@ -121,6 +123,7 @@ function ptai_filter_untranslated_terms_query($query)
     return;
   }
 
+  // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only filter parameter.
   $current_taxonomy = isset($_GET['taxonomy']) ? sanitize_key(wp_unslash($_GET['taxonomy'])) : '';
   if ($current_taxonomy && $current_taxonomy !== $taxonomy) {
     return;
@@ -149,6 +152,7 @@ function ptai_filter_untranslated_terms_query($query)
         'fields' => 'ids',
         'hide_empty' => false,
         'lang' => '',
+        // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Single-key EXISTS lookup.
         'meta_query' => [['key' => '_ptai_outdated_fields', 'compare' => 'EXISTS']],
       ]);
       if (is_wp_error($outdated_ids)) {
@@ -198,6 +202,7 @@ function ptai_filter_untranslated_terms_query($query)
 
     if ($exclude) {
       $existing_exclude = wp_parse_id_list($query->query_vars['exclude']);
+      // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Term query, not a post query.
       $query->query_vars['exclude'] = array_values(array_unique(array_merge($existing_exclude, $exclude)));
     }
   } finally {

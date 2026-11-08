@@ -181,16 +181,16 @@ class PTAI_Menu_Sync_Admin
     $states = PTAI_Menu_Sync_State::get_all_states();
     ?>
     <div class="ptai-ms" data-ptai-menu-sync>
-      <h2 class="ptai-ms-title"><?php esc_html_e('Menu sync', 'polytranslate-ai'); ?></h2>
-      <p class="ptai-ms-intro"><?php esc_html_e('Translated menus follow your default language menu automatically.', 'polytranslate-ai'); ?></p>
+      <h2 class="ptai-ms-title"><?php esc_html_e('Menu Sync', 'polytranslate-ai'); ?></h2>
+      <p class="ptai-ms-intro"><?php esc_html_e('Keep translated menus in sync with the default-language menu. Order, links, and settings update automatically.', 'polytranslate-ai'); ?></p>
 
       <?php if (count($languages) < 2) : ?>
         <div class="notice notice-info inline">
-          <p><?php esc_html_e('Menu sync needs at least two languages in Polylang.', 'polytranslate-ai'); ?></p>
+          <p><?php esc_html_e('Menu Sync needs at least two languages in Polylang.', 'polytranslate-ai'); ?></p>
         </div>
       <?php elseif (empty($states)) : ?>
         <div class="notice notice-info inline">
-          <p><?php esc_html_e('Your theme does not register any menu location.', 'polytranslate-ai'); ?></p>
+          <p><?php esc_html_e('Your theme does not register any menu locations.', 'polytranslate-ai'); ?></p>
         </div>
       <?php else : ?>
         <div class="ptai-ms-panel">
@@ -205,7 +205,7 @@ class PTAI_Menu_Sync_Admin
           </div>
 
           <p class="ptai-ms-note">
-            <?php esc_html_e('Select a language to include or exclude it. Icons, mega menu settings, and language switcher options sync automatically.', 'polytranslate-ai'); ?>
+            <?php esc_html_e('Select the languages to keep in sync. Icons, mega menu settings, and language switcher options are synced automatically.', 'polytranslate-ai'); ?>
           </p>
 
           <div class="ptai-ms-footer">
@@ -244,7 +244,7 @@ class PTAI_Menu_Sync_Admin
           <span class="ptai-ms-saved" role="status" aria-live="polite" data-ptai-saved></span>
           <span class="ptai-ms-pill" data-ptai-pill><?php echo esc_html(self::pill_label($state)); ?></span>
           <span class="ptai-ms-toggle-label" id="<?php echo esc_attr('ptai-ms-autosync-' . sanitize_key($state['location'])); ?>">
-            <?php esc_html_e('Auto sync', 'polytranslate-ai'); ?>
+            <?php esc_html_e('Auto-sync', 'polytranslate-ai'); ?>
             <span class="screen-reader-text"><?php echo esc_html(sprintf(/* translators: %s: menu location name. */ __('for %s', 'polytranslate-ai'), $state['name'])); ?></span>
           </span>
           <button
@@ -294,7 +294,7 @@ class PTAI_Menu_Sync_Admin
       if ($is_default) {
         printf(
           '<span class="ptai-ms-chip is-reference">%s</span>',
-          esc_html(sprintf(/* translators: %s: language name. */ __('%s · Reference', 'polytranslate-ai'), $language['name']))
+          esc_html(sprintf(/* translators: %s: language name. */ __('%s · Default', 'polytranslate-ai'), $language['name']))
         );
         continue;
       }
@@ -347,7 +347,7 @@ class PTAI_Menu_Sync_Admin
     }
 
     if (empty($state['enabled'])) {
-      return __('Not syncing', 'polytranslate-ai');
+      return __('Not synced', 'polytranslate-ai');
     }
 
     $total = absint($state['total_languages']);
@@ -390,7 +390,7 @@ class PTAI_Menu_Sync_Admin
     if ($published) {
       $parts[] = sprintf(
         /* translators: %s: number of menu items. */
-        _n('%s item waiting for their translation to be published', '%s items waiting for their translation to be published', $published, 'polytranslate-ai'),
+        _n('%s item waiting for its translation to be published', '%s items waiting for their translation to be published', $published, 'polytranslate-ai'),
         number_format_i18n($published)
       );
     }
@@ -437,7 +437,7 @@ class PTAI_Menu_Sync_Admin
         return __('Same menu used for several languages.', 'polytranslate-ai');
 
       case 'conflict':
-        return __('Menu already synced from another menu', 'polytranslate-ai');
+        return __('This menu is already synced from another menu.', 'polytranslate-ai');
 
       default:
         return '';
@@ -472,7 +472,7 @@ class PTAI_Menu_Sync_Admin
   public static function last_sync_label($timestamp)
   {
     if (!$timestamp) {
-      return __('Last sync: never', 'polytranslate-ai');
+      return __('Never synced', 'polytranslate-ai');
     }
 
     $format = get_option('date_format') . ' ' . get_option('time_format');
@@ -480,7 +480,7 @@ class PTAI_Menu_Sync_Admin
 
     return sprintf(
       /* translators: %s: date and time of the last sync. */
-      __('Last sync: %s', 'polytranslate-ai'),
+      __('Last synced: %s', 'polytranslate-ai'),
       $date
     );
   }

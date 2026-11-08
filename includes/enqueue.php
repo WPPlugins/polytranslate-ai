@@ -44,6 +44,21 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
             PTAI_PLUGIN_VERSION,
             true
         );
+        // Bulk-apply messages are generated in JS, so pass them through the text
+        // domain instead of hardcoding English strings in the script.
+        wp_localize_script( 'polytranslate-ai-advanced-tab-script', 'ptaiAdvancedData', [
+            'i18n' => [
+                'noExceptions'    => __( 'No exceptions', 'polytranslate-ai' ),
+                'more'            => __( '+%s more', 'polytranslate-ai' ),
+                'allFields'       => __( 'all fields', 'polytranslate-ai' ),
+                'allFieldsExcept' => __( 'all fields except those currently set to %s', 'polytranslate-ai' ),
+                'confirmSet'      => __( 'Set %1$s in this table to "%2$s"?', 'polytranslate-ai' ),
+                'saveNote'        => __( 'Changes are not saved until you click Save Changes.', 'polytranslate-ai' ),
+                'noFieldsChanged' => __( 'No fields changed.', 'polytranslate-ai' ),
+                'appliedOne'      => __( 'Applied to %s field. Click Save Changes to keep it.', 'polytranslate-ai' ),
+                'appliedMany'     => __( 'Applied to %s fields. Click Save Changes to keep them.', 'polytranslate-ai' ),
+            ],
+        ] );
         wp_enqueue_style(
             'jquery.tablesorter-css',
             plugin_dir_url( __DIR__ ) . 'assets/css/tablesorter.theme.default.min.css',
@@ -78,7 +93,7 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
                 'i18n'    => [
                     'saved'                => __( 'Saved', 'polytranslate-ai' ),
                     'error'                => __( 'Something went wrong. Please try again.', 'polytranslate-ai' ),
-                    'notSyncing'           => __( 'Not syncing', 'polytranslate-ai' ),
+                    'notSyncing'           => __( 'Not synced', 'polytranslate-ai' ),
                     'syncing'              => __( 'Syncing %1$s of %2$s languages', 'polytranslate-ai' ),
                     'synced'               => __( 'Synced', 'polytranslate-ai' ),
                     'notSynced'            => __( 'Not synced', 'polytranslate-ai' ),
@@ -90,12 +105,12 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
                     'conflict'             => __( 'Menu already synced from another menu', 'polytranslate-ai' ),
                     'conflictShort'        => __( 'Already synced elsewhere', 'polytranslate-ai' ),
                     'oneLanguage'          => __( 'Only one language is configured in Polylang.', 'polytranslate-ai' ),
-                    'reference'            => __( '%s · Reference', 'polytranslate-ai' ),
+                    'reference'            => __( '%s · Default', 'polytranslate-ai' ),
                     'create'               => __( '%s · Create menu', 'polytranslate-ai' ),
                     'createFor'            => __( 'Create a menu for %s', 'polytranslate-ai' ),
                     'pendingOne'           => __( '%s item waiting for translation', 'polytranslate-ai' ),
                     'pendingMany'          => __( '%s items waiting for translation', 'polytranslate-ai' ),
-                    'pendingPublishedOne'  => __( '%s item waiting for their translation to be published', 'polytranslate-ai' ),
+                    'pendingPublishedOne'  => __( '%s item waiting for its translation to be published', 'polytranslate-ai' ),
                     'pendingPublishedMany' => __( '%s items waiting for their translation to be published', 'polytranslate-ai' ),
                     'syncNow'              => __( 'Sync now', 'polytranslate-ai' ),
                     'syncingNow'           => __( 'Syncing… %1$s/%2$s', 'polytranslate-ai' ),
@@ -119,7 +134,7 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
             'connectionSuccessful'    => __( 'Connection successful!', 'polytranslate-ai' ),
             'connectionFailed'        => __( 'Connection failed. Please check your API key and try again.', 'polytranslate-ai' ),
             'upgradeToPro'            => __( 'Upgrade to Pro', 'polytranslate-ai' ),
-            'bulkTranslate'           => __( 'Bulk Translate', 'polytranslate-ai' ),
+            'bulkTranslate'           => __( 'AI Bulk Translate', 'polytranslate-ai' ),
             'aiBulkTranslate'         => __( '🤖 AI Bulk Translate', 'polytranslate-ai' ),
             'noTargetLanguage'        => __( 'Please select a target language', 'polytranslate-ai' ),
             'noMatches'               => __( 'No matching translations found for the selected language', 'polytranslate-ai' ),
@@ -128,10 +143,10 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
             'retranslationFailed'     => __( 'Retranslation failed: Unknown error', 'polytranslate-ai' ),
             'translatingPleaseWait'   => __( 'Translating… please wait', 'polytranslate-ai' ),
             'retranslatingPleaseWait' => __( 'Retranslating… please wait', 'polytranslate-ai' ),
-            'bulkResult'              => __( '%1$s translation(s) succeeded, %2$s failed:', 'polytranslate-ai' ),
+            'bulkResult'              => __( 'Succeeded: %1$s · Failed: %2$s', 'polytranslate-ai' ),
             'enterApiKey'             => __( 'Please enter your API key first', 'polytranslate-ai' ),
             'networkError'            => __( 'Network error', 'polytranslate-ai' ),
-            'valueTrue'               => __( '(True)', 'polytranslate-ai' ),
+            'valueTrue'               => __( 'Yes', 'polytranslate-ai' ),
             'BtnFill'                 => __( 'Fill Empty Translations', 'polytranslate-ai' ),
             'BtnWorking'              => __( '⏳ Working…', 'polytranslate-ai' ),
             'ErrorNothingToFill'      => __( '✅ Nothing to fill. Enable "Overwrite existing" to re-translate.', 'polytranslate-ai' ),

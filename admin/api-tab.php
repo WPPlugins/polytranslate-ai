@@ -62,9 +62,9 @@ function polytranslate_ai_api_page()
         </th>
         <td>
           <input type="text" id="polytranslate_openrouter_model" name="polytranslate_ai_api_options[openrouter_model]" class="required regular-text" value="<?php echo esc_attr($openrouter_model); ?>" />
-          <span style="margin: 5px;"><a style="text-decoration: none;" target="_blank" href="https://openrouter.ai/rankings?category=translation#categories"><?php esc_html_e('Get AI Model', 'polytranslate-ai'); ?></a></span>
+          <span style="margin: 5px;"><a style="text-decoration: none;" target="_blank" href="https://openrouter.ai/rankings?category=translation#categories"><?php esc_html_e('Browse AI Models', 'polytranslate-ai'); ?></a></span>
           <p class="description">
-            <?php esc_html_e('Add the AI model for translations.', 'polytranslate-ai'); ?>
+            <?php esc_html_e('Enter the OpenRouter model ID to use for translations.', 'polytranslate-ai'); ?>
           </p>
         </td>
       </tr>
@@ -77,17 +77,20 @@ function polytranslate_ai_api_page()
           <input type="range" id="polytranslate_openrouter_temperature" name="polytranslate_ai_api_options[openrouter_temperature]" min="0" max="1" step="0.1" value="<?php echo esc_attr($openrouter_temperature) ?>" />
           <span class="range-value" style="vertical-align: top;"><?php echo esc_html($openrouter_temperature) ?></span>
           <p class="description">
-            <?php esc_html_e('• 0 - Zero creativity; strict terminology adherence (Legal/Medical/Financial)', 'polytranslate-ai'); ?><br>
-            <?php esc_html_e('• 0.1 - Very low variation; literal translations (Technical docs, UI text)', 'polytranslate-ai'); ?><br>
-            <?php esc_html_e('• 0.2 - Balanced accuracy + readability (General content, news articles)', 'polytranslate-ai'); ?><br>
-            <?php esc_html_e('• 0.3 - Natural flow; contextual adaptation (Blog posts, narratives)', 'polytranslate-ai'); ?>
+            <?php esc_html_e('Lower values are more consistent; higher values are more creative.', 'polytranslate-ai'); ?><br>
+            <?php esc_html_e('• 0 - Most consistent; strict terminology (legal, medical, financial)', 'polytranslate-ai'); ?><br>
+            <?php esc_html_e('• 0.1 - Very consistent; literal translations (technical docs, UI text)', 'polytranslate-ai'); ?><br>
+            <?php esc_html_e('• 0.2 - Balanced accuracy and readability (general content, news)', 'polytranslate-ai'); ?><br>
+            <?php esc_html_e('• 0.3 - Natural flow; contextual adaptation (blogs, narratives)', 'polytranslate-ai'); ?><br>
+            <?php esc_html_e('• 0.4–0.6 - More variation; creative rewrites (marketing, social posts)', 'polytranslate-ai'); ?><br>
+            <?php esc_html_e('• 0.7–1.0 - High variation; may reduce consistency (experimental)', 'polytranslate-ai'); ?>
           </p>
         </td>
       </tr>
       <!-- OpenAI API Key Configuration -->
       <tr class="section" data-section="OpenAI" style="display: none;">
         <th scope="row">
-          <label for="polytranslate_openai_api_key"><?php esc_html_e('OpenAi API Key', 'polytranslate-ai'); ?></label>
+          <label for="polytranslate_openai_api_key"><?php esc_html_e('OpenAI API Key', 'polytranslate-ai'); ?></label>
         </th>
         <td>
           <input
@@ -109,9 +112,9 @@ function polytranslate_ai_api_page()
         </th>
         <td>
           <input type="text" id="polytranslate_openai_model" name="polytranslate_ai_api_options[openai_model]" class="required regular-text" value="<?php echo esc_attr($openai_model); ?>" />
-          <span style="margin: 5px;"><a style="text-decoration: none;" target="_blank" href="https://platform.openai.com/docs/models"><?php esc_html_e('Get AI Model', 'polytranslate-ai'); ?></a></span>
+          <span style="margin: 5px;"><a style="text-decoration: none;" target="_blank" href="https://platform.openai.com/docs/models"><?php esc_html_e('View OpenAI Models', 'polytranslate-ai'); ?></a></span>
           <p class="description">
-            <?php esc_html_e('Add the AI model for translations.', 'polytranslate-ai'); ?>
+            <?php esc_html_e('Enter the OpenAI model ID to use for translations.', 'polytranslate-ai'); ?>
           </p>
         </td>
       </tr>
@@ -124,10 +127,13 @@ function polytranslate_ai_api_page()
           <input type="range" id="polytranslate_openai_temperature" name="polytranslate_ai_api_options[openai_temperature]" min="0" max="1" step="0.1" value="<?php echo esc_attr($openai_temperature) ?>" />
           <span class="range-value" style="vertical-align: top;"><?php echo esc_html($openai_temperature) ?></span>
           <p class="description">
-            <?php esc_html_e('• 0 - Zero creativity; strict terminology adherence (Legal/Medical/Financial)', 'polytranslate-ai'); ?><br>
-            <?php esc_html_e('• 0.1 - Very low variation; literal translations (Technical docs, UI text)', 'polytranslate-ai'); ?><br>
-            <?php esc_html_e('• 0.2 - Balanced accuracy + readability (General content, news articles)', 'polytranslate-ai'); ?><br>
-            <?php esc_html_e('• 0.3 - Natural flow; contextual adaptation (Blog posts, narratives)', 'polytranslate-ai'); ?>
+            <?php esc_html_e('Lower values are more consistent; higher values are more creative.', 'polytranslate-ai'); ?><br>
+            <?php esc_html_e('• 0 - Most consistent; strict terminology (legal, medical, financial)', 'polytranslate-ai'); ?><br>
+            <?php esc_html_e('• 0.1 - Very consistent; literal translations (technical docs, UI text)', 'polytranslate-ai'); ?><br>
+            <?php esc_html_e('• 0.2 - Balanced accuracy and readability (general content, news)', 'polytranslate-ai'); ?><br>
+            <?php esc_html_e('• 0.3 - Natural flow; contextual adaptation (blogs, narratives)', 'polytranslate-ai'); ?><br>
+            <?php esc_html_e('• 0.4–0.6 - More variation; creative rewrites (marketing, social posts)', 'polytranslate-ai'); ?><br>
+            <?php esc_html_e('• 0.7–1.0 - High variation; may reduce consistency (experimental)', 'polytranslate-ai'); ?>
           </p>
         </td>
       </tr>
@@ -176,7 +182,7 @@ function polytranslate_ai_api_page()
         <td>
           <textarea id="polytranslate_custom_prompt_openai" name="polytranslate_ai_api_options[custom_prompt]" rows="5" class="large-text code" placeholder="<?php esc_attr_e('e.g. Always use a formal tone, keep brand names untranslated, and adapt units to the target region.', 'polytranslate-ai'); ?>"><?php echo esc_textarea($custom_prompt); ?></textarea>
           <p class="description">
-            <?php esc_html_e('Optional. Extra instructions appended to the AI system prompt for every translation request.', 'polytranslate-ai'); ?>
+            <?php esc_html_e('Optional. Extra instructions sent to the AI with every request.', 'polytranslate-ai'); ?>
           </p>
         </td>
       </tr>
@@ -186,12 +192,12 @@ function polytranslate_ai_api_page()
     <?php submit_button(); ?>
     <div x-cloak x-show="apiEngine === 'OpenAI' || apiEngine === 'OpenRouter'" class="notice notice-warning inline" style="margin: 15px 0 0 0; padding: 12px 15px; max-width:800px">
       <p>
-        <strong><?php esc_html_e('⚠️ Important: Model Selection Tips', 'polytranslate-ai'); ?></strong><br><br>
-        <?php esc_html_e('Avoid using thinking or reasoning models as they are designed for complex problem-solving and will cause slow responses or timeout errors during translation. This includes: DeepSeek R1, DeepSeek V4 Pro/Flash (thinking mode), Claude 3.7+ with reasoning, Gemini 2.5/3 Pro/Flash thinking variants, QwQ, any OpenAI o-series (o1, o3, o4-mini), GPT-5 Thinking variants, or any model with "thinking", "reasoning" or "R1" in its name. For OpenRouter and OpenAI, stick to standard fast models like GPT-4.1 mini or Gemini 2.5 Flash Lite.', 'polytranslate-ai'); ?>
+        <strong><?php esc_html_e('Important: Model Selection Tips', 'polytranslate-ai'); ?></strong><br>
+        <?php esc_html_e('Use a fast, standard chat model for translation. Reasoning or thinking models are slower and may time out.', 'polytranslate-ai'); ?>
       </p>
       <p>
-        <strong><?php esc_html_e('🏠 Shared Hosting Users', 'polytranslate-ai'); ?></strong>:
-        <?php esc_html_e('If your server has a limited AJAX timeout, AI models may not complete in time regardless of which model you choose. In this case we strongly recommend switching to Google Translate or DeepL from the API Engine selector above, as both are significantly faster and more reliable on shared hosting environments.', 'polytranslate-ai'); ?>
+        <strong><?php esc_html_e('Shared Hosting Users', 'polytranslate-ai'); ?></strong>:
+        <?php esc_html_e('If translation requests time out, switch to Google Translate or DeepL.', 'polytranslate-ai'); ?>
       </p>
     </div>
 

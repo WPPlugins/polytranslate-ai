@@ -121,6 +121,13 @@ function polytranslate_ai_translate_content_ajax_handler() {
         // 1. Copy all custom fields (metabox data)
         $meta = get_post_meta( $id );
         if ( !empty( $meta ) ) {
+            // Remove fields the user marked as "Don't copy" for this post type.
+            // Note: in the plugin-copy context "default" resolves to "copy", so this
+            // list still contains every key and the intersect below filters out
+            // Don't copy fields rather than acting as a whitelist.
+            $allowed_meta_keys = ptai_apply_meta_sync_choices( array_keys( $meta ), $post->post_type );
+            // Keep only allowed keys; array_flip makes them usable as array keys.
+            $meta = array_intersect_key( $meta, array_flip( $allowed_meta_keys ) );
             foreach ( $meta as $key => $values ) {
                 // Skip Polylang and WordPress core fields if needed
                 if ( ptai_should_skip_meta_key( $key ) ) {
@@ -245,6 +252,12 @@ function polytranslate_ai_translate_content_ajax_handler() {
         // Copy all term meta (taxonomy term data)
         $meta = get_term_meta( $termId );
         if ( !empty( $meta ) ) {
+            // Remove fields the user marked as "Don't copy" for this taxonomy.
+            // Same as the post branch: "default" resolves to "copy", so the
+            // intersect below removes Don't copy fields rather than whitelisting.
+            $allowed_meta_keys = ptai_apply_meta_sync_choices( array_keys( $meta ), $sourceTerm->taxonomy, true );
+            // Keep only allowed keys; array_flip makes them usable as array keys.
+            $meta = array_intersect_key( $meta, array_flip( $allowed_meta_keys ) );
             foreach ( $meta as $key => $values ) {
                 if ( ptai_should_skip_meta_key( $key ) ) {
                     continue;
