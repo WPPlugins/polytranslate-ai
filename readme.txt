@@ -3,8 +3,8 @@ Contributors: almhdy, freemius
 Tags: polylang, ai translation, automatic translation, translation, translate
 Requires at least: 6.5
 Tested up to: 7.1
-Requires PHP: 7.4
-Stable tag: 6.0.0
+Requires PHP: 8.0
+Stable tag: 6.0.1
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -12,7 +12,7 @@ AI automatic translation for Polylang. Translate posts, pages, WooCommerce, ACF,
 
 == Description ==
 
-[Watch PolyTranslate AI in action](https://www.youtube.com/watch?v=C7j_cFFcTTo)
+[youtube https://www.youtube.com/watch?v=C7j_cFFcTTo]
 
 **With one click, you can automatically translate:**
 
@@ -21,11 +21,11 @@ AI automatic translation for Polylang. Translate posts, pages, WooCommerce, ACF,
 - WooCommerce Products, Categories, Tags, Attributes & Brands
 - Categories and Tags
 - Custom Taxonomies
-- AI Custom Fields Translation (ACF, Meta Box, etc.) — Pro
-- SEO meta data (Yoast, Rank Math, SEOPress, AIOSEO) — Pro
-- Elementor pages — Pro
+- AI Custom Fields Translation (ACF, Meta Box, etc.) - Pro
+- SEO meta data (Yoast, Rank Math, SEOPress, AIOSEO) - Pro
+- Elementor pages - Pro
 - Gutenberg block content
-- Polylang Strings (bulk AI translation) — Pro
+- Polylang Strings (bulk AI translation) - Pro
 
 This plugin enhances Polylang by adding professional AI translation capabilities directly inside the WordPress admin.
 
@@ -93,7 +93,7 @@ The **Premium version** includes:
 ✨ Priority Support
 ✨ Automatic Retranslation Detection
 
-[How to Configure Api Settings](https://www.youtube.com/watch?v=5JHaU3IGB3o)
+[How to Configure API Settings](https://www.youtube.com/watch?v=5JHaU3IGB3o)
 
 [Translate ACF & Custom Meta Fields in WordPress](https://www.youtube.com/watch?v=9Hx3v5b_Tbc)
 
@@ -145,7 +145,7 @@ PolyTranslate AI connects to third-party translation APIs when you trigger trans
    - On the original item's row, click the PolyTranslate AI flag in the target language column
    - Wait for the translation to finish, then open the new translation to review it
 
-[How to Configure Api Settings](https://www.youtube.com/watch?v=5JHaU3IGB3o)
+[How to Configure API Settings](https://www.youtube.com/watch?v=5JHaU3IGB3o)
 
 [Translate ACF & Custom Meta Fields in WordPress](https://www.youtube.com/watch?v=9Hx3v5b_Tbc)
 
@@ -207,6 +207,10 @@ Two things worth knowing:
 
 == Changelog ==
 
+= 6.0.1 =
+* **FIXED**: Term name and description changes are now detected when Polylang saves the translation group.
+* **FIXED**: Yoast taxonomy SEO title and description changes now mark term translations as outdated.
+
 = 6.0.0 =
 * **NEW**: Per-field custom field behavior. Every custom field now has its own choice of Default, Sync, Copy once, Don't copy, or Translate (Pro), set from Advanced Settings for each post type and taxonomy. Translate copies the field once, then translates it with AI.
 * **NEW**: Bulk apply a behavior to every field in a table at once, with optional multi-select exceptions.
@@ -225,7 +229,7 @@ Two things worth knowing:
 * **FIXED**: `_wpb_` custom fields are visible in Advanced Settings.
 * **FIXED**: Rank Math score fields are excluded from the custom field lists.
 * **FIXED**: oEmbed cache fields (`_oembed_*`) are no longer copied to translations; WordPress regenerates the cache when needed.
-* **FIXED**: `_wp_old_date` and Yoast SEO `_yoast_wpseo_linkdex` / `_yoast_wpseo_wordproof_timestamp` are no longer copied to translations. 
+* **FIXED**: `_wp_old_date` and Yoast SEO `_yoast_wpseo_linkdex` / `_yoast_wpseo_wordproof_timestamp` are no longer copied to translations.
 
 = 5.5.0 =
 * **NEW**: Translation status filters for taxonomy term lists, with an "Untranslated in …" option per language
@@ -353,7 +357,7 @@ Two things worth knowing:
 * Enhanced security
 
 = 2.1.0 =
-* **NEW**: Add seo meta title translation support
+* **NEW**: Add SEO meta title translation support
 * Fixed Bugs
 
 = 2.0.5 =
@@ -373,7 +377,7 @@ Two things worth knowing:
 
 = 2.0.0 =
 * **NEW**: Advanced Custom Fields (ACF) complete integration - translate all ACF field types
-* **NEW**: Meta Box plugin support - translate Meta Box custom fields  
+* **NEW**: Meta Box plugin support - translate Meta Box custom fields
 * **NEW**: Universal custom fields translation - works with any custom field plugin
 * **NEW**: Enhanced bulk translation with progress indicators
 * **IMPROVED**: Faster translation processing for large content
