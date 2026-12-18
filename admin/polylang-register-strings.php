@@ -5,11 +5,13 @@ if (!defined('ABSPATH')) exit;
   {
     private $strings = [];
     private $map     = [];
+    private $values  = [];
+    private $pattern = null;
     private $default_lang_replacement = 0;
 
     public function __construct()
     {
-      $this->default_lang_replacement = ptai_get_option('polytranslate_ai_strings', 'default_lang_replacement', 0);
+      $this->default_lang_replacement = ptai_get_option('polytranslate_ai_strings', 'default_lang_replacement');
       add_action('init',       [$this, 'load'], 1);
       add_action('admin_init', [$this, 'register_strings']);
       add_action('update_option_polytranslate_ai_strings', [$this, 'clear_cache']);
@@ -142,11 +144,16 @@ if (!defined('ABSPATH')) exit;
     {
       if (empty($html)) return $html;
 
-      // ── AJAX safety: skip pure JSON responses ─────────────────────────────────
+      // ── AJAX safety: our own replies and pure JSON responses are skipped ─────
       // Page builders send HTML fragments via AJAX (Elementor popups, WC cart).
       // Pure JSON API responses must never be string-replaced.
       // Fastest check: JSON always starts with { or [ after optional whitespace.
       if (wp_doing_ajax()) {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only used to detect our own AJAX actions.
+        $action = isset($_REQUEST['action']) && is_string($_REQUEST['action']) ? sanitize_key(wp_unslash($_REQUEST['action'])) : '';
+        if (str_starts_with($action, 'ptai_') || str_starts_with($action, 'polytranslate_ai_')) {
+          return $html; // It's one of our own AJAX requests
+        }
         $trimmed = ltrim($html);
         if ($trimmed !== '' && ($trimmed[0] === '{' || $trimmed[0] === '[')) {
           return $html; // It's JSON — bail immediately
@@ -158,44 +165,78 @@ if (!defined('ABSPATH')) exit;
       // Adjust limit based on your server's memory_limit if needed.
       if (strlen($html) > 2097152) return $html;
 
-      // ── Quick bail: check if any string exists in output ─────────────────────
-      $found = false;
-      foreach ($this->map as $original => $_) {
-        if (str_contains($html, $original)) {
-          $found = true;
-          break;
-        }
-      }
-      if (!$found) return $html;
+      $pattern = $this->pattern();
+
+      // Nothing to replace (or invalid UTF-8, which the pattern cannot read).
+      if (!preg_match($pattern, $html)) return $html;
 
       // ── Protect <script> and <style> blocks ──────────────────────────────────
-      // Skips regex on small outputs (<10KB) where false positives are unlikely
       $placeholders = [];
+      $i            = 0;
+      $work         = preg_replace_callback(
+        '#<(script|style)\b[^>]*>.*?</\1>#si',
+        static function ($m) use (&$placeholders, &$i) {
+          $key                = "<!--PTAI_{$i}-->";
+          $placeholders[$key] = $m[0];
+          $i++;
+          return $key;
+        },
+        $html
+      );
 
-      if (strlen($html) > 10240) {
-        $i    = 0;
-        $html = preg_replace_callback(
-          '#<(script|style)[^>]*>.*?</\1>#si',
-          static function ($m) use (&$placeholders, &$i) {
-            $key              = "<!--PTAI_{$i}-->";
-            $placeholders[$key] = $m[0];
-            $i++;
-            return $key;
-          },
-          $html
-        );
-      }
+      if ($work === null) return $html;
 
-      // ── Single-pass replacement ───────────────────────────────────────────────
-      // Keys are pre-sorted longest-first so "Read more" is replaced before "Read"
-      $html = str_replace(array_keys($this->map), array_values($this->map), $html);
+      // ── Single pass: each match is replaced once ─────────────────────────────
+      $values = $this->values;
+      $work   = preg_replace_callback(
+        $pattern,
+        static function ($m) use ($values) {
+          foreach ($values as $index => $value) {
+            if (isset($m[$index + 1]) && $m[$index + 1] !== '') return $value;
+          }
+          return $m[0];
+        },
+        $work
+      );
+
+      if ($work === null) return $html;
 
       // ── Restore protected blocks ──────────────────────────────────────────────
       if (!empty($placeholders)) {
-        $html = str_replace(array_keys($placeholders), array_values($placeholders), $html);
+        $work = str_replace(array_keys($placeholders), array_values($placeholders), $work);
       }
 
-      return $html;
+      return $work;
+    }
+
+    // One regex for the whole map, longest string first. A string matches as the
+    // page writes it (entities for & and quotes, any run of spaces), never inside a word.
+    private function pattern()
+    {
+      if ($this->pattern !== null) return $this->pattern;
+
+      $map = $this->map;
+      uksort($map, static fn($a, $b) => strlen((string) $b) - strlen((string) $a));
+      $this->values = array_values($map);
+
+      $groups = [];
+      foreach (array_keys($map) as $original) {
+        $original = (string) $original;
+        $parts    = preg_split('/(\s+|&|\'|")/u', $original, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
+        $regex    = '';
+        foreach ((array) $parts as $part) {
+          if (trim($part) === '') $regex .= '(?:\s|&nbsp;|&#160;)+';
+          elseif ($part === '&')  $regex .= '(?:&amp;|&#038;|&#38;|&)';
+          elseif ($part === "'")  $regex .= "(?:'|&#039;|&#39;|&#8216;|&#8217;|\u{2018}|\u{2019})";
+          elseif ($part === '"')  $regex .= "(?:\"|&quot;|&#034;|&#34;|&#8220;|&#8221;|\u{201C}|\u{201D})";
+          else                    $regex .= preg_quote($part, '~');
+        }
+        if (preg_match('/^[\p{L}\p{N}_]/u', $original)) $regex = '(?<![\p{L}\p{N}_])' . $regex;
+        if (preg_match('/[\p{L}\p{N}_]$/u', $original)) $regex .= '(?![\p{L}\p{N}_])';
+        $groups[] = '(' . $regex . ')';
+      }
+
+      return $this->pattern = '~' . implode('|', $groups) . '~u';
     }
   }
 

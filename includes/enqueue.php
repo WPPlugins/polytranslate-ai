@@ -76,7 +76,7 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
             wp_enqueue_script(
                 'polytranslate-ai-menu-sync-script',
                 plugin_dir_url( __DIR__ ) . 'assets/js/menu-sync.js',
-                [],
+                ['polytranslate-ai-script'],
                 PTAI_PLUGIN_VERSION,
                 true
             );
@@ -127,35 +127,57 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
         true
     );
     wp_localize_script( 'polytranslate-ai-script', 'ptaiData', [
-        'isPro' => ptai_fs()->can_use_premium_code__premium_only(),
-        'nonce' => wp_create_nonce( 'ptai_nonce' ),
-        'i18n'  => [
-            'testingConnection'       => __( 'Testing connection...', 'polytranslate-ai' ),
-            'connectionSuccessful'    => __( 'Connection successful!', 'polytranslate-ai' ),
-            'connectionFailed'        => __( 'Connection failed. Please check your API key and try again.', 'polytranslate-ai' ),
-            'upgradeToPro'            => __( 'Upgrade to Pro', 'polytranslate-ai' ),
-            'bulkTranslate'           => __( 'AI Bulk Translate', 'polytranslate-ai' ),
-            'aiBulkTranslate'         => __( '🤖 AI Bulk Translate', 'polytranslate-ai' ),
-            'noTargetLanguage'        => __( 'Please select a target language', 'polytranslate-ai' ),
-            'noMatches'               => __( 'No matching translations found for the selected language', 'polytranslate-ai' ),
-            'unknownError'            => __( 'Unknown error', 'polytranslate-ai' ),
-            'translationFailed'       => __( 'Translation failed: Unknown error', 'polytranslate-ai' ),
-            'retranslationFailed'     => __( 'Retranslation failed: Unknown error', 'polytranslate-ai' ),
-            'translatingPleaseWait'   => __( 'Translating… please wait', 'polytranslate-ai' ),
-            'retranslatingPleaseWait' => __( 'Retranslating… please wait', 'polytranslate-ai' ),
-            'bulkResult'              => __( 'Succeeded: %1$s · Failed: %2$s', 'polytranslate-ai' ),
-            'enterApiKey'             => __( 'Please enter your API key first', 'polytranslate-ai' ),
-            'networkError'            => __( 'Network error', 'polytranslate-ai' ),
-            'valueTrue'               => __( 'Yes', 'polytranslate-ai' ),
-            'BtnFill'                 => __( 'Fill Empty Translations', 'polytranslate-ai' ),
-            'BtnWorking'              => __( '⏳ Working…', 'polytranslate-ai' ),
-            'ErrorNothingToFill'      => __( '✅ Nothing to fill. Enable "Overwrite existing" to re-translate.', 'polytranslate-ai' ),
-            'ErrorGeneric'            => __( '❌ Error:', 'polytranslate-ai' ),
-            'Translating'             => __( 'Translating', 'polytranslate-ai' ),
-            'Strings'                 => __( 'strings', 'polytranslate-ai' ),
-            'OverwriteExisting'       => __( 'Overwrite existing', 'polytranslate-ai' ),
-            'StatusDone'              => __( 'fields filled — review then click <em>Save Changes</em>.', 'polytranslate-ai' ),
+        'isPro'           => ptai_fs()->can_use_premium_code__premium_only(),
+        'nonce'           => wp_create_nonce( 'ptai_nonce' ),
+        'i18n'            => [
+            'testingConnection'    => __( 'Testing connection...', 'polytranslate-ai' ),
+            'connectionSuccessful' => __( 'Connection successful!', 'polytranslate-ai' ),
+            'connectionFailed'     => __( 'Connection failed. Please check your API key and try again.', 'polytranslate-ai' ),
+            'upgradeToPro'         => __( 'Upgrade to Pro', 'polytranslate-ai' ),
+            'bulkTranslate'        => __( 'AI Bulk Translate', 'polytranslate-ai' ),
+            'aiBulkTranslate'      => __( '🤖 AI Bulk Translate', 'polytranslate-ai' ),
+            'noTargetLanguage'     => __( 'Please select a target language', 'polytranslate-ai' ),
+            'noMatches'            => __( 'No matching translations found for the selected language', 'polytranslate-ai' ),
+            'unknownError'         => __( 'Unknown error', 'polytranslate-ai' ),
+            'aiTranslation'        => __( 'AI translation', 'polytranslate-ai' ),
+            'progress'             => __( '%1$s of %2$s done · %3$s%%', 'polytranslate-ai' ),
+            'timeLeft'             => __( 'about %s left', 'polytranslate-ai' ),
+            'original'             => __( 'Original → translation', 'polytranslate-ai' ),
+            'status'               => __( 'Status', 'polytranslate-ai' ),
+            'time'                 => __( 'Time', 'polytranslate-ai' ),
+            'review'               => __( 'Review', 'polytranslate-ai' ),
+            'queued'               => __( 'In queue', 'polytranslate-ai' ),
+            'running'              => __( 'In progress', 'polytranslate-ai' ),
+            'completed'            => __( 'Completed', 'polytranslate-ai' ),
+            'error'                => __( 'Error', 'polytranslate-ai' ),
+            'translating'          => __( 'Translating…', 'polytranslate-ai' ),
+            'retry'                => __( 'Retry', 'polytranslate-ai' ),
+            'stop'                 => __( 'Stop', 'polytranslate-ai' ),
+            'close'                => __( 'Close', 'polytranslate-ai' ),
+            'keepOpen'             => __( 'Keep this page open until the translation finishes.', 'polytranslate-ai' ),
+            'opensWhenReady'       => __( "The translation opens when it's ready.", 'polytranslate-ai' ),
+            'edit'                 => __( 'Edit', 'polytranslate-ai' ),
+            'view'                 => __( 'View', 'polytranslate-ai' ),
+            'preview'              => __( 'Preview', 'polytranslate-ai' ),
+            'bulkResult'           => __( 'Succeeded: %1$s · Failed: %2$s', 'polytranslate-ai' ),
+            'enterApiKey'          => __( 'Please enter your API key first', 'polytranslate-ai' ),
+            'networkError'         => __( 'Network error', 'polytranslate-ai' ),
+            'valueTrue'            => __( 'Yes', 'polytranslate-ai' ),
+            'BtnFill'              => __( 'Fill Empty Translations', 'polytranslate-ai' ),
+            'BtnWorking'           => __( '⏳ Working…', 'polytranslate-ai' ),
+            'ErrorNothingToFill'   => __( '✅ Nothing to fill. Enable "Overwrite existing" to re-translate.', 'polytranslate-ai' ),
+            'ErrorGeneric'         => __( '❌ Error:', 'polytranslate-ai' ),
+            'Translating'          => __( 'Translating', 'polytranslate-ai' ),
+            'Strings'              => __( 'strings', 'polytranslate-ai' ),
+            'OverwriteExisting'    => __( 'Overwrite existing', 'polytranslate-ai' ),
+            'StatusDone'           => __( 'fields filled — review then click <em>Save Changes</em>.', 'polytranslate-ai' ),
+            'googleFreeBlocked'    => __( 'Google Translate could not load. An ad blocker or privacy extension may be blocking translate.google.com: allow it for this site, then retry. Nothing was saved.', 'polytranslate-ai' ),
+            'googleFreeLanguage'   => __( 'Google Translate does not support this language (%s). Choose another engine in Settings for it. Nothing was saved.', 'polytranslate-ai' ),
+            'googleFreeTimeout'    => __( 'Google Translate stopped answering. Nothing was saved. Retry, or choose another engine in Settings.', 'polytranslate-ai' ),
+            'googleFreeWorks'      => __( 'Works in this browser: "%1$s" → "%2$s".', 'polytranslate-ai' ),
+            'googleFreeMissing'    => __( 'Not supported by Google Translate: %s.', 'polytranslate-ai' ),
         ],
+        'googleFreeLangs' => ( $hook === 'toplevel_page_polytranslate-ai' ? ptai_google_free_languages() : [] ),
     ] );
     wp_enqueue_style(
         'polytranslate-ai-style',
@@ -164,9 +186,29 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
         PTAI_PLUGIN_VERSION
     );
 } );
-// Enqueue Loader
-if ( is_admin() ) {
-    add_action( 'admin_footer', function () {
-        echo '<div class="polytranslate-ai-loader-overlay-container" style="display:none;"><div class="polytranslate-ai-loader-box"><svg class="loader-overlay" width="44" height="44" viewBox="0 0 50 50"><circle class="loader-overlay-track" cx="25" cy="25" r="20" fill="none" stroke="#e5e7eb" stroke-width="5"></circle><circle class="loader-overlay-arc" cx="25" cy="25" r="20" fill="none" stroke="#1d2327" stroke-width="5" stroke-linecap="round" stroke-dasharray="80 45.6"><animateTransform attributeName="transform" type="rotate" from="0 25 25" to="360 25 25" dur="0.9s" repeatCount="indefinite"></animateTransform></circle><text x="25" y="29" text-anchor="middle" font-size="11" fill="#1d2327" font-weight="600"></text></svg><div class="polytranslate-ai-loader-text"></div><div class="polytranslate-ai-loader-timer"></div></div></div>';
-    } );
-}
+add_action( 'admin_footer', static function () {
+    ?>
+  <div id="ptai-run" hidden>
+    <div class="ptai-panel" role="dialog" aria-modal="true" aria-labelledby="ptai-run-title">
+      <header>
+        <h2 id="ptai-run-title"></h2>
+        <button type="button" class="ptai-dismiss"><span class="dashicons dashicons-no-alt" aria-hidden="true"></span></button>
+      </header>
+      <div class="ptai-progress">
+        <div class="ptai-progress-line">
+          <strong id="ptai-run-progress" aria-live="polite" aria-atomic="true"></strong>
+          <span class="ptai-clock"></span>
+        </div>
+        <progress max="100" value="0" aria-labelledby="ptai-run-progress"></progress>
+      </div>
+      <div class="ptai-scroll">
+        <table aria-labelledby="ptai-run-title">
+          <thead><tr><th scope="col"></th><th scope="col"></th><th scope="col"></th><th scope="col"></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <footer><span class="ptai-note"></span><button type="button" class="button ptai-action"></button></footer>
+    </div>
+  </div>
+  <?php 
+} );

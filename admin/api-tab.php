@@ -4,16 +4,16 @@ if (!defined('ABSPATH')) exit;
 function polytranslate_ai_api_page()
 {
   // Get current settings
-  $api_engine = ptai_get_option('polytranslate_ai_api_options', 'api_engine', 'OpenRouter');
-  $openrouter_api_key = ptai_get_option('polytranslate_ai_api_options', 'openrouter_api_key', '');
-  $openrouter_model = ptai_get_option('polytranslate_ai_api_options', 'openrouter_model', 'google/gemini-3.5-flash-lite');
-  $openrouter_temperature = ptai_get_option('polytranslate_ai_api_options', 'openrouter_temperature', '0.1');
-  $openai_api_key = ptai_get_option('polytranslate_ai_api_options', 'openai_api_key', '');
-  $openai_model = ptai_get_option('polytranslate_ai_api_options', 'openai_model', 'gpt-4.1-mini');
-  $openai_temperature = ptai_get_option('polytranslate_ai_api_options', 'openai_temperature', '0.1');
-  $deepl_api_key = ptai_get_option('polytranslate_ai_api_options', 'deepl_api_key', '');
-  $google_api_key = ptai_get_option('polytranslate_ai_api_options', 'google_api_key', '');
-  $custom_prompt = ptai_get_option('polytranslate_ai_api_options', 'custom_prompt', '');
+  $api_engine = ptai_get_option('polytranslate_ai_api_options', 'api_engine');
+  $openrouter_api_key = ptai_get_option('polytranslate_ai_api_options', 'openrouter_api_key');
+  $openrouter_model = ptai_get_option('polytranslate_ai_api_options', 'openrouter_model');
+  $openai_api_key = ptai_get_option('polytranslate_ai_api_options', 'openai_api_key');
+  $openai_model = ptai_get_option('polytranslate_ai_api_options', 'openai_model');
+  $aistudio_api_key = ptai_get_option('polytranslate_ai_api_options', 'aistudio_api_key');
+  $aistudio_model = ptai_get_option('polytranslate_ai_api_options', 'aistudio_model');
+  $deepl_api_key = ptai_get_option('polytranslate_ai_api_options', 'deepl_api_key');
+  $google_api_key = ptai_get_option('polytranslate_ai_api_options', 'google_api_key');
+  $custom_prompt = ptai_get_option('polytranslate_ai_api_options', 'custom_prompt');
 ?>
 
   <form x-data="{ apiEngine: '<?php echo esc_attr($api_engine); ?>' }" method="post" action="options.php" class="polytranslate-ai-settings-form">
@@ -30,9 +30,28 @@ function polytranslate_ai_api_page()
           <select id="polytranslate_ai_api_engine" x-model="apiEngine" name="polytranslate_ai_api_options[api_engine]">
             <option value="OpenRouter" <?php selected($api_engine, 'OpenRouter'); ?>>OpenRouter</option>
             <option value="OpenAI" <?php selected($api_engine, 'OpenAI'); ?>>OpenAI</option>
+            <option value="AIStudio" <?php selected($api_engine, 'AIStudio'); ?>>Google AI Studio</option>
             <option value="DeepL" <?php selected($api_engine, 'DeepL'); ?>>DeepL</option>
-            <option value="Google" <?php selected($api_engine, 'Google'); ?>>Google</option>
+            <option value="Google" <?php selected($api_engine, 'Google'); ?>><?php esc_html_e('Google Cloud Translation (API key)', 'polytranslate-ai'); ?></option>
+            <option value="GoogleFree" <?php selected($api_engine, 'GoogleFree'); ?>><?php esc_html_e('Google Translate (free, no key)', 'polytranslate-ai'); ?></option>
           </select>
+          <p class="description" x-cloak x-show="apiEngine === 'GoogleFree'">
+            <?php esc_html_e('Basic machine translation (not recommended). No site context or custom prompt, and Polylang strings translation does not work. Choose another engine for better quality.', 'polytranslate-ai'); ?>
+          </p>
+        </td>
+      </tr>
+
+      <!-- Google Translate (free): Google's website translator, run in the admin's browser. No key. -->
+      <tr class="section" data-section="GoogleFree" style="display: none;">
+        <th scope="row"><?php esc_html_e('How it works', 'polytranslate-ai'); ?></th>
+        <td>
+          <ul class="ptai-google-free-notes">
+            <li><?php esc_html_e("Translates in your browser with Google's website translator. No account or key.", 'polytranslate-ai'); ?></li>
+            <li><?php esc_html_e('The text you translate is sent to Google.', 'polytranslate-ai'); ?></li>
+            <li><?php esc_html_e('Keep the page open until the translation finishes.', 'polytranslate-ai'); ?></li>
+          </ul>
+          <button type="button" class="button ptai-test-connections ptai-google-free-test"><span class="dashicons dashicons-yes-alt"></span><?php esc_html_e('Test in this browser', 'polytranslate-ai'); ?></button>
+          <span class="ptai-test-key-result" style="display: none;"></span>
         </td>
       </tr>
 
@@ -69,24 +88,6 @@ function polytranslate_ai_api_page()
         </td>
       </tr>
 
-      <tr class="section" data-section="OpenRouter" style="display: none;">
-        <th scope="row">
-          <label for="polytranslate_openrouter_temperature"><?php esc_html_e('Temperature', 'polytranslate-ai'); ?></label>
-        </th>
-        <td>
-          <input type="range" id="polytranslate_openrouter_temperature" name="polytranslate_ai_api_options[openrouter_temperature]" min="0" max="1" step="0.1" value="<?php echo esc_attr($openrouter_temperature) ?>" />
-          <span class="range-value" style="vertical-align: top;"><?php echo esc_html($openrouter_temperature) ?></span>
-          <p class="description">
-            <?php esc_html_e('Lower values are more consistent; higher values are more creative.', 'polytranslate-ai'); ?><br>
-            <?php esc_html_e('• 0 - Most consistent; strict terminology (legal, medical, financial)', 'polytranslate-ai'); ?><br>
-            <?php esc_html_e('• 0.1 - Very consistent; literal translations (technical docs, UI text)', 'polytranslate-ai'); ?><br>
-            <?php esc_html_e('• 0.2 - Balanced accuracy and readability (general content, news)', 'polytranslate-ai'); ?><br>
-            <?php esc_html_e('• 0.3 - Natural flow; contextual adaptation (blogs, narratives)', 'polytranslate-ai'); ?><br>
-            <?php esc_html_e('• 0.4–0.6 - More variation; creative rewrites (marketing, social posts)', 'polytranslate-ai'); ?><br>
-            <?php esc_html_e('• 0.7–1.0 - High variation; may reduce consistency (experimental)', 'polytranslate-ai'); ?>
-          </p>
-        </td>
-      </tr>
       <!-- OpenAI API Key Configuration -->
       <tr class="section" data-section="OpenAI" style="display: none;">
         <th scope="row">
@@ -119,24 +120,38 @@ function polytranslate_ai_api_page()
         </td>
       </tr>
 
-      <tr class="section" data-section="OpenAI" style="display: none;">
+      <!-- Google AI Studio API Key and Model Configuration -->
+      <tr class="section" data-section="AIStudio" style="display: none;">
         <th scope="row">
-          <label for="polytranslate_openai_temperature"><?php esc_html_e('Temperature', 'polytranslate-ai'); ?></label>
+          <label for="polytranslate_aistudio_api_key"><?php esc_html_e('Google AI Studio API Key', 'polytranslate-ai'); ?></label>
         </th>
         <td>
-          <input type="range" id="polytranslate_openai_temperature" name="polytranslate_ai_api_options[openai_temperature]" min="0" max="1" step="0.1" value="<?php echo esc_attr($openai_temperature) ?>" />
-          <span class="range-value" style="vertical-align: top;"><?php echo esc_html($openai_temperature) ?></span>
+          <input
+            type="password"
+            value="<?php echo esc_attr($aistudio_api_key); ?>"
+            name="polytranslate_ai_api_options[aistudio_api_key]"
+            id="polytranslate_aistudio_api_key"
+            class="required regular-text">
+          <span style="margin: 5px;"><a style="text-decoration: none;" target="_blank" href="https://aistudio.google.com/apikey"><?php esc_html_e('Get API Key', 'polytranslate-ai'); ?></a></span>
+          <button class="button ptai-test-connections" @click.prevent="testApiConnection($event)" data-provider="AIStudio"><span class="dashicons dashicons-yes-alt"></span><?php esc_html_e('Test Connection', 'polytranslate-ai'); ?></button>
+          <span class="ptai-test-key-result" style="display: none;"></span>
+          <p class="description"><?php esc_html_e('Your Google AI Studio API key. Create one at aistudio.google.com/apikey.', 'polytranslate-ai'); ?></p>
+        </td>
+      </tr>
+
+      <tr class="section" data-section="AIStudio" style="display: none;">
+        <th scope="row">
+          <label for="polytranslate_aistudio_model"><?php esc_html_e('Google AI Studio Model', 'polytranslate-ai'); ?></label>
+        </th>
+        <td>
+          <input type="text" id="polytranslate_aistudio_model" name="polytranslate_ai_api_options[aistudio_model]" class="required regular-text" value="<?php echo esc_attr($aistudio_model); ?>" />
+          <span style="margin: 5px;"><a style="text-decoration: none;" target="_blank" href="https://ai.google.dev/gemini-api/docs/models"><?php esc_html_e('View Models', 'polytranslate-ai'); ?></a></span>
           <p class="description">
-            <?php esc_html_e('Lower values are more consistent; higher values are more creative.', 'polytranslate-ai'); ?><br>
-            <?php esc_html_e('• 0 - Most consistent; strict terminology (legal, medical, financial)', 'polytranslate-ai'); ?><br>
-            <?php esc_html_e('• 0.1 - Very consistent; literal translations (technical docs, UI text)', 'polytranslate-ai'); ?><br>
-            <?php esc_html_e('• 0.2 - Balanced accuracy and readability (general content, news)', 'polytranslate-ai'); ?><br>
-            <?php esc_html_e('• 0.3 - Natural flow; contextual adaptation (blogs, narratives)', 'polytranslate-ai'); ?><br>
-            <?php esc_html_e('• 0.4–0.6 - More variation; creative rewrites (marketing, social posts)', 'polytranslate-ai'); ?><br>
-            <?php esc_html_e('• 0.7–1.0 - High variation; may reduce consistency (experimental)', 'polytranslate-ai'); ?>
+            <?php esc_html_e('Enter the model ID to use for translations (for example gemini-3.5-flash-lite).', 'polytranslate-ai'); ?>
           </p>
         </td>
       </tr>
+
 
       <!-- DeepL API Key Configuration -->
       <tr class="section" data-section="DeepL" style="display: none;">
@@ -174,8 +189,8 @@ function polytranslate_ai_api_page()
         </td>
       </tr>
 
-      <!-- Custom Prompt (shared by OpenRouter & OpenAI) -->
-      <tr class="section" data-section="OpenAI OpenRouter" style="display: none;">
+      <!-- Custom Prompt (shared by the AI engines) -->
+      <tr class="section" data-section="OpenAI OpenRouter AIStudio" style="display: none;">
         <th scope="row">
           <label for="polytranslate_custom_prompt_openai"><?php esc_html_e('Custom AI Prompt', 'polytranslate-ai'); ?></label>
         </th>
@@ -190,7 +205,7 @@ function polytranslate_ai_api_page()
     </table>
 
     <?php submit_button(); ?>
-    <div x-cloak x-show="apiEngine === 'OpenAI' || apiEngine === 'OpenRouter'" class="notice notice-warning inline" style="margin: 15px 0 0 0; padding: 12px 15px; max-width:800px">
+    <div x-cloak x-show="apiEngine === 'OpenAI' || apiEngine === 'OpenRouter' || apiEngine === 'AIStudio'" class="notice notice-warning inline" style="margin: 15px 0 0 0; padding: 12px 15px; max-width:800px">
       <p>
         <strong><?php esc_html_e('Important: Model Selection Tips', 'polytranslate-ai'); ?></strong><br>
         <?php esc_html_e('Use a fast, standard chat model for translation. Reasoning or thinking models are slower and may time out.', 'polytranslate-ai'); ?>

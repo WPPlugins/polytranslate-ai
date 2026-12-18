@@ -8,8 +8,8 @@ if (!defined('ABSPATH')) exit;
 function polytranslate_ai_translatable_strings_page()
 {
   // Get current settings
-  $translatable_strings = ptai_get_option('polytranslate_ai_strings', 'translatable_strings', []);
-  $default_lang_replacement = ptai_get_option('polytranslate_ai_strings', 'default_lang_replacement', 0);
+  $translatable_strings = ptai_get_option('polytranslate_ai_strings', 'translatable_strings');
+  $default_lang_replacement = ptai_get_option('polytranslate_ai_strings', 'default_lang_replacement');
 ?>
   <h2><?php esc_html_e('Register Strings', 'polytranslate-ai'); ?></h2>
   <p class="description"><?php esc_html_e('Register theme and plugin strings with Polylang, then translate them from Languages → Translations.', 'polytranslate-ai'); ?></p>

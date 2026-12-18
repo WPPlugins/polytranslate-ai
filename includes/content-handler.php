@@ -21,9 +21,8 @@ if (!defined('ABSPATH')) exit;
  *   HTML strings, so no pre-processing needed before sending to the API.
  * - Deduplicate attribute strings before API call — identical strings
  *   (same text in multiple blocks) are sent only once, then mapped back.
- * - Step 1 main loop now skips segments already synced by Step 0's
- *   str_replace innerHTML pass — prevents double-translation of content
- *   that matches a translated block attribute value.
+ * - Step 1 reuses the translation of text equal to a translated block
+ *   attribute (exact match) instead of sending it again (A13).
  *
  * @version 6.3.0 - Universal JSON encode + deduplication + skip already-translated
  */
@@ -57,8 +56,10 @@ function ptai_json_encode_block_attrs(array $attributes): string
 }
 
 // phpcs:disable WordPress.PHP.DevelopmentFunctions
-function ptai_translate_content($content, $target_lang, $source_lang = '')
+function ptai_translate_content($content, $target_lang, $source_lang = '', &$text_found = null)
 {
+    // Number of translatable strings found (block attributes + text). 0 means the content has no text to translate.
+    $text_found = 0;
 
     $log = function ($msg, $data = null) {
         if (!defined('WP_DEBUG') || !WP_DEBUG)
@@ -76,8 +77,8 @@ function ptai_translate_content($content, $target_lang, $source_lang = '')
     // API-SPECIFIC SAFE LIMITS
     // ──────────────────────────────────────────────────────────
 
-    $api_engine = ptai_get_option('polytranslate_ai_api_options', 'api_engine', 'OpenRouter');
-    $is_ai_api = in_array($api_engine, ['OpenAI', 'OpenRouter'], true);
+    $api_engine = ptai_get_option('polytranslate_ai_api_options', 'api_engine');
+    $is_ai_api = ptai_is_ai_engine($api_engine);
 
     switch ($api_engine) {
         case 'DeepL':
@@ -87,12 +88,13 @@ function ptai_translate_content($content, $target_lang, $source_lang = '')
             $DELAY_BETWEEN_BATCHES = 1;
             break;
         case 'Google':
-        case 'GoogleTranslate':
+        case 'GoogleFree':
             $MAX_BATCH_SIZE = 100;
             $MAX_CHARS = 30000;
             $SKIP_THRESHOLD = 2;
             $DELAY_BETWEEN_BATCHES = 1;
             break;
+        case 'AIStudio':
         case 'OpenAI':
         case 'OpenRouter':
             $MAX_BATCH_SIZE = 100;
@@ -121,22 +123,30 @@ function ptai_translate_content($content, $target_lang, $source_lang = '')
     // ──────────────────────────────────────────────────────────
     // STEP 0: TRANSLATE BLOCK ATTRIBUTES FIRST
     // Process block comments (<!-- wp:block {"attr":"value"} -->)
-    // Returns translated_strings map so Step 1 can skip already-synced segments
+    // Returns translated_strings map so Step 1 reuses these translations
     // ──────────────────────────────────────────────────────────
 
     $log('STEP 0: Translating block attributes...');
     $block_result = ptai_translate_block_attributes($content, $target_lang, $source_lang, $log);
     $content = $block_result['content'];
+    $text_found += $block_result['found'] ?? 0;
     $translated_attribute_strings = $block_result['translated_strings'];
     $log('Block attributes translation complete');
 
-    // Build a set of values that were already injected into innerHTML by
-    // Step 0's str_replace sync pass. The main loop will skip these segments
-    // to avoid sending them to the API a second time.
-    // Keys = trimmed translated text => true (array_flip gives O(1) lookup)
-    $already_translated_values = !empty($translated_attribute_strings)
-        ? array_flip(array_map('trim', $translated_attribute_strings))
-        : [];
+    // One translation per text (A13): alt, title, placeholder and aria-label values equal to a translated
+    // block attribute take that translation (exact match), so a block's attributes and its HTML stay the same.
+    if ($translated_attribute_strings) {
+        $content = preg_replace_callback(
+            '/(\s(?:alt|title|placeholder|aria-label)=")([^"]*)"/i',
+            function ($m) use ($translated_attribute_strings) {
+                $value = trim(html_entity_decode($m[2], ENT_QUOTES, 'UTF-8'));
+                return isset($translated_attribute_strings[$value])
+                    ? $m[1] . esc_attr((string) $translated_attribute_strings[$value]) . '"'
+                    : $m[0];
+            },
+            $content
+        );
+    }
 
     // ──────────────────────────────────────────────────────────
     // STEP 1: BUILD STRUCTURE MAP (BLOCK-LEVEL SPLIT)
@@ -163,9 +173,9 @@ function ptai_translate_content($content, $target_lang, $source_lang = '')
         . '|<style\b[^>]*>[\s\S]*?<\/style>'
         // SVG tags
         . '|<svg\b[^>]*>[\s\S]*?<\/svg>'
-        // WordPress shortcodes
-        . '|\[[a-zA-Z_][a-zA-Z0-9_-]*(?:\s+[^\]]*)?\\]'
-        . '|\[\/[a-zA-Z_][a-zA-Z0-9_-]*\]'
+        // WordPress shortcodes, not inside a tag: href="...[post_permalink]", name="names[first_name]" (A23)
+        . '|\[[a-zA-Z_][a-zA-Z0-9_-]*(?:\s+[^\]]*)?\\](?![^<>]*>)'
+        . '|\[\/[a-zA-Z_][a-zA-Z0-9_-]*\](?![^<>]*>)'
         // Block-level HTML tags only (inline tags like <a>, <strong> stay in text)
         . '|<\/?(?:' . $block_tags . ')(?:\s[^>]*)?\/?>'
         // Blank lines (paragraph breaks in classic editor content)
@@ -179,6 +189,7 @@ function ptai_translate_content($content, $target_lang, $source_lang = '')
         $log('ERROR: preg_split failed');
         return $content;
     }
+    $segments = ptai_merge_bracket_text_segments($segments, $pattern);
 
     // ──────────────────────────────────────────────────────────
     // MERGE SEGMENTS WITH SPLIT INLINE TAGS
@@ -187,6 +198,9 @@ function ptai_translate_content($content, $target_lang, $source_lang = '')
     // ──────────────────────────────────────────────────────────
     $inline_tags = 'a|span|strong|b|em|i|u|small|big|code|kbd|samp|var|mark|del|ins|sub|sup|time|abbr|dfn|q|cite|s|strike|label|font';
     $segments = ptai_merge_inline_tag_segments($segments, $pattern, $inline_tags);
+    if (in_array($api_engine, ['Google', 'GoogleFree', 'DeepL'], true)) {
+        $segments = ptai_split_functional_fields($segments);
+    }
 
     $log('Split into segments: ' . count($segments));
 
@@ -195,13 +209,14 @@ function ptai_translate_content($content, $target_lang, $source_lang = '')
     $text_segment_indices = array();
 
     foreach ($segments as $i => $segment) {
-        if (empty($segment))
+        // Not empty(): a segment "0" (a table cell, a countdown digit) must be kept.
+        if ($segment === '')
             continue;
 
         // Check if this segment is ONLY a delimiter (the entire segment is markup)
         // vs text that happens to contain inline markup like <a> with SVG inside
         $is_delimiter = false;
-        if (preg_match($pattern, $segment, $matches)) {
+        if (preg_match($pattern, $segment, $matches) && !ptai_is_bracket_text($matches[0])) {
             // Check if the entire segment is just the delimiter (with optional whitespace)
             $matched_text = $matches[0];
             $remaining = trim(str_replace($matched_text, '', $segment, $count));
@@ -227,15 +242,13 @@ function ptai_translate_content($content, $target_lang, $source_lang = '')
             continue;
         }
 
-        // ── Skip segments already synced by Step 0 innerHTML pass ──────────
-        // Step 0's str_replace already put the translated value into this
-        // segment. Sending it again would cause a double-translation.
-        if (isset($already_translated_values[trim($segment)])) {
-            $structure[] = array('type' => 'whitespace', 'content' => $segment);
-            $log('  Skipping already-translated segment: ' . mb_substr(trim($segment), 0, 60));
+        // Text that is a translated block attribute takes that translation and is not sent again (A13).
+        $from_attributes = ptai_text_from_attributes($segment, $translated_attribute_strings);
+        if ($from_attributes !== null) {
+            // Keep the pair so exact copies in the same block (data-label, ...) are synced too (A33).
+            $structure[] = array('type' => 'whitespace', 'content' => $from_attributes, 'source_text' => trim($segment), 'translation' => trim($from_attributes));
             continue;
         }
-        // ───────────────────────────────────────────────────────────────────
 
         $text_index = count($text_segments);
         $structure_index = count($structure);
@@ -261,11 +274,13 @@ function ptai_translate_content($content, $target_lang, $source_lang = '')
     }
 
     $text_count = count($text_segments);
+    $text_found += $text_count;
     $log('Translatable text segments: ' . $text_count);
 
     if ($text_count === 0) {
         $log('No translatable text found.');
-        return $content;
+        // Rebuilt from the structure: it may hold text taken from the block attributes.
+        return implode('', array_column($structure, 'content'));
     }
 
     $sample_count = min(3, $text_count);
@@ -328,7 +343,7 @@ function ptai_translate_content($content, $target_lang, $source_lang = '')
 
     foreach ($batches as $batch_num => $batch) {
         if ($batch_num > 0 && $DELAY_BETWEEN_BATCHES > 0) {
-            sleep($DELAY_BETWEEN_BATCHES);
+            ptai_batch_pause($DELAY_BETWEEN_BATCHES);
         }
 
         $batch_display = $batch_num + 1;
@@ -414,6 +429,8 @@ function ptai_translate_content($content, $target_lang, $source_lang = '')
             continue;
 
         $translation = trim($translated_segments[$text_idx]);
+        $structure[$struct_idx]['source_text'] = $text_segments[$text_idx];
+        $structure[$struct_idx]['translation'] = $translation;
         $leading_ws = $structure[$struct_idx]['leading_ws'] ?? '';
         $trailing_ws = $structure[$struct_idx]['trailing_ws'] ?? '';
 
@@ -428,9 +445,17 @@ function ptai_translate_content($content, $target_lang, $source_lang = '')
     // ──────────────────────────────────────────────────────────
 
     $result = '';
+    $chunk = array();
     foreach ($structure as $item) {
-        $result .= $item['content'];
+        if ($item['type'] === 'markup' && preg_match('/^\s*<!--\s*\/?wp:/', $item['content'])) {
+            $result .= ptai_sync_attribute_copies(implode('', array_column($chunk, 'content')), ptai_attribute_copy_map($chunk));
+            $result .= $item['content'];
+            $chunk = array();
+            continue;
+        }
+        $chunk[] = $item;
     }
+    $result .= ptai_sync_attribute_copies(implode('', array_column($chunk, 'content')), ptai_attribute_copy_map($chunk));
 
     $log('Final size: ' . strlen($result) . ' bytes');
     $log('TRANSLATION COMPLETE');
@@ -622,6 +647,9 @@ function ptai_extract_block_attribute_strings($block_comment)
         return null;
     }
 
+    // The block's "style" object holds design values (colors, spacing), never text (A12).
+    unset($attributes['style']);
+
     // Get translatable attribute names
     $translatable_names = ptai_get_translatable_attributes();
 
@@ -741,7 +769,7 @@ function ptai_translate_block_attributes($content, $target_lang, $source_lang, $
 
     if (!function_exists('ptai_call_translation_ai')) {
         $log('ERROR: ptai_call_translation_ai() not found!');
-        return array('content' => $content, 'translated_strings' => array());
+        return array('content' => $content, 'translated_strings' => array(), 'found' => count($unique_strings));
     }
 
     $log('Translating block attribute strings...');
@@ -751,7 +779,7 @@ function ptai_translate_block_attributes($content, $target_lang, $source_lang, $
 
     if (empty($translated_unique) || (is_array($translated_unique) && isset($translated_unique['success']) && $translated_unique['success'] === false)) {
         $log('ERROR: Block attribute translation failed');
-        return array('content' => $content, 'translated_strings' => array());
+        return array('content' => $content, 'translated_strings' => array(), 'found' => count($unique_strings));
     }
 
     // Handle API response format
@@ -853,21 +881,145 @@ function ptai_translate_block_attributes($content, $target_lang, $source_lang, $
         $log("Updated block '{$block_name}' attributes");
     }
 
-    // Sync translated attribute values into innerHTML — no extra API call needed.
-    // Because attr values came from json_decode() they are clean HTML and match
-    // exactly what the block's innerHTML contains, so str_replace is safe.
-    foreach ($translated_strings as $original => $translated_val) {
-        if ($original !== $translated_val) {
-            $content = str_replace($original, $translated_val, $content);
-        }
-    }
-
-    $log('innerHTML sync applied: ' . count($translated_strings) . ' replacements');
-
     return array(
         'content'            => $content,
         'translated_strings' => $translated_strings,
+        'found'              => count($unique_strings),
     );
+}
+
+/**
+ * Exact-match lookup of a text segment among the translated block attributes (A13): the whole segment, or else
+ * every text node between its tags (an attribute shown inside <a>, <span> or <strong>).
+ *
+ * @param string $segment                Text segment from Step 1
+ * @param array  $attribute_translations Trimmed original => translated attribute value
+ * @return string|null The segment with the translations in place, or null when any text is not an attribute value
+ */
+function ptai_text_from_attributes($segment, $attribute_translations)
+{
+    if (!$attribute_translations) {
+        return null;
+    }
+    $parts = array($segment);
+    if (!isset($attribute_translations[trim($segment)])) {
+        $parts = preg_split('/(<[^>]*>)/', $segment, -1, PREG_SPLIT_DELIM_CAPTURE);
+    }
+    foreach ($parts as $i => $part) {
+        $text = trim($part);
+        if ($i % 2 === 1 || $text === '') {
+            continue;
+        }
+        if (!isset($attribute_translations[$text])) {
+            return null;
+        }
+        $parts[$i] = str_replace($text, (string) $attribute_translations[$text], $part);
+    }
+    return implode('', $parts);
+}
+
+/**
+ * Sync exact attribute copies of translated text, including URL-encoded copies.
+ * This is limited to exact copies inside the same block chunk, so it cannot write into classes, ids or other blocks (A13 lesson).
+ * It sends no requests; existing translations are reused.
+ * The editor bridge maps the same copies in save() output (assets/js/editor-bridge.js); change both together.
+ */
+function ptai_attribute_copy_map($chunk)
+{
+    $map = array();
+    foreach ($chunk as $item) {
+        if (empty($item['source_text'])) continue;
+        // Text pieces between inline tags (<span>, <label>, ...) are paired by position when the counts match.
+        $sources = preg_split('/<[^>]*>/', $item['source_text']);
+        $translations = preg_split('/<[^>]*>/', $item['translation'] ?? '');
+        if (count($sources) !== count($translations)) continue;
+        foreach ($sources as $i => $source) {
+            $source = trim(html_entity_decode($source, ENT_QUOTES, 'UTF-8'));
+            $translation = trim(html_entity_decode($translations[$i], ENT_QUOTES, 'UTF-8'));
+            if ($source !== '' && $translation !== '' && $source !== $translation && preg_match('/\p{L}/u', $source)) {
+                $map[$source] = $translation;
+            }
+        }
+    }
+    return $map;
+}
+
+function ptai_encode_uri_component($s)
+{
+    return strtr(rawurlencode($s), array('%21' => '!', '%2A' => '*', '%27' => "'", '%28' => '(', '%29' => ')'));
+}
+
+function ptai_sync_attribute_copies($html, $map)
+{
+    if (!$map) return $html;
+    $encoded = array();
+    foreach ($map as $source => $translation) {
+        foreach (array(ptai_encode_uri_component($source), rawurlencode($source), urlencode($source)) as $key) {
+            // Only texts of several words: a single encoded word could be part of a file or page URL.
+            if ($key !== $source && preg_match('/\s/u', $source)) $encoded[$key] = ptai_encode_uri_component($translation);
+        }
+    }
+    $replace = function ($match) use ($map, $encoded) {
+        $value = html_entity_decode($match[2], ENT_QUOTES, 'UTF-8');
+        $key = trim($value);
+        if (isset($map[$key]) && $value === $key) return $match[0][0] . $match[1] . '="' . esc_attr($map[$key]) . '"';
+        $synced = $encoded ? strtr($value, $encoded) : $value;
+        return $synced === $value ? $match[0] : $match[0][0] . $match[1] . '="' . esc_attr($synced) . '"';
+    };
+    $parts = preg_split('/(<!--.*?-->)/s', $html, -1, PREG_SPLIT_DELIM_CAPTURE);
+    foreach ($parts as $i => $part) {
+        if ($i % 2) continue;
+        // Attribute values inside tags only.
+        $parts[$i] = preg_replace_callback('/<[a-zA-Z][^>]*>/', function ($tag) use ($replace) {
+            return preg_replace_callback('/\s([a-zA-Z_:][-\w:.]*)="([^"]*)"/', $replace, $tag[0]);
+        }, $part);
+    }
+    return implode('', $parts);
+}
+
+/**
+ * Google and DeepL can move words across field boundaries even with unchanged tags.
+ * Only isolate plain fields in complete, recognizable layouts. Leave prose and links
+ * together. The normal segment loop keeps tags, punctuation and numbers local.
+ */
+function ptai_split_functional_fields($segments)
+{
+    $result = [];
+    $span = '<span\b[^<>]*>';
+    $money = $span . $span . '\s*\p{Sc}\s*</span>\s*\d[\d.,]*\s*</span>';
+    foreach ($segments as $i => $segment) {
+        if (!str_contains($segment, '<span')) {
+            $result[] = $segment;
+            continue;
+        }
+
+        // The SVG delimiter leaves an opening button alone in the provider request.
+        $icon_button = preg_match('~^\s*<button\b[^<>]*>\s*' . $span . '[^<>]+</span>\s*$~', $segment)
+            && str_starts_with($segments[$i + 1] ?? '', '<svg')
+            && preg_match('~^\s*</button>~', $segments[$i + 2] ?? '');
+
+        // A label followed by a separate required marker, with or without a label span.
+        $label = preg_match('~^\s*<label\b[^<>]*>(?:[^<>]+|' . $span . '[^<>]+</span>)\s*'
+            . $span . '\s*\*\s*</span>\s*</label>\s*(?:<input\b[^<>]*>)?\s*$~', $segment);
+
+        // Sibling fields must share a class stem and have complementary roles.
+        $date = preg_match('~^\s*<span class="([\w-]+)__month">[^<>]+</span>\s*'
+            . '<span class="\1__year">\d{4}</span>\s*$~', $segment);
+        $description = preg_match('~^\s*<span class="([\w-]+)__title">[^<>]+</span>\s*'
+            . '<span class="\1__description" itemprop="description">[^<>]+</span>\s*$~', $segment);
+
+        // Currency and amount can have an extra wrapper. Keep the period separator local.
+        $price = preg_match('~^\s*(?:' . $money . '|' . $span . $money . '</span>)\s*'
+            . $span . '/\s*\p{L}[^<>]*</span>\s*$~u', $segment);
+
+        if ($icon_button || $label || $date || $description || $price) {
+            $parts = preg_split('~(<[^<>]+>|(?<=>)/)~', $segment, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY);
+            array_push($result, ...$parts);
+        } else {
+            $result[] = $segment;
+        }
+    }
+    return $result;
 }
 
 /**

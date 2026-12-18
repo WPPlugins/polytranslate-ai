@@ -57,6 +57,19 @@ function ptai_rewrite_links_to_current_language($content)
     $site_host = strtolower(wp_parse_url($home_url, PHP_URL_HOST));
   }
 
+  // Links under the current language's home are already in this language (Polylang
+  // writes them), so they need no lookup. Any language, any URL mode: empty when the
+  // language has no own path (query mode, or the same home as the site).
+  static $lang_homes = [];
+  if (!isset($lang_homes[$current_lang])) {
+    $lang_home = function_exists('pll_home_url') ? trailingslashit((string) pll_home_url($current_lang)) : '';
+    if ($lang_home === $home_url || wp_parse_url($lang_home, PHP_URL_QUERY)) {
+      $lang_home = '';
+    }
+    $lang_homes[$current_lang] = $lang_home;
+  }
+  $lang_home = $lang_homes[$current_lang];
+
   // Protocols to skip entirely
   static $skip_protocols = ['mailto:', 'tel:', 'javascript:', 'data:', 'sms:', '#'];
 
@@ -67,6 +80,7 @@ function ptai_rewrite_links_to_current_language($content)
   $callback = function ($matches) use (
     $current_lang,
     $home_url,
+    $lang_home,
     $site_host,
     $skip_protocols,
     &$postid_cache,
@@ -123,6 +137,11 @@ function ptai_rewrite_links_to_current_language($content)
     // ── Only process internal links (same domain) ─────────────────────────
     $href_host = strtolower(wp_parse_url($href, PHP_URL_HOST) ?? '');
     if (!empty($href_host) && $href_host !== $site_host) {
+      return $full_tag;
+    }
+
+    // ── Already in the current language ──────────────────────────────────
+    if ($lang_home !== '' && stripos($href, $lang_home) === 0) {
       return $full_tag;
     }
 
@@ -189,10 +208,13 @@ function ptai_rewrite_links_to_current_language($content)
         }
       }
 
-      $translated_cache[$cache_key] = $translated_id;
+      $translated_cache[$cache_key] = get_post_status($translated_id) === 'publish' ? $translated_id : 0;
     }
 
     $translated_id = $translated_cache[$cache_key];
+    if (!$translated_id) {
+      return $full_tag;
+    }
 
     // ── Build the new URL ─────────────────────────────────────────────────
     $translated_url = get_permalink($translated_id);
@@ -275,7 +297,7 @@ function ptai_start_output_buffer()
 
 // ── Hook registration ─────────────────────────────────────────────────────────
 
-if (ptai_get_option('polytranslate_ai_options', 'translate_link_targets', 1)) {
+if (ptai_get_option('polytranslate_ai_options', 'translate_link_targets')) {
 
   /**
    * Output buffer (catches everything: header, footer, nav, widgets, builders).

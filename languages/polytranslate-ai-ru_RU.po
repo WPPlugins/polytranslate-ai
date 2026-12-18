@@ -1,47 +1,54 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: PolyTranslate AI for Polylang 6.0.0\n"
+"Project-Id-Version: PolyTranslate AI for Polylang 7.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/polytranslate-ai\n"
 "Last-Translator: \n"
 "Language-Team: Russian\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-02T10:40:10+00:00\n"
-"PO-Revision-Date: 2026-11-08 11:55+0000\n"
+"POT-Creation-Date: 2026-12-18T20:39:13+00:00\n"
+"PO-Revision-Date: 2026-12-18 20:39+0000\n"
 "Language: ru_RU\n"
 "X-Generator: Loco https://localise.biz/\n"
 "X-Domain: polytranslate-ai\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10 >= 2 && "
-"n%10<=4 &&(n%100<10||n%100 >= 20)? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10 >= 2 && n%10<=4 &&(n%100<10||n%100 >= 20)? 1 : 2);\n"
 "X-Loco-Version: 2.8.9; wp-7.1.2; php-8.4.22\n"
 
-#. %s: number of menu items.
-#: includes/enqueue.php:126 includes/menu-sync/admin.php:393
-#, fuzzy, php-format
+#. translators: %s: number of menu items.
+#: includes/enqueue.php:126
+#: includes/menu-sync/admin.php:393
+#, php-format
 msgid "%s item waiting for its translation to be published"
-msgstr "%s элемент ожидает публикации своего перевода"
+msgid_plural "%s items waiting for their translation to be published"
+msgstr[0] "%s элемент ожидает публикации своего перевода"
+msgstr[1] "%s элемента ожидают публикации своего перевода"
+msgstr[2] "%s элементов ожидают публикации своего перевода"
 
-#. %s: number of menu items.
-#: includes/enqueue.php:122 includes/menu-sync/admin.php:385
-#, fuzzy, php-format
+#. translators: %s: number of menu items.
+#: includes/enqueue.php:122
+#: includes/menu-sync/admin.php:385
+#, php-format
 msgid "%s item waiting for translation"
-msgstr "%s элемент ожидает перевода"
+msgid_plural "%s items waiting for translation"
+msgstr[0] "%s элемент ожидает перевода"
+msgstr[1] "%s элемента ожидают перевода"
+msgstr[2] "%s элементов ожидают перевода"
 
-#. %s: number of menu items.
+#. translators: %s: number of menu items.
 #: includes/enqueue.php:128
 #, php-format
 msgid "%s items waiting for their translation to be published"
 msgstr "%s элементов ожидают публикации своих переводов"
 
-#. %s: number of menu items.
+#. translators: %s: number of menu items.
 #: includes/enqueue.php:124
 #, php-format
 msgid "%s items waiting for translation"
 msgstr "%s элементов ожидают перевода"
 
-#. %s: number of languages.
-#: admin/settings.php:288
+#. translators: %s: number of languages.
+#: admin/settings.php:305
 #, php-format
 msgid "%s Language"
 msgid_plural "%s Languages"
@@ -49,91 +56,73 @@ msgstr[0] "%s язык"
 msgstr[1] "%s языка"
 msgstr[2] "%s языков"
 
-#. %s: language name.
-#: includes/enqueue.php:118 includes/menu-sync/admin.php:289
+#. translators: %s: language name.
+#: includes/enqueue.php:118
+#: includes/menu-sync/admin.php:289
 #, php-format
 msgid "%s · Create menu"
 msgstr "%s · Создать меню"
 
-#. %s: language name.
-#: includes/enqueue.php:116 includes/menu-sync/admin.php:297
+#. translators: %s: language name.
+#: includes/enqueue.php:116
+#: includes/menu-sync/admin.php:297
 #, php-format
 msgid "%s · Default"
 msgstr "%s · По умолчанию"
 
-#. %s: number of additional selected behaviors.
+#. translators: %s: number of additional selected behaviors.
 #: includes/enqueue.php:50
 #, php-format
 msgid "+%s more"
 msgstr "+%s еще"
 
-#. %s: menu name.
+#. translators: %s: menu name.
 #: includes/menu-sync/polylang.php:409
 #, php-format
-msgid ""
-"A menu named \"%s\" already exists and is assigned to another location. "
-"Rename it or assign it manually."
-msgstr ""
-"Меню с именем \"%s\" уже существует и назначено на другое место. "
-"Переименуйте его или назначьте вручную."
+msgid "A menu named \"%s\" already exists and is assigned to another location. Rename it or assign it manually."
+msgstr "Меню с именем \"%s\" уже существует и назначено на другое место. Переименуйте его или назначьте вручную."
 
 #: admin/translatable-strings-tab.php:27
-msgid ""
-"Add one string per line. Registered strings appear in Languages → "
-"Translations."
-msgstr ""
-"Добавьте одну строку на строку. Зарегистрированные строки появляются в Языки "
-"→ Переводы."
+msgid "Add one string per line. Registered strings appear in Languages → Translations."
+msgstr "Добавьте одну строку на строку. Зарегистрированные строки появляются в Языки → Переводы."
 
 #: admin/advanced-tab.php:148
-msgid ""
-"Adds a Meta Fields panel to each list row for inspection only. It does not "
-"add columns or change copy/translation settings."
-msgstr ""
-"Добавляет панель Meta Fields в каждую строку списка только для просмотра. Не "
-"добавляет столбцы и не меняет настройки копирования/перевода."
+msgid "Adds a Meta Fields panel to each list row for inspection only. It does not add columns or change copy/translation settings."
+msgstr "Добавляет панель Meta Fields в каждую строку списка только для просмотра. Не добавляет столбцы и не меняет настройки копирования/перевода."
 
-#: admin/advanced-tab.php:139 admin/settings.php:323
+#: admin/advanced-tab.php:139
+#: admin/settings.php:340
 msgid "Advanced Settings"
 msgstr "Расширенные настройки"
 
 #. Description of the plugin
-msgid ""
-"AI automatic translation for Polylang. Translate posts, pages, WooCommerce, "
-"ACF, SEO meta & custom fields using OpenAI, DeepL, Google or OpenRouter."
-msgstr ""
-"Автоматический перевод ИИ для Polylang. Переводите записи, страницы, "
-"WooCommerce, ACF, SEO мета и пользовательские поля с помощью OpenAI, DeepL, "
-"Google или OpenRouter."
+#: polytranslate-ai.php
+msgid "AI automatic translation for Polylang. Translate posts, pages, WooCommerce, ACF, SEO meta & custom fields using OpenAI, DeepL, Google or OpenRouter."
+msgstr "Автоматический перевод ИИ для Polylang. Переводите записи, страницы, WooCommerce, ACF, SEO мета и пользовательские поля с помощью OpenAI, DeepL, Google или OpenRouter."
 
 #: includes/enqueue.php:163
 msgid "AI Bulk Translate"
 msgstr "Массовый перевод ИИ"
 
-#: admin/translation-tab.php:129 admin/free-vs-pro-tab.php:37
+#: admin/free-vs-pro-tab.php:37
+#: admin/translation-tab.php:130
 msgid "AI Bulk Translation"
 msgstr "Массовый перевод ИИ"
 
 #: admin/advanced-tab.php:111
-msgid ""
-"AI custom field translation is Pro. Translate is disabled in Free; Sync and "
-"copy options still work."
-msgstr ""
-"ИИ-перевод пользовательских полей доступен в Pro. Translate отключён в Free; "
-"Sync и копирование работают."
+msgid "AI custom field translation is Pro. Translate is disabled in Free; Sync and copy options still work."
+msgstr "ИИ-перевод пользовательских полей доступен в Pro. Translate отключён в Free; Sync и копирование работают."
 
-#: admin/settings.php:321
-msgid ""
-"AI custom field translation requires Pro; Polylang Sync is available in Free."
-msgstr ""
-"Перевод пользовательских полей ИИ требует Pro; синхронизация Polylang "
-"доступна в бесплатной версии."
+#: admin/settings.php:338
+msgid "AI custom field translation requires Pro; Polylang Sync is available in Free."
+msgstr "Перевод пользовательских полей ИИ требует Pro; синхронизация Polylang доступна в бесплатной версии."
 
 #: admin/free-vs-pro-tab.php:39
 msgid "AI Custom Fields Translation (ACF, Meta Box, etc.)"
 msgstr "Перевод пользовательских полей ИИ (ACF, Meta Box и др.)"
 
-#: admin/api-tab.php:61 admin/api-tab.php:111
+#: admin/api-tab.php:80
+#: admin/api-tab.php:112
 msgid "AI Model"
 msgstr "Модель ИИ"
 
@@ -141,15 +130,15 @@ msgstr "Модель ИИ"
 msgid "AI SEO Meta Translation"
 msgstr "Перевод SEO метаданных с помощью ИИ"
 
-#: admin/translation-tab.php:144
+#: admin/translation-tab.php:145
 msgid "AI Translation of SEO Meta Descriptions"
 msgstr "Перевод ИИ мета-описаний SEO"
 
-#: admin/translation-tab.php:155
+#: admin/translation-tab.php:156
 msgid "AI Translation of SEO Meta Titles"
 msgstr "Перевод ИИ мета-заголовков SEO"
 
-#: admin/settings.php:272
+#: admin/settings.php:289
 msgid "AI-powered translation for your WordPress content."
 msgstr "Перевод вашего контента WordPress с помощью ИИ."
 
@@ -157,7 +146,7 @@ msgstr "Перевод вашего контента WordPress с помощью
 msgid "all fields"
 msgstr "все поля"
 
-#. %s: comma-separated list of behavior labels.
+#. translators: %s: comma-separated list of behavior labels.
 #: includes/enqueue.php:53
 #, php-format
 msgid "all fields except those currently set to %s"
@@ -168,10 +157,12 @@ msgid "All translation statuses"
 msgstr "Все статусы перевода"
 
 #. Author of the plugin
+#: polytranslate-ai.php
 msgid "Almhdy"
 msgstr "Almhdy"
 
-#: includes/enqueue.php:113 includes/menu-sync/admin.php:460
+#: includes/enqueue.php:113
+#: includes/menu-sync/admin.php:460
 msgid "Already synced elsewhere"
 msgstr "Уже синхронизировано в другом месте"
 
@@ -179,35 +170,32 @@ msgstr "Уже синхронизировано в другом месте"
 msgid "API key is required"
 msgstr "Требуется API-ключ"
 
-#: admin/settings.php:300
+#: admin/settings.php:317
 msgid "API Settings"
 msgstr "Настройки API"
 
-#. %s: number of fields.
+#. translators: %s: number of fields.
 #: includes/enqueue.php:59
 #, php-format
 msgid "Applied to %s field. Click Save Changes to keep it."
 msgstr "Применено к %s полю. Нажмите Сохранить изменения, чтобы сохранить."
 
-#. %s: number of fields.
+#. translators: %s: number of fields.
 #: includes/enqueue.php:61
 #, php-format
 msgid "Applied to %s fields. Click Save Changes to keep them."
 msgstr "Применено к %s полям. Нажмите Сохранить изменения, чтобы сохранить их."
 
 #: admin/advanced-tab.php:101
-msgid ""
-"Applies to every row, including rows hidden by search. Click Save Changes to "
-"keep them."
-msgstr ""
-"Применяется ко всем строкам, включая скрытые поиском. Нажмите «Сохранить "
-"изменения», чтобы сохранить."
+msgid "Applies to every row, including rows hidden by search. Click Save Changes to keep them."
+msgstr "Применяется ко всем строкам, включая скрытые поиском. Нажмите «Сохранить изменения», чтобы сохранить."
 
 #: admin/advanced-tab.php:95
 msgid "Apply to table"
 msgstr "Применить к таблице"
 
-#: includes/enqueue.php:109 includes/menu-sync/admin.php:434
+#: includes/enqueue.php:109
+#: includes/menu-sync/admin.php:434
 msgid "Assign a menu to the default language first"
 msgstr "Сначала назначьте меню на язык по умолчанию"
 
@@ -215,25 +203,29 @@ msgstr "Сначала назначьте меню на язык по умолч
 msgid "Auto-sync"
 msgstr "Авто-синхронизация"
 
-#: admin/translation-tab.php:180 admin/free-vs-pro-tab.php:42
+#: admin/free-vs-pro-tab.php:43
+#: admin/translation-tab.php:181
 msgid "Automatic Retranslation Detection"
 msgstr "Автоматическое обнаружение повторного перевода"
 
-#: admin/advanced-tab.php:171 admin/advanced-tab.php:229
+#: admin/advanced-tab.php:171
+#: admin/advanced-tab.php:229
 msgid "Behavior"
 msgstr "Поведение"
 
-#. %s: meta field name.
-#: admin/advanced-tab.php:193 admin/advanced-tab.php:251
+#. translators: %s: meta field name.
+#: admin/advanced-tab.php:193
+#: admin/advanced-tab.php:251
 #, php-format
 msgid "Behavior for %s"
 msgstr "Поведение для %s"
 
-#: admin/api-tab.php:65
+#: admin/api-tab.php:84
 msgid "Browse AI Models"
 msgstr "Просмотреть модели ИИ"
 
-#: admin/translation-tab.php:166 admin/free-vs-pro-tab.php:38
+#: admin/free-vs-pro-tab.php:38
+#: admin/translation-tab.php:167
 msgid "Bulk AI Translation of Polylang Strings"
 msgstr "Массовый перевод строк Polylang с помощью ИИ"
 
@@ -241,11 +233,12 @@ msgstr "Массовый перевод строк Polylang с помощью И
 msgid "Bulk apply"
 msgstr "Массовое применение"
 
-#: admin/restrictor.php:34 admin/bulk-actions.php:27
+#: admin/bulk-actions.php:28
+#: admin/restrictor.php:34
 msgid "Bulk Translate"
 msgstr "Массовый перевод"
 
-#: admin/bulk-actions.php:76
+#: admin/bulk-actions.php:78
 msgid "Cancel"
 msgstr "Отмена"
 
@@ -269,16 +262,16 @@ msgstr "Выберите поведение"
 msgid "Clear"
 msgstr "Очистить"
 
-#: admin/free-vs-pro-tab.php:55
+#: admin/free-vs-pro-tab.php:56
 msgid "Compare the features to find the best option for your website."
 msgstr "Сравните функции, чтобы найти лучший вариант для вашего сайта."
 
 #: includes/enqueue.php:161
 msgid "Connection failed. Please check your API key and try again."
-msgstr ""
-"Ошибка подключения. Пожалуйста, проверьте свой API-ключ и попробуйте снова."
+msgstr "Ошибка подключения. Пожалуйста, проверьте свой API-ключ и попробуйте снова."
 
-#: includes/api-test-handler.php:97 includes/enqueue.php:160
+#: includes/api-test-handler.php:106
+#: includes/enqueue.php:160
 msgid "Connection successful!"
 msgstr "Подключение успешно!"
 
@@ -288,25 +281,22 @@ msgstr "Копировать один раз"
 
 #: admin/advanced-tab.php:125
 msgid "Copy once: copies the field once, then leaves it independent."
-msgstr ""
-"Скопировать один раз: копирует поле один раз, затем оставляет его "
-"независимым."
+msgstr "Скопировать один раз: копирует поле один раз, затем оставляет его независимым."
 
-#. %s: language name.
-#: includes/enqueue.php:120 includes/menu-sync/admin.php:288
+#. translators: %s: language name.
+#: includes/enqueue.php:120
+#: includes/menu-sync/admin.php:288
 #, php-format
 msgid "Create a menu for %s"
 msgstr "Создать меню для %s"
 
-#: admin/api-tab.php:180
+#: admin/api-tab.php:195
 msgid "Custom AI Prompt"
 msgstr "Пользовательский запрос ИИ"
 
-#: admin/translation-tab.php:197
+#: admin/translation-tab.php:238
 msgid "Custom fields are only tracked if their behavior is set to "
-msgstr ""
-"Пользовательские поля отслеживаются только в том случае, если их поведение "
-"установлено на"
+msgstr "Пользовательские поля отслеживаются только в том случае, если их поведение установлено на"
 
 #: admin/advanced-tab.php:121
 msgid "Custom Fields Translation & Sync"
@@ -316,7 +306,7 @@ msgstr "Перевод и синхронизация пользовательс�
 msgid "Custom Post Types Translation"
 msgstr "Перевод пользовательских типов записей"
 
-#: admin/api-tab.php:144
+#: admin/api-tab.php:159
 msgid "DeepL API Key"
 msgstr "API-ключ DeepL"
 
@@ -328,7 +318,7 @@ msgstr "По умолчанию"
 msgid "Default: uses the normal copy behavior for the field."
 msgstr "По умолчанию: использует обычное поведение копирования для поля."
 
-#: admin/settings.php:293
+#: admin/settings.php:310
 msgid "Documentation"
 msgstr "Документация"
 
@@ -340,21 +330,13 @@ msgstr "Не копировать"
 msgid "Don't copy: never copies the field to translations."
 msgstr "Не копировать: никогда не копирует поле в переводы."
 
-#: admin/translation-tab.php:42
+#: admin/translation-tab.php:43
 msgid "Draft"
 msgstr "Черновик"
 
-#: admin/api-tab.php:183
-msgid ""
-"e.g. Always use a formal tone, keep brand names untranslated, and adapt "
-"units to the target region."
-msgstr ""
-"например, всегда используйте формальный тон, оставляйте названия брендов без "
-"перевода и адаптируйте единицы измерения к целевому региону."
-
-#: admin/free-vs-pro-tab.php:41
-msgid "Elementor Page Translation"
-msgstr "Перевод страницы Elementor"
+#: admin/api-tab.php:198
+msgid "e.g. Always use a formal tone, keep brand names untranslated, and adapt units to the target region."
+msgstr "например, всегда используйте формальный тон, оставляйте названия брендов без перевода и адаптируйте единицы измерения к целевому региону."
 
 #: admin/translatable-strings-tab.php:33
 msgid "Enable string replacement in the default language"
@@ -364,11 +346,11 @@ msgstr "Включить замену строк на языке по умолч
 msgid "Enter one string per line."
 msgstr "Введите одну строку в строке."
 
-#: admin/api-tab.php:117
+#: admin/api-tab.php:118
 msgid "Enter the OpenAI model ID to use for translations."
 msgstr "Введите идентификатор модели OpenAI для использования в переводах."
 
-#: admin/api-tab.php:67
+#: admin/api-tab.php:86
 msgid "Enter the OpenRouter model ID to use for translations."
 msgstr "Введите идентификатор модели OpenRouter для использования в переводах."
 
@@ -376,22 +358,19 @@ msgstr "Введите идентификатор модели OpenRouter для
 msgid "Except fields currently set to"
 msgstr "Кроме полей, которые в настоящее время установлены на"
 
-#: admin/free-vs-pro-tab.php:62
+#: admin/free-vs-pro-tab.php:63
 msgid "Feature"
 msgstr "Функция"
 
-#: includes/enqueue.php:184
+#: includes/enqueue.php:202
 msgid "fields filled — review then click <em>Save Changes</em>."
-msgstr ""
-"поля заполнены — проверьте, затем нажмите <em>Сохранить изменения</em>."
+msgstr "поля заполнены — проверьте, затем нажмите <em>Сохранить изменения</em>."
 
-#: admin/translation-tab.php:199
+#: admin/translation-tab.php:240
 msgid "Fields set to Sync, Copy once, or Don't copy are not tracked."
-msgstr ""
-"Поля, установленные на Синхронизация, Копировать один раз или Не копировать, "
-"не отслеживаются."
+msgstr "Поля, установленные на Синхронизация, Копировать один раз или Не копировать, не отслеживаются."
 
-#: includes/enqueue.php:177
+#: includes/enqueue.php:195
 msgid "Fill Empty Translations"
 msgstr "Заполнить пустые переводы"
 
@@ -403,114 +382,99 @@ msgstr "Фильтр"
 msgid "Filter untranslated items"
 msgstr "Фильтр непереведенных элементов"
 
-#. %s: menu location name.
+#. translators: %s: menu location name.
 #: includes/menu-sync/admin.php:248
 #, php-format
 msgid "for %s"
 msgstr "для %s"
 
 #: admin/advanced-tab.php:119
-msgid ""
-"For full control, turn off Custom Fields synchronization in Polylang, then "
-"use Sync below."
-msgstr ""
-"Для полного контроля отключите синхронизацию пользовательских полей в "
-"Polylang и используйте Sync ниже."
+msgid "For full control, turn off Custom Fields synchronization in Polylang, then use Sync below."
+msgstr "Для полного контроля отключите синхронизацию пользовательских полей в Polylang и используйте Sync ниже."
 
-#: admin/free-vs-pro-tab.php:63
+#: admin/free-vs-pro-tab.php:64
 msgid "Free"
 msgstr "Бесплатно"
 
-#: admin/free-vs-pro-tab.php:56
-msgid ""
-"Free includes unlimited translations from the content list. Pro adds bulk "
-"translation, automatic retranslation, ACF/Meta Box custom fields, SEO meta, "
-"and Elementor support."
-msgstr ""
-"Бесплатно включает неограниченный перевод из списка контента. "
-"Профессиональная версия добавляет массовый перевод, автоматический повторный "
-"перевод, пользовательские поля ACF/Meta Box, SEO метаданные и поддержку "
-"Elementor."
+#: admin/free-vs-pro-tab.php:57
+msgid "Free includes unlimited translations from the content list. Pro adds bulk translation, automatic retranslation, ACF/Meta Box custom fields, SEO meta, and Elementor support."
+msgstr "Бесплатно включает неограниченный перевод из списка контента. Профессиональная версия добавляет массовый перевод, автоматический повторный перевод, пользовательские поля ACF/Meta Box, SEO метаданные и поддержку Elementor."
 
-#: admin/settings.php:328
+#: admin/settings.php:345
 msgid "Free vs Pro"
 msgstr "Бесплатно против Профессионально"
 
-#: admin/free-vs-pro-tab.php:50
+#: admin/free-vs-pro-tab.php:51
 msgid "Free vs Pro Comparison"
 msgstr "Сравнение Бесплатно и Профессионально"
 
-#: admin/api-tab.php:52 admin/api-tab.php:102 admin/api-tab.php:153
-#: admin/api-tab.php:171
+#: admin/api-tab.php:71
+#: admin/api-tab.php:103
+#: admin/api-tab.php:135
+#: admin/api-tab.php:168
+#: admin/api-tab.php:186
 msgid "Get API Key"
 msgstr "Получить API Ключ"
 
-#: admin/api-tab.php:162
+#: admin/api-tab.php:177
 msgid "Google Translate API Key"
 msgstr "API Ключ Google Translate"
 
 #: admin/free-vs-pro-tab.php:25
-#, fuzzy
-#| msgid "Gutenberg Block Translation"
 msgid "Gutenberg Block Content Translation"
-msgstr "Перевод блока Gutenberg"
+msgstr "Перевод содержимого блоков Gutenberg"
 
 #: admin/advanced-tab.php:155
-msgid ""
-"How many recent items of each type to check for custom fields. Set it to at "
-"least your largest post type or taxonomy count. It affects this page only, "
-"not site speed."
-msgstr ""
-"Сколько последних элементов каждого типа проверять на пользовательские поля. "
-"Укажите не меньше числа элементов в самом большом типе записей или "
-"таксономии. Влияет только на эту страницу, не на скорость сайта."
+msgid "How many recent items of each type to check for custom fields. Set it to at least your largest post type or taxonomy count. It affects this page only, not site speed."
+msgstr "Сколько последних элементов каждого типа проверять на пользовательские поля. Укажите не меньше числа элементов в самом большом типе записей или таксономии. Влияет только на эту страницу, не на скорость сайта."
 
-#. %s: HTTP status code returned by the API.
-#: includes/api-test-handler.php:92
+#. translators: %s: HTTP status code returned by the API.
+#: includes/api-test-handler.php:101
 #, php-format
 msgid "HTTP %s - Check your API key and quota"
 msgstr "HTTP %s - Проверьте ваш API ключ и квоту"
 
 #. Author URI of the plugin
+#: polytranslate-ai.php
 msgid "https://github.com/almhdy"
 msgstr "https://github.com/almhdy"
 
-#: admin/api-tab.php:200
+#: admin/api-tab.php:215
 msgid "If translation requests time out, switch to Google Translate or DeepL."
-msgstr ""
-"Если запросы перевода превышают время ожидания, переключитесь на Google "
-"Translate или DeepL."
+msgstr "Если запросы перевода превышают время ожидания, переключитесь на Google Translate или DeepL."
 
-#: admin/api-tab.php:195
+#: admin/api-tab.php:210
 msgid "Important: Model Selection Tips"
 msgstr "Важно: Советы по выбору модели"
 
-#: admin/free-vs-pro-tab.php:73 admin/free-vs-pro-tab.php:77
-#: admin/free-vs-pro-tab.php:91
+#: admin/free-vs-pro-tab.php:74
+#: admin/free-vs-pro-tab.php:78
+#: admin/free-vs-pro-tab.php:92
 msgid "Included"
 msgstr "Включено"
 
-#: includes/retranslation-handler.php:51 includes/translation-handler.php:17
+#: includes/retranslation-handler.php:52
+#: includes/translation-handler.php:45
 msgid "Invalid nonce"
 msgstr "Недействительный nonce"
 
-#: includes/translation-handler.php:44
+#: includes/translation-handler.php:80
 msgid "Invalid post ID"
 msgstr "Недействительный ID поста"
 
-#: includes/api-test-handler.php:79
+#: includes/api-test-handler.php:88
 msgid "Invalid provider"
 msgstr "Неверный провайдер"
 
-#: includes/retranslation-handler.php:105
+#: includes/retranslation-handler.php:121
 msgid "Invalid source post"
 msgstr "Недействительный исходный пост"
 
-#: includes/retranslation-handler.php:262
+#: includes/retranslation-handler.php:324
 msgid "Invalid source term"
 msgstr "Недействительный исходный термин"
 
-#: includes/translation-handler.php:269
+#: includes/translation-handler.php:377
 msgid "Invalid term ID"
 msgstr "Недействительный ID термина"
 
@@ -518,46 +482,31 @@ msgstr "Недействительный ID термина"
 msgid "Items to Scan"
 msgstr "Элементы для сканирования"
 
-#: admin/translation-tab.php:109
+#: admin/translation-tab.php:110
 msgid "Keep the original author on translations."
 msgstr "Сохранить оригинального автора в переводах."
 
-#: admin/translation-tab.php:98
+#: admin/translation-tab.php:99
 msgid "Keep the original publish date on translations."
 msgstr "Сохранить оригинальную дату публикации в переводах."
 
-#: admin/translation-tab.php:120
-msgid ""
-"Keep the original title for translated posts, pages and terms instead of "
-"translating it. When enabled, titles are copied as-is from the original "
-"language."
-msgstr ""
-"Сохранить оригинальный заголовок для переведенных постов, страниц и терминов "
-"вместо его перевода. При включении заголовки копируются как есть с "
-"оригинального языка."
+#: admin/translation-tab.php:121
+msgid "Keep the original title for translated posts, pages and terms instead of translating it. When enabled, titles are copied as-is from the original language."
+msgstr "Сохранить оригинальный заголовок для переведенных постов, страниц и терминов вместо его перевода. При включении заголовки копируются как есть с оригинального языка."
 
 #: includes/menu-sync/admin.php:185
-msgid ""
-"Keep translated menus in sync with the default-language menu. Order, links, "
-"and settings update automatically."
-msgstr ""
-"Синхронизируйте переведённые меню с меню языка по умолчанию. Порядок, ссылки "
-"и настройки обновляются автоматически."
+msgid "Keep translated menus in sync with the default-language menu. Order, links, and settings update automatically."
+msgstr "Синхронизируйте переведённые меню с меню языка по умолчанию. Порядок, ссылки и настройки обновляются автоматически."
 
 #: admin/free-vs-pro-tab.php:33
 msgid "Language Auto-Detection"
 msgstr "Автоматическое определение языка"
 
-#. %s: date and time of the last sync.
+#. translators: %s: date and time of the last sync.
 #: includes/menu-sync/admin.php:483
 #, php-format
 msgid "Last synced: %s"
 msgstr "Последняя синхронизация: %s"
-
-#: admin/api-tab.php:80 admin/api-tab.php:130
-msgid "Lower values are more consistent; higher values are more creative."
-msgstr ""
-"Низкие значения более последовательны; высокие значения более креативны."
 
 #: includes/enqueue.php:112
 msgid "Menu already synced from another menu"
@@ -567,7 +516,8 @@ msgstr "Меню уже синхронизировано из другого м�
 msgid "Menu locations"
 msgstr "Локации меню"
 
-#: admin/free-vs-pro-tab.php:27 admin/settings.php:315
+#: admin/free-vs-pro-tab.php:27
+#: admin/settings.php:332
 #: includes/menu-sync/admin.php:184
 msgid "Menu Sync"
 msgstr "Синхронизация меню"
@@ -580,55 +530,56 @@ msgstr "Для синхронизации меню требуется как м�
 msgid "Menu Sync requires Polylang."
 msgstr "Синхронизация меню требует Polylang."
 
-#: admin/advanced-tab.php:170 admin/advanced-tab.php:228
+#: admin/advanced-tab.php:170
+#: admin/advanced-tab.php:228
 msgid "Meta Field"
 msgstr "Метаполе"
 
-#: admin/row-actions.php:382 admin/row-actions.php:383
+#: admin/row-actions.php:459
+#: admin/row-actions.php:460
 msgid "Meta fields"
 msgstr "Метаполя"
 
-#: admin/row-actions.php:385
+#: admin/row-actions.php:462
 msgid "Meta Key"
 msgstr "Метаключ"
 
-#: admin/row-actions.php:386
+#: admin/row-actions.php:463
 msgid "Meta Value"
 msgstr "Метазначение"
 
-#: includes/translation-handler.php:26
+#: includes/translation-handler.php:50
+#: includes/translation-handler.php:523
+#: includes/translation-handler.php:539
 msgid "Missing required parameters"
 msgstr "Отсутствуют обязательные параметры"
 
-#: includes/retranslation-handler.php:57
+#: includes/retranslation-handler.php:55
 msgid "Missing source ID"
 msgstr "Отсутствует ID источника"
 
-#: includes/retranslation-handler.php:64
+#: includes/retranslation-handler.php:62
 msgid "Missing target language or ID"
 msgstr "Отсутствует целевой язык или ID"
 
-#: includes/retranslation-handler.php:93
+#: includes/retranslation-handler.php:109
 msgid "Missing target post ID"
 msgstr "Отсутствует целевой ID поста"
 
-#: includes/retranslation-handler.php:250
+#: includes/retranslation-handler.php:312
 msgid "Missing target term ID"
 msgstr "Отсутствует целевой ID термина"
 
-#: includes/retranslation-handler.php:72
+#: includes/retranslation-handler.php:79
 msgid "Missing taxonomy"
 msgstr "Отсутствует таксономия"
 
-#: admin/free-vs-pro-tab.php:32
-msgid "Multiple AI Services (OpenAI, DeepL, Google, OpenRouter)"
-msgstr "Несколько сервисов ИИ (OpenAI, DeepL, Google, OpenRouter)"
-
-#: admin/list-filters.php:226 admin/list-filters.php:251
+#: admin/list-filters.php:226
+#: admin/list-filters.php:251
 msgid "Needs update"
 msgstr "Требует обновления"
 
-#: includes/enqueue.php:175
+#: includes/enqueue.php:193
 msgid "Network error"
 msgstr "Ошибка сети"
 
@@ -636,7 +587,9 @@ msgstr "Ошибка сети"
 msgid "Never synced"
 msgstr "Никогда не синхронизировалось"
 
-#: admin/advanced-tab.php:74 admin/advanced-tab.php:76 includes/enqueue.php:48
+#: admin/advanced-tab.php:74
+#: admin/advanced-tab.php:76
+#: includes/enqueue.php:48
 msgid "No exceptions"
 msgstr "Без исключений"
 
@@ -648,17 +601,20 @@ msgstr "Поля не изменены."
 msgid "No matching translations found for the selected language"
 msgstr "Не найдено соответствующих переводов для выбранного языка"
 
-#: includes/enqueue.php:108 includes/menu-sync/admin.php:431
+#: includes/enqueue.php:108
+#: includes/menu-sync/admin.php:431
 #: includes/menu-sync/admin.php:463
 msgid "No menu assigned"
 msgstr "Меню не назначено"
 
-#: admin/free-vs-pro-tab.php:87
+#: admin/free-vs-pro-tab.php:88
 msgid "Not included"
 msgstr "Не включено"
 
-#: includes/enqueue.php:102 includes/enqueue.php:106
-#: includes/menu-sync/admin.php:350 includes/menu-sync/admin.php:414
+#: includes/enqueue.php:102
+#: includes/enqueue.php:106
+#: includes/menu-sync/admin.php:350
+#: includes/menu-sync/admin.php:414
 msgid "Not synced"
 msgstr "Не синхронизировано"
 
@@ -670,46 +626,43 @@ msgstr "ВЫКЛ (по умолчанию):"
 msgid "ON:"
 msgstr "ВКЛ:"
 
-#: admin/translation-tab.php:195
-msgid ""
-"Only changes made while this option is enabled are tracked. To flag older "
-"translations, edit and save the original. Titles, content, excerpts, and "
-"custom fields are tracked separately."
-msgstr ""
-"Изменения отслеживаются только при включённом параметре. Чтобы отметить "
-"старые переводы, отредактируйте и сохраните оригинал. Заголовки, содержимое, "
-"отрывки и пользовательские поля отслеживаются отдельно."
+#: admin/translation-tab.php:236
+msgid "Only changes made while this option is enabled are tracked. To flag older translations, edit and save the original. Titles, content, excerpts, and custom fields are tracked separately."
+msgstr "Изменения отслеживаются только при включённом параметре. Чтобы отметить старые переводы, отредактируйте и сохраните оригинал. Заголовки, содержимое, отрывки и пользовательские поля отслеживаются отдельно."
 
-#: includes/enqueue.php:114 includes/menu-sync/admin.php:428
+#: includes/enqueue.php:114
+#: includes/menu-sync/admin.php:428
 msgid "Only one language is configured in Polylang."
 msgstr "В Polylang настроен только один язык."
 
-#: admin/api-tab.php:93
+#: admin/api-tab.php:94
 msgid "OpenAI API Key"
 msgstr "Ключ API OpenAI"
 
-#: admin/api-tab.php:43
+#: admin/api-tab.php:62
 msgid "OpenRouter API Key"
 msgstr "API Ключ OpenRouter"
 
-#: admin/api-tab.php:185
+#: admin/api-tab.php:200
 msgid "Optional. Extra instructions sent to the AI with every request."
-msgstr ""
-"Необязательно. Дополнительные инструкции, отправляемые ИИ с каждым запросом."
+msgstr "Необязательно. Дополнительные инструкции, отправляемые ИИ с каждым запросом."
 
-#: includes/enqueue.php:183
+#: includes/enqueue.php:201
 msgid "Overwrite existing"
 msgstr "Перезаписать существующее"
 
-#: admin/translation-tab.php:40
+#: admin/translation-tab.php:41
 msgid "Pending Review"
 msgstr "Ожидает проверки"
 
-#: includes/retranslation-handler.php:54 includes/translation-handler.php:21
+#: includes/retranslation-handler.php:70
+#: includes/translation-handler.php:83
+#: includes/translation-handler.php:380
+#: includes/translation-handler.php:534
 msgid "Permission denied"
 msgstr "Доступ запрещен"
 
-#: includes/enqueue.php:174
+#: includes/enqueue.php:192
 msgid "Please enter your API key first"
 msgstr "Пожалуйста, сначала введите ваш API ключ"
 
@@ -717,23 +670,26 @@ msgstr "Пожалуйста, сначала введите ваш API ключ"
 msgid "Please select a target language"
 msgstr "Пожалуйста, выберите целевой язык"
 
-#: admin/bulk-actions.php:54
+#: admin/bulk-actions.php:56
 msgid "Please select at least one item to translate."
 msgstr "Пожалуйста, выберите хотя бы один элемент для перевода."
 
-#: admin/settings.php:280
+#: admin/settings.php:297
 msgid "Polylang Active"
 msgstr "Polylang активен"
 
-#: admin/settings.php:281
+#: admin/settings.php:298
 msgid "Polylang Inactive"
 msgstr "Polylang неактивен"
 
-#: admin/settings.php:10 admin/settings.php:11 admin/settings.php:271
+#: admin/settings.php:10
+#: admin/settings.php:11
+#: admin/settings.php:288
 msgid "Polytranslate AI"
 msgstr "Polytranslate AI"
 
-#. Name of the plugin
+#. Plugin Name of the plugin
+#: polytranslate-ai.php
 msgid "PolyTranslate AI for Polylang"
 msgstr "PolyTranslate AI для Polylang"
 
@@ -741,8 +697,8 @@ msgstr "PolyTranslate AI для Polylang"
 msgid "Polytranslate AI Settings"
 msgstr "Настройки Polytranslate AI"
 
-#. %s: WordPress error message.
-#: includes/translation-handler.php:134
+#. translators: %s: WordPress error message.
+#: includes/translation-handler.php:208
 #, php-format
 msgid "Post creation failed: %s"
 msgstr "Не удалось создать пост: %s"
@@ -759,23 +715,25 @@ msgstr "Метаполя типа записи"
 msgid "Posts & Pages Translation"
 msgstr "Перевод записей и страниц"
 
-#: admin/translation-tab.php:106 admin/free-vs-pro-tab.php:29
+#: admin/free-vs-pro-tab.php:29
+#: admin/translation-tab.php:107
 msgid "Preserve Original Author"
 msgstr "Сохранить оригинального автора"
 
-#: admin/translation-tab.php:95 admin/free-vs-pro-tab.php:28
+#: admin/free-vs-pro-tab.php:28
+#: admin/translation-tab.php:96
 msgid "Preserve Original Publish Date"
 msgstr "Сохранить оригинальную дату публикации"
 
-#: admin/translation-tab.php:117
+#: admin/translation-tab.php:118
 msgid "Preserve Original Title"
 msgstr "Сохранить оригинальное название"
 
-#: admin/free-vs-pro-tab.php:43
+#: admin/free-vs-pro-tab.php:44
 msgid "Priority Support"
 msgstr "Приоритетная поддержка"
 
-#: admin/free-vs-pro-tab.php:64
+#: admin/free-vs-pro-tab.php:65
 msgid "Pro"
 msgstr "Профессиональный"
 
@@ -783,7 +741,7 @@ msgstr "Профессиональный"
 msgid "Pro Feature Notice:"
 msgstr "Уведомление о профессиональной функции:"
 
-#: admin/translation-tab.php:38
+#: admin/translation-tab.php:39
 msgid "Publish"
 msgstr "Опубликовать"
 
@@ -791,17 +749,14 @@ msgstr "Опубликовать"
 msgid "Register Polylang Strings"
 msgstr "Зарегистрировать строки Polylang"
 
-#: admin/translatable-strings-tab.php:14 admin/settings.php:310
+#: admin/settings.php:327
+#: admin/translatable-strings-tab.php:14
 msgid "Register Strings"
 msgstr "Зарегистрировать строки"
 
 #: admin/translatable-strings-tab.php:15
-msgid ""
-"Register theme and plugin strings with Polylang, then translate them from "
-"Languages → Translations."
-msgstr ""
-"Зарегистрируйте строки темы и плагина в Polylang, затем переведите их в "
-"разделе Языки → Переводы."
+msgid "Register theme and plugin strings with Polylang, then translate them from Languages → Translations."
+msgstr "Зарегистрируйте строки темы и плагина в Polylang, затем переведите их в разделе Языки → Переводы."
 
 #: admin/translatable-strings-tab.php:42
 msgid "Replacement is skipped in the default language."
@@ -811,27 +766,23 @@ msgstr "Замена пропущена в языке по умолчанию."
 msgid "Replacement runs in all languages, including the default language."
 msgstr "Замена выполняется на всех языках, включая язык по умолчанию."
 
-#: admin/advanced-tab.php:196 admin/advanced-tab.php:254
+#: admin/advanced-tab.php:196
+#: admin/advanced-tab.php:254
+#: admin/translation-tab.php:208
 msgid "Requires Pro"
 msgstr "Требуется Pro"
 
-#: includes/enqueue.php:171
-msgid "Retranslating… please wait"
-msgstr "Переводится… пожалуйста, подождите"
-
-#: includes/retranslation-handler.php:81
+#: includes/retranslation-handler.php:88
 msgid "Retranslation failed"
 msgstr "Не удалось повторно перевести"
 
-#: includes/enqueue.php:169
-msgid "Retranslation failed: Unknown error"
-msgstr "Ошибка повторного перевода: Неизвестная ошибка"
-
-#: includes/enqueue.php:110 includes/menu-sync/admin.php:456
+#: includes/enqueue.php:110
+#: includes/menu-sync/admin.php:456
 msgid "Same menu"
 msgstr "То же меню"
 
-#: includes/enqueue.php:111 includes/menu-sync/admin.php:437
+#: includes/enqueue.php:111
+#: includes/menu-sync/admin.php:437
 msgid "Same menu used for several languages."
 msgstr "То же меню используется для нескольких языков."
 
@@ -839,19 +790,16 @@ msgstr "То же меню используется для нескольких 
 msgid "Saved"
 msgstr "Сохранено"
 
-#: admin/advanced-tab.php:163 admin/advanced-tab.php:221
+#: admin/advanced-tab.php:163
+#: admin/advanced-tab.php:221
 msgid "Search"
 msgstr "Поиск"
 
 #: includes/menu-sync/admin.php:208
-msgid ""
-"Select the languages to keep in sync. Icons, mega menu settings, and "
-"language switcher options are synced automatically."
-msgstr ""
-"Выберите языки, которые нужно синхронизировать. Иконки, настройки мега-меню "
-"и параметры переключателя языков синхронизируются автоматически."
+msgid "Select the languages to keep in sync. Icons, mega menu settings, and language switcher options are synced automatically."
+msgstr "Выберите языки, которые нужно синхронизировать. Иконки, настройки мега-меню и параметры переключателя языков синхронизируются автоматически."
 
-#. 1: scope of fields, 2: target behavior label.
+#. translators: 1: scope of fields, 2: target behavior label.
 #: includes/enqueue.php:55
 #, php-format
 msgid "Set %1$s in this table to \"%2$s\"?"
@@ -865,12 +813,12 @@ msgstr "Установить все поля на"
 msgid "Set every field in this table at once."
 msgstr "Установить каждое поле в этой таблице сразу."
 
-#. page title
-#: polytranslate-ai.php:165 admin/settings.php:20
+#: admin/settings.php:20
+#: polytranslate-ai.php:168
 msgid "Settings"
 msgstr "Настройки"
 
-#: admin/api-tab.php:199
+#: admin/api-tab.php:214
 msgid "Shared Hosting Users"
 msgstr "Пользователи общего хостинга"
 
@@ -882,13 +830,11 @@ msgstr "Показать метаполя"
 msgid "Something went wrong. Please try again."
 msgstr "Что-то пошло не так. Пожалуйста, попробуйте еще раз."
 
-#: admin/translation-tab.php:44
+#: admin/translation-tab.php:45
 msgid "Status for newly translated posts, pages, and custom post types."
-msgstr ""
-"Статус для вновь переведенных постов, страниц и пользовательских типов "
-"постов."
+msgstr "Статус для вновь переведенных постов, страниц и пользовательских типов постов."
 
-#: includes/enqueue.php:182
+#: includes/enqueue.php:200
 msgid "strings"
 msgstr "строки"
 
@@ -896,12 +842,12 @@ msgstr "строки"
 msgid "Strings to Translate"
 msgstr "Строки для перевода"
 
-#: admin/bulk-actions.php:77
+#: admin/bulk-actions.php:79
 msgid "Submit"
 msgstr "Отправить"
 
-#. 1: number of successful translations, 2: number of failed translations.
-#: includes/enqueue.php:173
+#. translators: 1: number of successful translations, 2: number of failed translations.
+#: includes/enqueue.php:191
 #, php-format
 msgid "Succeeded: %1$s · Failed: %2$s"
 msgstr "Успешно: %1$s · Не удалось: %2$s"
@@ -910,20 +856,21 @@ msgstr "Успешно: %1$s · Не удалось: %2$s"
 msgid "Sync"
 msgstr "Синхронизировать"
 
-#: includes/enqueue.php:129 includes/menu-sync/admin.php:216
+#: includes/enqueue.php:129
+#: includes/menu-sync/admin.php:216
 msgid "Sync now"
 msgstr "Синхронизировать сейчас"
 
 #: admin/advanced-tab.php:124
 msgid "Sync: copies the field and keeps it synchronized with Polylang."
-msgstr ""
-"Синхронизировать: копирует поле и поддерживает его синхронизацию с Polylang."
+msgstr "Синхронизировать: копирует поле и поддерживает его синхронизацию с Polylang."
 
-#: includes/enqueue.php:105 includes/menu-sync/admin.php:415
+#: includes/enqueue.php:105
+#: includes/menu-sync/admin.php:415
 msgid "Synced"
 msgstr "Синхронизировано"
 
-#. 1: number of languages being synced, 2: total number of languages.
+#. translators: 1: number of languages being synced, 2: total number of languages.
 #: includes/menu-sync/admin.php:356
 #, php-format
 msgid "Syncing %1$s of %2$s language"
@@ -932,23 +879,24 @@ msgstr[0] "Синхронизация %1$s из %2$s языка"
 msgstr[1] "Синхронизация %1$s из %2$s языков"
 msgstr[2] "Синхронизация %1$s из %2$s языков"
 
-#. 1: number of languages being synced, 2: total number of languages.
+#. translators: 1: number of languages being synced, 2: total number of languages.
 #: includes/enqueue.php:104
 #, php-format
 msgid "Syncing %1$s of %2$s languages"
 msgstr "Синхронизация %1$s из %2$s языков"
 
-#. 1: number of the language being synced, 2: total number of languages.
+#. translators: 1: number of the language being synced, 2: total number of languages.
 #: includes/enqueue.php:131
 #, php-format
 msgid "Syncing… %1$s/%2$s"
 msgstr "Синхронизация… %1$s/%2$s"
 
-#: includes/retranslation-handler.php:99 includes/retranslation-handler.php:256
+#: includes/retranslation-handler.php:115
+#: includes/retranslation-handler.php:318
 msgid "Target is not a valid translation of this source"
 msgstr "Цель не является действительным переводом этого источника"
 
-#: admin/bulk-actions.php:64
+#: admin/bulk-actions.php:66
 msgid "Target language:"
 msgstr "Целевой язык:"
 
@@ -960,22 +908,21 @@ msgstr "Метаполя таксономии"
 msgid "Taxonomy Type"
 msgstr "Тип таксономии"
 
-#: admin/api-tab.php:74 admin/api-tab.php:124
-msgid "Temperature"
-msgstr "Температура"
-
-#. %s: WordPress error message.
-#: includes/translation-handler.php:325
+#. translators: %s: WordPress error message.
+#: includes/translation-handler.php:435
 #, php-format
 msgid "Term creation failed: %s"
 msgstr "Не удалось создать термин: %s"
 
-#: includes/translation-handler.php:328
+#: includes/translation-handler.php:438
 msgid "Term ID not returned"
 msgstr "ID термина не возвращен"
 
-#: admin/api-tab.php:53 admin/api-tab.php:103 admin/api-tab.php:154
-#: admin/api-tab.php:172
+#: admin/api-tab.php:72
+#: admin/api-tab.php:104
+#: admin/api-tab.php:136
+#: admin/api-tab.php:169
+#: admin/api-tab.php:187
 msgid "Test Connection"
 msgstr "Проверить соединение"
 
@@ -991,22 +938,13 @@ msgstr "Активная тема не может быть обнаружена.
 msgid "The menu could not be created."
 msgstr "Меню не может быть создано."
 
-#: includes/translation-handler.php:231
-msgid ""
-"The translated post was created but could not be linked to the source post, "
-"so it was removed. Please set a language for the source post and try again."
-msgstr ""
-"Переведенный пост был создан, но не смог быть связан с исходным постом, "
-"поэтому он был удален. Пожалуйста, установите язык для исходного поста и "
-"попробуйте снова."
+#: includes/translation-handler.php:342
+msgid "The translated post was created but could not be linked to the source post, so it was removed. Please set a language for the source post and try again."
+msgstr "Переведенный пост был создан, но не смог быть связан с исходным постом, поэтому он был удален. Пожалуйста, установите язык для исходного поста и попробуйте снова."
 
-#: includes/translation-handler.php:394
-msgid ""
-"The translated term was created but could not be linked to the source term, "
-"so it was removed. Please set a language for the source term."
-msgstr ""
-"Переведенный термин был создан, но не смог быть связан с исходным термином, "
-"поэтому он был удален. Пожалуйста, установите язык для исходного термина."
+#: includes/translation-handler.php:519
+msgid "The translated term was created but could not be linked to the source term, so it was removed. Please set a language for the source term."
+msgstr "Переведенный термин был создан, но не смог быть связан с исходным термином, поэтому он был удален. Пожалуйста, установите язык для исходного термина."
 
 #: includes/menu-sync/polylang.php:390
 msgid "This language already has a menu for that location."
@@ -1020,81 +958,70 @@ msgstr "Это меню уже синхронизировано из друго�
 msgid "Translate"
 msgstr "Перевести"
 
-#: admin/translation-tab.php:58
+#: admin/translation-tab.php:59
 msgid "Translate Categories"
 msgstr "Перевести категории"
 
-#: admin/translation-tab.php:76
+#: admin/translation-tab.php:77
 msgid "Translate Custom Taxonomies"
 msgstr "Перевести пользовательские таксономии"
 
-#: admin/translation-tab.php:66
+#: admin/translation-tab.php:67
 msgid "Translate Tags"
 msgstr "Перевести теги"
 
-#. %s: Language name.
-#: admin/row-actions.php:196
+#. translators: %s: Language name.
+#: admin/row-actions.php:261
 #, php-format
 msgid "Translate to %s"
 msgstr "Перевести на %s"
 
-#: admin/translation-tab.php:198
+#: admin/translation-tab.php:239
 msgid "Translate under Advanced Settings → Custom Fields Translation & Sync"
-msgstr ""
-"Перевести в разделе Расширенные настройки → Перевод и синхронизация "
-"пользовательских полей"
+msgstr "Перевести в разделе Расширенные настройки → Перевод и синхронизация пользовательских полей"
 
 #: admin/advanced-tab.php:127
 msgid "Translate: copies the field once, then translates it with AI (Pro)."
-msgstr ""
-"Перевести: копирует поле один раз, затем переводит его с помощью ИИ (Pro)."
+msgstr "Перевести: копирует поле один раз, затем переводит его с помощью ИИ (Pro)."
 
-#: includes/enqueue.php:181
+#: includes/enqueue.php:199
 msgid "Translating"
 msgstr "Переводится"
 
-#: includes/enqueue.php:170
-msgid "Translating… please wait"
-msgstr "Перевод… пожалуйста, подождите"
-
-#. %s: error message from the translation API.
-#: includes/retranslation-handler.php:141
-#: includes/retranslation-handler.php:162
-#: includes/retranslation-handler.php:294
-#: includes/retranslation-handler.php:303 includes/translation-handler.php:87
-#: includes/translation-handler.php:100 includes/translation-handler.php:288
-#: includes/translation-handler.php:299
+#. translators: %s: error message from the translation API.
+#: includes/retranslation-handler.php:165
+#: includes/retranslation-handler.php:176
+#: includes/retranslation-handler.php:189
+#: includes/retranslation-handler.php:232
+#: includes/retranslation-handler.php:358
+#: includes/retranslation-handler.php:369
+#: includes/retranslation-handler.php:417
+#: includes/translation-handler.php:30
 #, php-format
 msgid "Translation failed: %s"
 msgstr "Не удалось перевести: %s"
 
-#: includes/retranslation-handler.php:152
-#: includes/retranslation-handler.php:306 includes/translation-handler.php:78
-#: includes/translation-handler.php:302
-msgid ""
-"Translation failed: The AI response did not contain a valid translation. "
-"Please try again."
-msgstr ""
-"Не удалось перевести: ответ ИИ не содержал действительного перевода. "
-"Пожалуйста, попробуйте снова."
+#: includes/retranslation-handler.php:180
+#: includes/retranslation-handler.php:372
+#: includes/translation-handler.php:126
+#: includes/translation-handler.php:415
+msgid "Translation failed: The AI response did not contain a valid translation. Please try again."
+msgstr "Не удалось перевести: ответ ИИ не содержал действительного перевода. Пожалуйста, попробуйте снова."
 
-#: includes/enqueue.php:168
-msgid "Translation failed: Unknown error"
-msgstr "Ошибка перевода: Неизвестная ошибка"
-
-#: admin/translation-tab.php:50
+#: admin/translation-tab.php:51
 msgid "Translation Features"
 msgstr "Функции перевода"
 
-#: includes/translation-handler.php:51 includes/translation-handler.php:275
+#: includes/translation-handler.php:91
+#: includes/translation-handler.php:387
 msgid "Translation for this language already exists"
 msgstr "Перевод для этого языка уже существует"
 
-#: admin/settings.php:305
+#: admin/settings.php:322
 msgid "Translation Settings"
 msgstr "Настройки перевода"
 
-#: admin/translation-tab.php:33
+#: admin/translation-tab.php:34
 msgid "Translation Status"
 msgstr "Статус перевода"
 
@@ -1102,7 +1029,8 @@ msgstr "Статус перевода"
 msgid "Unauthorized"
 msgstr "Неавторизовано"
 
-#: includes/enqueue.php:107 includes/menu-sync/admin.php:410
+#: includes/enqueue.php:107
+#: includes/menu-sync/admin.php:410
 msgid "Unavailable"
 msgstr "Недоступно"
 
@@ -1126,107 +1054,90 @@ msgstr "Неизвестное местоположение меню."
 msgid "Unlimited Translations"
 msgstr "Неограниченное количество переводов"
 
-#. %s: language name.
+#. translators: %s: language name.
 #: admin/list-filters.php:248
 #, php-format
 msgid "Untranslated in %s"
 msgstr "Не переведено на %s"
 
-#. %s: Language name.
-#: admin/row-actions.php:214 admin/row-actions.php:262
+#. translators: %s: Language name.
+#: admin/row-actions.php:283
+#: admin/row-actions.php:335
 #, php-format
 msgid "Update %s"
 msgstr "Обновить %s"
 
-#: admin/row-actions.php:245 admin/row-actions.php:293
+#: admin/row-actions.php:315
+#: admin/row-actions.php:318
+#: admin/row-actions.php:367
+#: admin/row-actions.php:370
 msgid "Update all translations"
 msgstr "Обновить все переводы"
 
-#. %s: WordPress error message.
-#: includes/retranslation-handler.php:170
-#: includes/retranslation-handler.php:321
+#. translators: %s: WordPress error message.
+#: includes/retranslation-handler.php:199
+#: includes/retranslation-handler.php:388
 #, php-format
 msgid "Update failed: %s"
 msgstr "Не удалось обновить: %s"
 
-#: admin/translation-tab.php:87
-msgid ""
-"Update internal links in translated content to point to the translated pages."
-msgstr ""
-"Обновить внутренние ссылки в переведенном контенте, чтобы они указывали на "
-"переведенные страницы."
+#: admin/translation-tab.php:88
+msgid "Update internal links in translated content to point to the translated pages."
+msgstr "Обновить внутренние ссылки в переведенном контенте, чтобы они указывали на переведенные страницы."
 
-#: admin/translation-tab.php:84 admin/free-vs-pro-tab.php:26
+#: admin/free-vs-pro-tab.php:26
+#: admin/translation-tab.php:85
 msgid "Update Internal Links in Translations"
 msgstr "Обновить внутренние ссылки в переводах"
 
-#: admin/advanced-tab.php:113 includes/enqueue.php:162
+#: admin/advanced-tab.php:113
+#: includes/enqueue.php:162
 msgid "Upgrade to Pro"
 msgstr "Перейти на Pro"
 
-#: admin/translation-tab.php:134 admin/translation-tab.php:146
-#: admin/translation-tab.php:157 admin/translation-tab.php:171
-#: admin/translation-tab.php:185
+#: admin/translation-tab.php:135
+#: admin/translation-tab.php:147
+#: admin/translation-tab.php:158
+#: admin/translation-tab.php:172
+#: admin/translation-tab.php:186
+#: admin/translation-tab.php:215
 msgid "Upgrade to Pro to unlock"
 msgstr "Перейти на Pro для разблокировки"
 
-#: admin/restrictor.php:34 admin/restrictor.php:73
+#: admin/restrictor.php:34
+#: admin/restrictor.php:73
 msgid "Upgrade to Pro to unlock bulk translation"
 msgstr "Перейти на Pro для разблокировки массового перевода"
 
-#: admin/free-vs-pro-tab.php:52
+#: admin/free-vs-pro-tab.php:53
 msgid "Upgrade to Pro ➜"
 msgstr "Перейти на Pro ➜"
 
-#: admin/api-tab.php:196
-msgid ""
-"Use a fast, standard chat model for translation. Reasoning or thinking "
-"models are slower and may time out."
-msgstr ""
-"Используйте быструю стандартную чат-модель для перевода. Модели рассуждения "
-"медленнее и могут превышать время ожидания."
+#: admin/api-tab.php:211
+msgid "Use a fast, standard chat model for translation. Reasoning or thinking models are slower and may time out."
+msgstr "Используйте быструю стандартную чат-модель для перевода. Модели рассуждения медленнее и могут превышать время ожидания."
 
-#: admin/api-tab.php:115
+#: admin/api-tab.php:116
 msgid "View OpenAI Models"
 msgstr "Просмотреть модели OpenAI"
 
-#: admin/translation-tab.php:169
-msgid ""
-"When enabled, you can bulk translate Polylang strings from the Register "
-"Strings tab."
-msgstr ""
-"При включении вы можете массово переводить строки Polylang на вкладке "
-"Регистрация строк."
+#: admin/translation-tab.php:170
+msgid "When enabled, you can bulk translate Polylang strings from the Register Strings tab."
+msgstr "При включении вы можете массово переводить строки Polylang на вкладке Регистрация строк."
 
-#: admin/translation-tab.php:183
-msgid ""
-"When the original content is updated, PolyTranslate AI will automatically "
-"flag existing translations as outdated and show an update icon next to them "
-"in the post list, so you know exactly which translations need refreshing."
-msgstr ""
-"Когда оригинальный контент обновляется, PolyTranslate AI автоматически "
-"помечает существующие переводы как устаревшие и показывает значок обновления "
-"рядом с ними в списке записей, чтобы вы точно знали, какие переводы нужно "
-"обновить."
+#: admin/translation-tab.php:184
+msgid "When the original content is updated, PolyTranslate AI will automatically flag existing translations as outdated and show an update icon next to them in the post list, so you know exactly which translations need refreshing."
+msgstr "Когда оригинальный контент обновляется, PolyTranslate AI автоматически помечает существующие переводы как устаревшие и показывает значок обновления рядом с ними в списке записей, чтобы вы точно знали, какие переводы нужно обновить."
 
-#: admin/translation-tab.php:132
-msgid ""
-"When using AI Bulk Translation for Categories, Tags, or Custom Taxonomies, "
-"you must translate parent terms first before translating their child terms."
-msgstr ""
-"При использовании массового перевода AI для категорий, тегов или "
-"пользовательских таксономий, вы должны сначала перевести родительские "
-"термины, прежде чем переводить их дочерние термины."
+#: admin/translation-tab.php:133
+msgid "When using AI Bulk Translation for Categories, Tags, or Custom Taxonomies, you must translate parent terms first before translating their child terms."
+msgstr "При использовании массового перевода AI для категорий, тегов или пользовательских таксономий, вы должны сначала перевести родительские термины, прежде чем переводить их дочерние термины."
 
 #: admin/free-vs-pro-tab.php:23
 msgid "WooCommerce Categories, Tags, Attributes & Brands"
 msgstr "Категории, теги, атрибуты и бренды WooCommerce"
 
-#: admin/free-vs-pro-tab.php:22
-msgid "WooCommerce Products Translation"
-msgstr "Перевод продуктов WooCommerce"
-
-#: includes/enqueue.php:176
+#: includes/enqueue.php:194
 msgid "Yes"
 msgstr "Да"
 
@@ -1238,11 +1149,11 @@ msgstr "Вам не разрешено управлять меню."
 msgid "You are using the Pro version. All features are unlocked."
 msgstr "Вы используете Pro версию. Все функции разблокированы."
 
-#: admin/api-tab.php:105
+#: admin/api-tab.php:106
 msgid "Your OpenAI API key (starts with sk-...)"
 msgstr "Ваш ключ API OpenAI (начинается с sk-...)"
 
-#: admin/api-tab.php:55
+#: admin/api-tab.php:74
 msgid "Your OpenRouter.ai API key (starts with sk-or-v1-...)"
 msgstr "Ваш ключ API OpenRouter.ai (начинается с sk-or-v1-...)"
 
@@ -1250,58 +1161,270 @@ msgstr "Ваш ключ API OpenRouter.ai (начинается с sk-or-v1-...)
 msgid "Your theme does not register any menu locations."
 msgstr "Ваша тема не регистрирует никаких мест для меню."
 
-#: admin/api-tab.php:81 admin/api-tab.php:131
-msgid "• 0 - Most consistent; strict terminology (legal, medical, financial)"
-msgstr ""
-"• 0 - Наиболее последовательный; строгая терминология (юридическая, "
-"медицинская, финансовая)"
-
-#: admin/api-tab.php:82 admin/api-tab.php:132
-msgid "• 0.1 - Very consistent; literal translations (technical docs, UI text)"
-msgstr ""
-"• 0.1 - Очень последовательный; буквальные переводы (технические документы, "
-"текст интерфейса)"
-
-#: admin/api-tab.php:83 admin/api-tab.php:133
-msgid "• 0.2 - Balanced accuracy and readability (general content, news)"
-msgstr ""
-"• 0.2 - Сбалансированная точность и читаемость (общий контент, новости)"
-
-#: admin/api-tab.php:84 admin/api-tab.php:134
-msgid "• 0.3 - Natural flow; contextual adaptation (blogs, narratives)"
-msgstr ""
-"• 0.3 - Естественный поток; контекстуальная адаптация (блоги, нарративы)"
-
-#: admin/api-tab.php:85 admin/api-tab.php:135
-msgid "• 0.4–0.6 - More variation; creative rewrites (marketing, social posts)"
-msgstr ""
-"• 0.4–0.6 - Больше вариаций; креативные переписывания (маркетинг, социальные "
-"посты)"
-
-#: admin/api-tab.php:86 admin/api-tab.php:136
-msgid "• 0.7–1.0 - High variation; may reduce consistency (experimental)"
-msgstr ""
-"• 0.7–1.0 - Высокая вариация; может снизить последовательность "
-"(экспериментально)"
-
-#: includes/enqueue.php:178
+#: includes/enqueue.php:196
 msgid "⏳ Working…"
 msgstr "⏳ В работе…"
 
-#: admin/translation-tab.php:194
+#: admin/translation-tab.php:235
 msgid "⚠️ Important: Automatic Retranslation Detection Option"
 msgstr "⚠️ Важно: Опция автоматического обнаружения повторного перевода"
 
-#: includes/enqueue.php:179
+#: includes/enqueue.php:197
 msgid "✅ Nothing to fill. Enable \"Overwrite existing\" to re-translate."
-msgstr ""
-"✅ Нечего заполнять. Включите \"Перезаписать существующее\", чтобы повторно "
-"перевести."
+msgstr "✅ Нечего заполнять. Включите \"Перезаписать существующее\", чтобы повторно перевести."
 
-#: includes/enqueue.php:180
+#: includes/enqueue.php:198
 msgid "❌ Error:"
 msgstr "❌ Ошибка:"
 
 #: includes/enqueue.php:164
 msgid "🤖 AI Bulk Translate"
 msgstr "🤖 Массовый перевод AI"
+
+#: admin/row-actions.php:199
+#: includes/translation-handler.php:106
+msgid "Elementor translation is a Pro feature."
+msgstr "Перевод Elementor — функция Pro."
+
+#: admin/translation-tab.php:222
+msgid "Delete plugin data on uninstall"
+msgstr "Удалять данные плагина при его удалении"
+
+#: admin/translation-tab.php:228
+msgid "When you delete the plugin, its settings, API keys and Menu Sync settings are deleted too. Your translated content and menus are kept."
+msgstr "При удалении плагина также удаляются его настройки, ключи API и настройки синхронизации меню. Переведённый контент и меню сохраняются."
+
+#: admin/helper.php:718
+msgid "Could not insert post into the database."
+msgstr "Не удалось добавить запись в базу данных."
+
+#: admin/api-tab.php:35
+msgid "Google Cloud Translation (API key)"
+msgstr "Google Cloud Translation (API-ключ)"
+
+#: admin/api-tab.php:36
+msgid "Google Translate (free, no key)"
+msgstr "Google Translate (бесплатно, без ключа)"
+
+#: admin/api-tab.php:39
+msgid "Basic machine translation (not recommended). No site context or custom prompt, and Polylang strings translation does not work. Choose another engine for better quality."
+msgstr "Базовый машинный перевод (не рекомендуется). Он не использует контекст сайта и пользовательский запрос ИИ, а перевод строк Polylang с ним недоступен. Выберите другой движок для лучшего качества."
+
+#: admin/api-tab.php:46
+msgid "How it works"
+msgstr "Как это работает"
+
+#: admin/api-tab.php:49
+msgid "Translates in your browser with Google's website translator. No account or key."
+msgstr "Переводит в вашем браузере с помощью веб-переводчика Google. Без аккаунта и ключа."
+
+#: admin/api-tab.php:50
+msgid "The text you translate is sent to Google."
+msgstr "Текст, который вы переводите, отправляется в Google."
+
+#: admin/api-tab.php:51
+msgid "Keep the page open until the translation finishes."
+msgstr "Не закрывайте страницу, пока перевод не завершится."
+
+#: admin/api-tab.php:53
+msgid "Test in this browser"
+msgstr "Проверить в этом браузере"
+
+#: admin/api-tab.php:126
+msgid "Google AI Studio API Key"
+msgstr "API-ключ Google AI Studio"
+
+#: admin/api-tab.php:138
+msgid "Your Google AI Studio API key. Create one at aistudio.google.com/apikey."
+msgstr "Ваш API-ключ Google AI Studio. Создайте его на aistudio.google.com/apikey."
+
+#: admin/api-tab.php:144
+msgid "Google AI Studio Model"
+msgstr "Модель Google AI Studio"
+
+#: admin/api-tab.php:148
+msgid "View Models"
+msgstr "Просмотреть модели"
+
+#: admin/api-tab.php:150
+msgid "Enter the model ID to use for translations (for example gemini-3.5-flash-lite)."
+msgstr "Введите идентификатор модели для перевода (например, gemini-3.5-flash-lite)."
+
+#: admin/free-vs-pro-tab.php:32
+msgid "Multiple AI Services (OpenAI, DeepL, Google, OpenRouter, Google AI Studio)"
+msgstr "Несколько сервисов ИИ (OpenAI, DeepL, Google, OpenRouter, Google AI Studio)"
+
+#: admin/helper.php:194
+msgid "Translation stopped"
+msgstr "Перевод остановлен"
+
+#: admin/row-actions.php:80
+msgid "AI Translate"
+msgstr "ИИ-перевод"
+
+#: admin/translation-tab.php:189
+#: admin/translation-tab.php:198
+msgid "Slug Translation"
+msgstr "Перевод слага"
+
+#: admin/translation-tab.php:192
+msgid "The slug is the post name in its URL."
+msgstr "Слаг — это название записи в её URL."
+
+#: admin/translation-tab.php:193
+msgid "Example: \"Our Summer Sale Starts Today\" (summer-sale) in French:"
+msgstr "Пример: \"Our Summer Sale Starts Today\" (summer-sale) на французском:"
+
+#: admin/translation-tab.php:194
+msgid "Use Translated Title: nos-soldes-dete-commencent-aujourdhui"
+msgstr "Использовать переведённый заголовок: nos-soldes-dete-commencent-aujourdhui"
+
+#: admin/translation-tab.php:195
+msgid "Translate Original Slug: soldes-dete"
+msgstr "Перевести исходный слаг: soldes-dete"
+
+#: admin/translation-tab.php:196
+msgid "Keep Original Slug: summer-sale"
+msgstr "Сохранить исходный слаг: summer-sale"
+
+#: admin/translation-tab.php:201
+msgid "Use Translated Title"
+msgstr "Использовать переведённый заголовок"
+
+#: admin/translation-tab.php:202
+msgid "Translate Original Slug"
+msgstr "Перевести исходный слаг"
+
+#: admin/translation-tab.php:203
+msgid "Keep Original Slug"
+msgstr "Сохранить исходный слаг"
+
+#: includes/ai-connection.php:157
+msgid "The AI response did not contain a valid translation. Please try again."
+msgstr "Ответ ИИ не содержал действительного перевода. Пожалуйста, попробуйте снова."
+
+#: includes/ai-connection.php:248
+msgid "Google Translate (free) works from the translate buttons only. Choose another engine in Settings to use it here."
+msgstr "Google Translate (бесплатно) работает только с кнопок перевода. Выберите другой движок в настройках, чтобы использовать его здесь."
+
+#: includes/enqueue.php:168
+msgid "AI translation"
+msgstr "ИИ-перевод"
+
+#. translators: 1: finished rows, 2: total rows, 3: whole percent complete.
+#: includes/enqueue.php:170
+#, php-format
+msgid "%1$s of %2$s done · %3$s%%"
+msgstr "Готово %1$s из %2$s · %3$s%%"
+
+#. translators: %s: estimated time remaining in minutes and seconds.
+#: includes/enqueue.php:172
+#, php-format
+msgid "about %s left"
+msgstr "осталось около %s"
+
+#: includes/enqueue.php:173
+msgid "Original → translation"
+msgstr "Оригинал → перевод"
+
+#: includes/enqueue.php:174
+msgid "Status"
+msgstr "Статус"
+
+#: includes/enqueue.php:175
+msgid "Time"
+msgstr "Время"
+
+#: includes/enqueue.php:176
+msgid "Review"
+msgstr "Проверить"
+
+#: includes/enqueue.php:177
+msgid "In queue"
+msgstr "В очереди"
+
+#: includes/enqueue.php:178
+msgid "In progress"
+msgstr "Выполняется"
+
+#: includes/enqueue.php:179
+msgid "Completed"
+msgstr "Завершено"
+
+#: includes/enqueue.php:180
+msgid "Error"
+msgstr "Ошибка"
+
+#: includes/enqueue.php:181
+msgid "Translating…"
+msgstr "Перевод…"
+
+#: includes/enqueue.php:182
+msgid "Retry"
+msgstr "Повторить"
+
+#: includes/enqueue.php:183
+msgid "Stop"
+msgstr "Остановить"
+
+#: includes/enqueue.php:184
+msgid "Close"
+msgstr "Закрыть"
+
+#: includes/enqueue.php:185
+msgid "Keep this page open until the translation finishes."
+msgstr "Не закрывайте эту страницу, пока перевод не завершится."
+
+#: includes/enqueue.php:186
+msgid "The translation opens when it's ready."
+msgstr "Перевод откроется, когда будет готов."
+
+#: includes/enqueue.php:187
+msgid "Edit"
+msgstr "Редактировать"
+
+#: includes/enqueue.php:188
+msgid "View"
+msgstr "Просмотреть"
+
+#: includes/enqueue.php:189
+msgid "Preview"
+msgstr "Предпросмотр"
+
+#: includes/enqueue.php:203
+msgid "Google Translate could not load. An ad blocker or privacy extension may be blocking translate.google.com: allow it for this site, then retry. Nothing was saved."
+msgstr "Не удалось загрузить Google Translate. Возможно, translate.google.com блокирует блокировщик рекламы или расширение конфиденциальности: разрешите его для этого сайта и повторите попытку. Ничего не сохранено."
+
+#. translators: %s: language code.
+#: includes/enqueue.php:205
+#, php-format
+msgid "Google Translate does not support this language (%s). Choose another engine in Settings for it. Nothing was saved."
+msgstr "Google Translate не поддерживает этот язык (%s). Выберите другой движок в настройках для него. Ничего не сохранено."
+
+#: includes/enqueue.php:206
+msgid "Google Translate stopped answering. Nothing was saved. Retry, or choose another engine in Settings."
+msgstr "Google Translate перестал отвечать. Ничего не сохранено. Повторите попытку или выберите другой движок в настройках."
+
+#. translators: 1: an English word, 2: its translation.
+#: includes/enqueue.php:208
+#, php-format
+msgid "Works in this browser: \"%1$s\" → \"%2$s\"."
+msgstr "Работает в этом браузере: \"%1$s\" → \"%2$s\"."
+
+#. translators: %s: list of language names.
+#: includes/enqueue.php:210
+#, php-format
+msgid "Not supported by Google Translate: %s."
+msgstr "Не поддерживается Google Translate: %s."
+
+#: admin/free-vs-pro-tab.php:22
+msgid "WooCommerce Products & Variable Products Translation"
+msgstr "??????? ??????? WooCommerce ? ??????????? ???????"
+
+#: admin/free-vs-pro-tab.php:41
+msgid "Elementor Pages, Pro Templates & Atomic Widgets Translation"
+msgstr "??????? ??????? Elementor, Pro-???????? ? Atomic-????????"
+
+#: admin/free-vs-pro-tab.php:42
+msgid "Slug Translation Options (translate or keep the original slug)"
+msgstr "????????? ???????? ????? (????????? ??? ????????? ???????? ????)"

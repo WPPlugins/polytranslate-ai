@@ -9,6 +9,10 @@ if (!defined('ABSPATH')) exit;
  */
 class PTAI_Menu_Sync_Engine
 {
+  // Keep the visibility marker in the source meta key that uninstall already removes.
+  // The leading item id is still read by meta_int().
+  private const HIDDEN_SUFFIX = ':hidden';
+
   /**
    * Triples already reconciled in this request: "source:target:lang".
    *
@@ -57,6 +61,13 @@ class PTAI_Menu_Sync_Engine
       return;
     }
 
+    $lock_name = 'ptai_menu_sync_lock_' . md5($dedupe_key);
+    $lock_token = (time() + 120) . ':' . wp_generate_uuid4();
+
+    if (!self::acquire_lock($lock_name, $lock_token)) {
+      return;
+    }
+
     self::$done[$dedupe_key] = true;
 
     // Every write below has to stay invisible to the trigger hooks.
@@ -70,7 +81,69 @@ class PTAI_Menu_Sync_Engine
       }
     } finally {
       PTAI_Menu_Sync_Hooks::end_sync();
+      self::release_lock($lock_name, $lock_token);
     }
+  }
+
+  /**
+   * Waits briefly for the pair, or takes over a lock left by an interrupted request.
+   */
+  private static function acquire_lock($name, $token)
+  {
+    global $wpdb;
+
+    $deadline = microtime(true) + 3;
+
+    // phpcs:disable WordPress.DB.DirectDatabaseQuery -- The lock needs an atomic insert and compare-and-set; a cached read would defeat it.
+    do {
+      $inserted = $wpdb->query($wpdb->prepare(
+        "INSERT IGNORE INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %s, 'off')",
+        $name,
+        $token
+      ));
+
+      if (false === $inserted || $inserted) {
+        return (bool) $inserted;
+      }
+
+      $current = $wpdb->get_var($wpdb->prepare("SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", $name));
+
+      if (null !== $current && (int) $current <= time() && $wpdb->update(
+        $wpdb->options,
+        ['option_value' => $token],
+        ['option_name' => $name, 'option_value' => $current],
+        ['%s'],
+        ['%s', '%s']
+      )) {
+        return true;
+      }
+
+      usleep(100000);
+    } while (microtime(true) < $deadline);
+    // phpcs:enable
+
+    return false;
+  }
+
+  /**
+   * Releases the lock only if this request still owns it.
+   */
+  private static function release_lock($name, $token)
+  {
+    global $wpdb;
+
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Deletes the lock row only if this request still owns it.
+    $wpdb->delete($wpdb->options, ['option_name' => $name, 'option_value' => $token], ['%s', '%s']);
+  }
+
+  /**
+   * Whether a synced item is hidden pending a translation.
+   */
+  public static function is_hidden($item_id)
+  {
+    $source = get_post_meta($item_id, '_ptai_menu_sync_source', true);
+
+    return is_string($source) && str_ends_with($source, self::HIDDEN_SUFFIX);
   }
 
   /**
@@ -208,7 +281,7 @@ class PTAI_Menu_Sync_Engine
       if ($item['source'] && $item['source_menu'] === $source_menu_id) {
         $marked[$target_id] = $item['source'];
 
-        if (isset($source_items[$item['source']]) && empty($skipped[$item['source']])) {
+        if (isset($source_items[$item['source']])) {
           $map[$item['source']] = $target_id;
         }
 
@@ -225,10 +298,18 @@ class PTAI_Menu_Sync_Engine
 
     // ── Plan ────────────────────────────────────────────────────────────────────
     $plan = [];
+    $retained = [];
     $position = 0;
 
     foreach ($source_items as $source_id => $item) {
       if (isset($skipped[$source_id])) {
+        if (isset($map[$source_id])) {
+          $target_id = $map[$source_id];
+          update_post_meta($target_id, '_ptai_menu_sync_source', $source_id . self::HIDDEN_SUFFIX);
+          $retained[$target_id] = true;
+          unset($map[$source_id]); // Visible children can use their nearest visible ancestor.
+        }
+
         continue;
       }
 
@@ -268,6 +349,9 @@ class PTAI_Menu_Sync_Engine
       $parent_id = !empty($planned['current']) ? absint($planned['current']['parent']) : 0;
 
       if ($planned['target_id'] && !self::needs_write($planned, $resolved[$source_id])) {
+        if (self::is_hidden($planned['target_id'])) {
+          self::write_markers($planned['target_id'], $source_id, $source_menu_id);
+        }
         continue;
       }
 
@@ -308,8 +392,8 @@ class PTAI_Menu_Sync_Engine
       wp_update_nav_menu_item($target_menu_id, $target_id, wp_slash($args));
     }
 
-    // ── Remove the items whose source is gone or skipped ────────────────────────
-    $live = [];
+    // ── Remove duplicates and items whose source is gone ────────────────────────
+    $live = $retained;
 
     foreach ($map as $mapped_target_id) {
       $live[absint($mapped_target_id)] = true;
@@ -579,6 +663,8 @@ class PTAI_Menu_Sync_Engine
       'order' => 'ASC',
       'nopaging' => true,
       'no_found_rows' => true,
+      // Another request may have written this menu while we waited for the lock.
+      'cache_results' => false,
       'update_post_meta_cache' => false,
       'update_post_term_cache' => false,
       // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Reads the items of one nav_menu term.
@@ -607,6 +693,7 @@ class PTAI_Menu_Sync_Engine
     }
 
     if (!empty($ids)) {
+      wp_cache_delete_multiple($ids, 'post_meta');
       update_meta_cache('post', $ids);
     }
 

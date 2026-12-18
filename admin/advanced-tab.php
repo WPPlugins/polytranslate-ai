@@ -7,10 +7,10 @@ function polytranslate_ai_advanced_page()
   $args       = ['public' => true];
   $post_types = get_post_types($args, 'objects');
   $taxonomies = get_taxonomies($args, 'objects');
-  $post_meta_behavior = ptai_get_option('polytranslate_ai_advanced_options', 'meta_field_behavior_post_types', []);
-  $taxonomy_meta_behavior = ptai_get_option('polytranslate_ai_advanced_options', 'meta_field_behavior_taxonomies', []);
-  $show_meta_fields = ptai_get_option('polytranslate_ai_advanced_options', 'show_meta_fields', 0);
-  $items_to_scan = ptai_get_option('polytranslate_ai_advanced_options', 'items_to_scan', 100);
+  $post_meta_behavior = ptai_get_option('polytranslate_ai_advanced_options', 'meta_field_behavior_post_types');
+  $taxonomy_meta_behavior = ptai_get_option('polytranslate_ai_advanced_options', 'meta_field_behavior_taxonomies');
+  $show_meta_fields = ptai_get_option('polytranslate_ai_advanced_options', 'show_meta_fields');
+  $items_to_scan = ptai_get_option('polytranslate_ai_advanced_options', 'items_to_scan');
   $premium = ptai_fs()->can_use_premium_code__premium_only() ? true : false;
   $upgradeUrl = ptai_fs()->get_upgrade_url();
   $behavior_options = [

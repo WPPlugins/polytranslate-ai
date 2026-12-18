@@ -70,31 +70,48 @@ function polytranslate_ai_strings_sanitize_callback(  $input  ) {
 }
 
 function polytranslate_ai_sanitize_api_options(  $input  ) {
-    $sanitized = [];
-    $sanitized['api_engine'] = sanitize_text_field( $input['api_engine'] ?? 'OpenRouter' );
-    $sanitized['openrouter_api_key'] = sanitize_text_field( $input['openrouter_api_key'] ?? '' );
-    $sanitized['openrouter_model'] = sanitize_text_field( $input['openrouter_model'] ?? 'google/gemini-3.5-flash-lite' );
-    $sanitized['openrouter_temperature'] = sanitize_text_field( $input['openrouter_temperature'] ?? '0.1' );
-    $sanitized['openai_api_key'] = sanitize_text_field( $input['openai_api_key'] ?? '' );
-    $sanitized['openai_model'] = sanitize_text_field( $input['openai_model'] ?? 'gpt-4.1-mini' );
-    $sanitized['openai_temperature'] = sanitize_text_field( $input['openai_temperature'] ?? '0.1' );
-    $sanitized['deepl_api_key'] = sanitize_text_field( $input['deepl_api_key'] ?? '' );
-    $sanitized['google_api_key'] = sanitize_text_field( $input['google_api_key'] ?? '' );
-    $sanitized['custom_prompt'] = ( isset( $input['custom_prompt'] ) ? sanitize_textarea_field( wp_unslash( $input['custom_prompt'] ) ) : '' );
-    return $sanitized;
+    $d = ptai_default_options()['polytranslate_ai_api_options'];
+    return [
+        'api_engine'         => ptai_choice( $input['api_engine'] ?? '', [
+            'OpenRouter',
+            'OpenAI',
+            'AIStudio',
+            'DeepL',
+            'Google',
+            'GoogleFree'
+        ], $d['api_engine'] ),
+        'openrouter_api_key' => sanitize_text_field( $input['openrouter_api_key'] ?? $d['openrouter_api_key'] ),
+        'openrouter_model'   => sanitize_text_field( $input['openrouter_model'] ?? $d['openrouter_model'] ),
+        'openai_api_key'     => sanitize_text_field( $input['openai_api_key'] ?? $d['openai_api_key'] ),
+        'openai_model'       => sanitize_text_field( $input['openai_model'] ?? $d['openai_model'] ),
+        'aistudio_api_key'   => sanitize_text_field( $input['aistudio_api_key'] ?? $d['aistudio_api_key'] ),
+        'aistudio_model'     => sanitize_text_field( $input['aistudio_model'] ?? $d['aistudio_model'] ),
+        'deepl_api_key'      => sanitize_text_field( $input['deepl_api_key'] ?? $d['deepl_api_key'] ),
+        'google_api_key'     => sanitize_text_field( $input['google_api_key'] ?? $d['google_api_key'] ),
+        'custom_prompt'      => ( isset( $input['custom_prompt'] ) ? sanitize_textarea_field( $input['custom_prompt'] ) : $d['custom_prompt'] ),
+    ];
+}
+
+/** A choice from the allowed list, or the default. */
+function ptai_choice(  $value, $allowed, $default  ) {
+    return ( in_array( $value, $allowed, true ) ? $value : $default );
 }
 
 function polytranslate_ai_sanitize_options(  $input  ) {
-    $sanitized = [];
-    $sanitized['post_status'] = sanitize_text_field( $input['post_status'] ?? 'publish' );
-    $sanitized['translate_categories'] = ( !empty( $input['translate_categories'] ) ? 1 : 0 );
-    $sanitized['translate_tags'] = ( !empty( $input['translate_tags'] ) ? 1 : 0 );
-    $sanitized['translate_custom_taxonomies'] = ( !empty( $input['translate_custom_taxonomies'] ) ? 1 : 0 );
-    $sanitized['translate_link_targets'] = ( !empty( $input['translate_link_targets'] ) ? 1 : 0 );
-    $sanitized['original_publish_date'] = ( !empty( $input['original_publish_date'] ) ? 1 : 0 );
-    $sanitized['original_publish_author'] = ( !empty( $input['original_publish_author'] ) ? 1 : 0 );
-    $sanitized['preserve_original_titles'] = ( !empty( $input['preserve_original_titles'] ) ? 1 : 0 );
-    return $sanitized;
+    $d = ptai_default_options()['polytranslate_ai_options'];
+    $pro = [];
+    return [
+        'post_status' => sanitize_text_field( $input['post_status'] ?? $d['post_status'] ),
+    ] + $pro + [
+        'translate_categories'        => ( !empty( $input['translate_categories'] ) ? 1 : 0 ),
+        'translate_tags'              => ( !empty( $input['translate_tags'] ) ? 1 : 0 ),
+        'translate_custom_taxonomies' => ( !empty( $input['translate_custom_taxonomies'] ) ? 1 : 0 ),
+        'translate_link_targets'      => ( !empty( $input['translate_link_targets'] ) ? 1 : 0 ),
+        'original_publish_date'       => ( !empty( $input['original_publish_date'] ) ? 1 : 0 ),
+        'original_publish_author'     => ( !empty( $input['original_publish_author'] ) ? 1 : 0 ),
+        'preserve_original_titles'    => ( !empty( $input['preserve_original_titles'] ) ? 1 : 0 ),
+        'delete_data_on_uninstall'    => ( !empty( $input['delete_data_on_uninstall'] ) ? 1 : 0 ),
+    ];
 }
 
 /**
@@ -112,6 +129,7 @@ function polytranslate_ai_sanitize_advanced_options(  $input  ) {
     if ( isset( $input['schema'] ) && 2 === (int) $input['schema'] ) {
         return polytranslate_ai_sanitize_advanced_state( $input );
     }
+    $d = ptai_default_options()['polytranslate_ai_advanced_options'];
     $state = [];
     // Each map is keyed by object type, then meta key. A submitted object type
     // is accepted only while it still exists in WordPress.
@@ -133,7 +151,7 @@ function polytranslate_ai_sanitize_advanced_options(  $input  ) {
                 if ( !is_string( $behavior ) ) {
                     continue;
                 }
-                $meta_key = sanitize_text_field( wp_unslash( (string) $meta_key ) );
+                $meta_key = sanitize_text_field( (string) $meta_key );
                 $behavior = sanitize_key( $behavior );
                 if ( '' === $meta_key ) {
                     continue;
@@ -161,7 +179,7 @@ function polytranslate_ai_sanitize_advanced_options(  $input  ) {
     // number input advertises, otherwise an empty submit stores 0 and the
     // Advanced tables scan nothing.
     $state['show_meta_fields'] = ( !empty( $input['show_meta_fields'] ) ? 1 : 0 );
-    $state['items_to_scan'] = ( isset( $input['items_to_scan'] ) ? max( 10, intval( $input['items_to_scan'] ) ) : 100 );
+    $state['items_to_scan'] = ( isset( $input['items_to_scan'] ) ? max( 10, intval( $input['items_to_scan'] ) ) : $d['items_to_scan'] );
     $state['schema'] = 2;
     return polytranslate_ai_sanitize_advanced_state( $state );
 }
@@ -174,6 +192,7 @@ function polytranslate_ai_sanitize_advanced_options(  $input  ) {
  */
 function polytranslate_ai_sanitize_advanced_state(  $state  ) {
     $state = ( is_array( $state ) ? $state : [] );
+    $d = ptai_default_options()['polytranslate_ai_advanced_options'];
     foreach ( ['meta_field_behavior_post_types', 'meta_field_behavior_taxonomies'] as $option_key ) {
         $behavior_map = ( isset( $state[$option_key] ) && is_array( $state[$option_key] ) ? $state[$option_key] : [] );
         $clean_map = [];
@@ -183,7 +202,7 @@ function polytranslate_ai_sanitize_advanced_state(  $state  ) {
                 continue;
             }
             foreach ( $fields as $meta_key => $behavior ) {
-                $meta_key = sanitize_text_field( wp_unslash( (string) $meta_key ) );
+                $meta_key = sanitize_text_field( (string) $meta_key );
                 $behavior = sanitize_key( $behavior );
                 if ( '' === $meta_key || !in_array( $behavior, [
                     'sync',
@@ -201,7 +220,7 @@ function polytranslate_ai_sanitize_advanced_state(  $state  ) {
     // Drop the legacy lists if a stale option still contains them.
     unset($state['translatable_meta_post_types'], $state['translatable_meta_taxonomies']);
     $state['show_meta_fields'] = ( !empty( $state['show_meta_fields'] ) ? 1 : 0 );
-    $state['items_to_scan'] = ( isset( $state['items_to_scan'] ) ? max( 10, intval( $state['items_to_scan'] ) ) : 100 );
+    $state['items_to_scan'] = ( isset( $state['items_to_scan'] ) ? max( 10, intval( $state['items_to_scan'] ) ) : $d['items_to_scan'] );
     $state['schema'] = 2;
     return $state;
 }

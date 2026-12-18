@@ -5,19 +5,20 @@ if (!defined('ABSPATH')) exit;
 function polytranslate_ai_translation_settings_page()
 {
   // Get current settings
-  $post_status = ptai_get_option('polytranslate_ai_options', 'post_status', 'publish');
-  $translate_seo_meta_descriptions = ptai_get_option('polytranslate_ai_options', 'translate_seo_meta_descriptions', 1);
-  $translate_seo_meta_titles = ptai_get_option('polytranslate_ai_options', 'translate_seo_meta_titles', 1);
-  $enable_bulk_translation = ptai_get_option('polytranslate_ai_options', 'enable_bulk_translation', 1);
-  $translate_categories = ptai_get_option('polytranslate_ai_options', 'translate_categories', 1);
-  $translate_tags = ptai_get_option('polytranslate_ai_options', 'translate_tags', 1);
-  $translate_custom_taxonomies = ptai_get_option('polytranslate_ai_options', 'translate_custom_taxonomies', 1);
-  $translate_link_targets = ptai_get_option('polytranslate_ai_options', 'translate_link_targets', 1);
-  $original_publish_date = ptai_get_option('polytranslate_ai_options', 'original_publish_date', 0);
-  $original_publish_author = ptai_get_option('polytranslate_ai_options', 'original_publish_author', 0);
-  $preserve_original_titles = ptai_get_option('polytranslate_ai_options', 'preserve_original_titles', 0);
-  $bulk_translate_polylang_strings = ptai_get_option('polytranslate_ai_options', 'bulk_translate_polylang_strings', 1);
-  $automatic_retranslation = ptai_get_option('polytranslate_ai_options', 'automatic_retranslation_detection', 1);
+  $post_status = ptai_get_option('polytranslate_ai_options', 'post_status');
+  $translate_seo_meta_descriptions = ptai_get_option('polytranslate_ai_options', 'translate_seo_meta_descriptions');
+  $translate_seo_meta_titles = ptai_get_option('polytranslate_ai_options', 'translate_seo_meta_titles');
+  $enable_bulk_translation = ptai_get_option('polytranslate_ai_options', 'enable_bulk_translation');
+  $translate_categories = ptai_get_option('polytranslate_ai_options', 'translate_categories');
+  $translate_tags = ptai_get_option('polytranslate_ai_options', 'translate_tags');
+  $translate_custom_taxonomies = ptai_get_option('polytranslate_ai_options', 'translate_custom_taxonomies');
+  $translate_link_targets = ptai_get_option('polytranslate_ai_options', 'translate_link_targets');
+  $original_publish_date = ptai_get_option('polytranslate_ai_options', 'original_publish_date');
+  $original_publish_author = ptai_get_option('polytranslate_ai_options', 'original_publish_author');
+  $preserve_original_titles = ptai_get_option('polytranslate_ai_options', 'preserve_original_titles');
+  $bulk_translate_polylang_strings = ptai_get_option('polytranslate_ai_options', 'bulk_translate_polylang_strings');
+  $automatic_retranslation = ptai_get_option('polytranslate_ai_options', 'automatic_retranslation_detection');
+  $slugMode = ptai_slug_mode();
   $premium = ptai_fs()->can_use_premium_code__premium_only() ? true : false;
   $upgradeUrl = ptai_fs()->get_upgrade_url();
 ?>
@@ -184,9 +185,49 @@ function polytranslate_ai_translation_settings_page()
               class="dashicons dashicons-info"></span>
             <?php if (!$premium) echo '<a style="text-decoration: none;" href="' . esc_url($upgradeUrl) . '" title="' . esc_attr__('Upgrade to Pro to unlock', 'polytranslate-ai') . '"><span class="dashicons dashicons-lock"></span></a>'; ?>
           </p>
+          <p class="ptai-slug-mode">
+            <?php esc_html_e('Slug Translation', 'polytranslate-ai'); ?>
+            <span style="vertical-align: middle; color: #515962;"
+              title="<?php echo esc_attr(implode("\n", [
+                __('The slug is the post name in its URL.', 'polytranslate-ai'),
+                __('Example: "Our Summer Sale Starts Today" (summer-sale) in French:', 'polytranslate-ai'),
+                __('Use Translated Title: nos-soldes-dete-commencent-aujourdhui', 'polytranslate-ai'),
+                __('Translate Original Slug: soldes-dete', 'polytranslate-ai'),
+                __('Keep Original Slug: summer-sale', 'polytranslate-ai'),
+              ])); ?>" class="dashicons dashicons-info"></span>
+            <span class="ptai-behavior-segments" role="radiogroup" aria-label="<?php echo esc_attr__('Slug Translation', 'polytranslate-ai'); ?>">
+              <?php
+              $slugOptions = [
+                'title' => __('Use Translated Title', 'polytranslate-ai'),
+                'translate' => __('Translate Original Slug', 'polytranslate-ai'),
+                'keep' => __('Keep Original Slug', 'polytranslate-ai'),
+              ];
+              foreach ($slugOptions as $value => $label):
+                $requiresPro = !$premium && $value !== 'title';
+              ?>
+                <label<?php if ($requiresPro): ?> title="<?php echo esc_attr__('Requires Pro', 'polytranslate-ai'); ?>"<?php endif; ?>>
+                  <input type="radio" name="polytranslate_ai_options[slug_mode]" value="<?php echo esc_attr($value); ?>"
+                    <?php checked($slugMode, $value); ?> <?php disabled($requiresPro); ?>>
+                  <span><?php echo esc_html($label); ?></span>
+                </label>
+              <?php endforeach; ?>
+            </span>
+            <?php if (!$premium) echo '<a style="text-decoration: none;" href="' . esc_url($upgradeUrl) . '" title="' . esc_attr__('Upgrade to Pro to unlock', 'polytranslate-ai') . '"><span class="dashicons dashicons-lock"></span></a>'; ?>
+          </p>
         </td>
       </tr>
 
+      <tr>
+        <th scope="row">
+          <label for="ptai-delete-data-on-uninstall"><?php esc_html_e('Delete plugin data on uninstall', 'polytranslate-ai'); ?></label>
+        </th>
+        <td>
+          <input type="checkbox" class="checkbox-toggle-switch" id="ptai-delete-data-on-uninstall"
+            name="polytranslate_ai_options[delete_data_on_uninstall]" value="1"
+            <?php checked(ptai_get_option('polytranslate_ai_options', 'delete_data_on_uninstall'), 1); ?> />
+          <p class="description"><?php esc_html_e('When you delete the plugin, its settings, API keys and Menu Sync settings are deleted too. Your translated content and menus are kept.', 'polytranslate-ai'); ?></p>
+        </td>
+      </tr>
     </table>
     <?php submit_button(); ?>
     <div class="notice notice-warning inline" style="margin: 15px 0 0 0; padding: 12px 15px; max-width:800px">

@@ -30,8 +30,9 @@
       credentials: 'same-origin',
       body: body
     }).then(function (response) {
-      return response.json();
-    }).then(function (json) {
+      return response.text();
+    }).then(function (text) {
+      var json = window.ptaiAjaxJson(text);
       if (!json || !json.success) {
         throw new Error(errorMessage(json));
       }

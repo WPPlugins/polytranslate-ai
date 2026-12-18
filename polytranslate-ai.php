@@ -3,7 +3,9 @@
 /**
  * Plugin Name: PolyTranslate AI for Polylang
  * Description: AI automatic translation for Polylang. Translate posts, pages, WooCommerce, ACF, SEO meta & custom fields using OpenAI, DeepL, Google or OpenRouter.
- * Version: 6.0.1
+ * Version: 7.0.0
+ * Requires at least: 6.5
+ * Requires PHP: 8.0
  * Author: Almhdy
  * Text Domain: polytranslate-ai
  * Domain Path: /languages
@@ -95,19 +97,20 @@ if ( function_exists( 'ptai_fs' ) ) {
         if ( !wp_doing_ajax() ) {
             return $is_ajax_on_front;
         }
-        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only used to detect our own AJAX actions.
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only used to detect our own AJAX actions.
         $ptai_action = ( isset( $_REQUEST['action'] ) && is_string( $_REQUEST['action'] ) ? sanitize_key( wp_unslash( $_REQUEST['action'] ) ) : '' );
         if ( 0 === strpos( $ptai_action, 'ptai_' ) || 0 === strpos( $ptai_action, 'polytranslate_ai_' ) ) {
             return false;
         }
         return $is_ajax_on_front;
     } );
-    define( 'PTAI_PLUGIN_VERSION', '6.0.1' );
+    define( 'PTAI_PLUGIN_VERSION', '7.0.0' );
     define( 'PTAI_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
     define( 'PTAI_INCLUDES_DIR', PTAI_PLUGIN_DIR . 'includes/' );
     define( 'PTAI_ADMIN_DIR', PTAI_PLUGIN_DIR . 'admin/' );
     define( 'PTAI_ASSETS_DIR', PTAI_PLUGIN_DIR . 'assets/' );
     require_once PTAI_INCLUDES_DIR . 'enqueue.php';
+    require_once PTAI_INCLUDES_DIR . 'editor-bridge.php';
     require_once PTAI_ADMIN_DIR . 'settings.php';
     require_once PTAI_ADMIN_DIR . 'api-tab.php';
     require_once PTAI_ADMIN_DIR . 'translation-tab.php';
@@ -143,16 +146,36 @@ if ( function_exists( 'ptai_fs' ) ) {
 
 }
 if ( !function_exists( 'ptai_fs_uninstall_cleanup' ) ) {
-    /**
-     * Cleanup plugin data after uninstall.
-     */
     function ptai_fs_uninstall_cleanup() {
-        global $wpdb;
-        // Outdated fields: post meta.
+        // Free and Pro share data: keep it while another copy is installed, active or not.
+        // Freemius has its own check, but it misses this case (tests/uninstall.sh).
+        wp_clean_plugins_cache( false );
+        foreach ( get_plugins() as $file => $plugin ) {
+            if ( $plugin['TextDomain'] === 'polytranslate-ai' && $file !== plugin_basename( __FILE__ ) ) {
+                return;
+            }
+        }
+        // Delete only when the site opted in.
+        $settings = get_option( 'polytranslate_ai_options', [] );
+        if ( empty( $settings['delete_data_on_uninstall'] ) ) {
+            return;
+        }
         delete_post_meta_by_key( '_ptai_outdated_fields' );
-        // Outdated fields: term meta.
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-        $wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->termmeta} WHERE meta_key = %s", '_ptai_outdated_fields' ) );
+        delete_metadata(
+            'term',
+            0,
+            '_ptai_outdated_fields',
+            '',
+            true
+        );
+        delete_post_meta_by_key( '_ptai_menu_sync_source' );
+        delete_post_meta_by_key( '_ptai_menu_sync_source_menu' );
+        delete_option( 'polytranslate_ai_api_options' );
+        delete_option( 'polytranslate_ai_advanced_options' );
+        delete_option( 'polytranslate_ai_strings' );
+        delete_option( 'ptai_menu_sync' );
+        delete_option( 'ptai_menu_sync_pending' );
+        delete_option( 'polytranslate_ai_options' );
     }
 
     // Register uninstall callback with Freemius.

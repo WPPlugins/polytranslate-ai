@@ -2,9 +2,9 @@
 Contributors: almhdy, freemius
 Tags: polylang, ai translation, automatic translation, translation, translate
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 6.0.1
+Stable tag: 7.0.0
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -12,18 +12,18 @@ AI automatic translation for Polylang. Translate posts, pages, WooCommerce, ACF,
 
 == Description ==
 
-[youtube https://www.youtube.com/watch?v=C7j_cFFcTTo]
+https://youtu.be/x0TKE4xZF44
 
 **With one click, you can automatically translate:**
 
 - Posts and Pages
 - Custom Post Types
-- WooCommerce Products, Categories, Tags, Attributes & Brands
+- WooCommerce Products (including variable product variations), Categories, Tags, Attributes & Brands
 - Categories and Tags
 - Custom Taxonomies
 - AI Custom Fields Translation (ACF, Meta Box, etc.) - Pro
 - SEO meta data (Yoast, Rank Math, SEOPress, AIOSEO) - Pro
-- Elementor pages - Pro
+- Elementor pages, Elementor Pro templates & template references - Pro
 - Gutenberg block content
 - Polylang Strings (bulk AI translation) - Pro
 
@@ -35,11 +35,11 @@ This plugin enhances Polylang by adding professional AI translation capabilities
 
 1. Install and configure Polylang.
 2. Install PolyTranslate AI.
-3. Add your preferred AI provider API key in PolyTranslate AI → Settings.
+3. Choose your translation service in PolyTranslate AI → Settings and add its API key if it needs one.
 4. Open the list of the content you want to translate (Pages, Posts, Products, or a taxonomy).
 5. On the row of the original item, find the column of the language you want to translate into and click the PolyTranslate AI flag icon (the small language flag next to Polylang's "+" icon).
 
-   The flag only appears when that translation does not exist yet. There is no Translate button inside the editor.
+   The flag only appears when that translation does not exist yet. You can also click Polylang's "+" icon: the new translation screen shows an "AI Translate" box with the same button.
 
 6. PolyTranslate AI translates the title, content and excerpt, creates the translation, links it to the original, and saves it with the status chosen in Settings → Translation Settings.
 
@@ -48,19 +48,23 @@ Your translated content is saved as a normal Polylang translation.
 == Key Features ==
 
 - **Per-field Polylang Custom Fields Sync** - Choose which custom fields Polylang syncs.
-- **Multiple AI Services** - OpenAI, DeepL, Google Translate, OpenRouter
+- **Multiple Translation Services** - Google Translate (free, no API key), Google Cloud Translation, DeepL, OpenAI, OpenRouter, Google AI Studio (Gemini)
+- **WooCommerce Variable Products** - Translated variable products get their variations; upsells and cross-sells point to the translated products
+- **Slug Translation** - Use the translated title as the slug (Free); translate or keep the original slug (Pro)
 - **Smart Language Detection** - Automatically detects source language
 - **Update Internal Links in Translations** - Automatically update post links to point to translated versions.
 - **Menu Sync** - Translated menus follow your default language menu automatically (items, order, links and settings).
 - **Preserve Original Publish Date** - Keep the original post date on translations
 - **Preserve Original Author** - Keep the original post author on translations
-- **AI Custom Fields Translation (Pro)** - All field types including repeaters
+- **AI Custom Fields Translation (Pro)** - ACF text, textarea, WYSIWYG and link titles; Meta Box and other custom fields, including fields kept in several rows
 - **Meta Box Fields (Pro)** - Complete Meta Box plugin support
 - **Any Custom Fields (Pro)** - Universal custom field translation
-- **Elementor Page Translation (Pro)** - Full page builder support
+- **Elementor Pages, Pro Templates & Atomic Widgets (Pro)** - Elementor pages, Elementor Pro templates and template references, Elementor v4 atomic widgets and fields from popular Elementor addons
 - **AI Bulk Translation (Pro)** - Translate hundreds of posts at once
 - **Bulk AI Translation of Polylang Strings (Pro)** - Translate all registered strings in bulk
 - **AI SEO Meta Translation (Pro)** - (Yoast, Rank Math, SEOPress, All in One SEO Pack)
+- **One Progress Dialog with Stop** - Long pages are translated in short steps, with progress, results and a Stop button
+- **Automatic Retranslation Detection (Pro)** - Flags translations when the source text changes, so you know which translations need updating
 
 == FREE vs Premium ==
 
@@ -68,7 +72,7 @@ The **Free version** includes:
 
 ✅ Posts & Pages Translation
 ✅ Custom Post Types Translation
-✅ WooCommerce Products Translation
+✅ WooCommerce Products & Variable Products Translation
 ✅ WooCommerce Categories, Tags, Attributes & Brands
 ✅ Categories, Tags & Custom Taxonomies Translation
 ✅ Gutenberg Block Content Translation
@@ -79,7 +83,8 @@ The **Free version** includes:
 ✅ Preserve Original Author
 ✅ Register Polylang Strings
 ✅ Unlimited Translations
-✅ Multiple AI Services (OpenAI, DeepL, Google, OpenRouter)
+✅ Multiple Translation Services (Google Translate free with no API key, Google Cloud Translation, DeepL, OpenAI, OpenRouter, Google AI Studio)
+✅ Slug Translation (translated title)
 ✅ Language Auto-Detection
 
 The **Premium version** includes:
@@ -89,7 +94,8 @@ The **Premium version** includes:
 ✨ Bulk AI Translation of Polylang Strings
 ✨ AI Custom Fields Translation (ACF, Meta Box, etc.)
 ✨ AI SEO Meta Translation
-✨ Elementor Page Translation
+✨ Elementor Pages, Pro Templates & Atomic Widgets Translation
+✨ Slug Translation Options (translate or keep the original slug)
 ✨ Priority Support
 ✨ Automatic Retranslation Detection
 
@@ -99,7 +105,7 @@ The **Premium version** includes:
 
 == External Services ==
 
-PolyTranslate AI connects to third-party translation APIs when you trigger translations. **You control your data and costs** by providing your own API keys:
+PolyTranslate AI connects to third-party translation APIs when you trigger translations. **You control your data and costs**: provide your own API keys where a service needs one (Google Translate free needs no account or key):
 
 1. OpenAI  
    - Links: [Terms](https://openai.com/policies/terms-of-use) | [Privacy](https://openai.com/policies/privacy-policy)
@@ -107,11 +113,14 @@ PolyTranslate AI connects to third-party translation APIs when you trigger trans
 2. DeepL API (Free and Pro)
    - Links: [Terms](https://www.deepl.com/pro-license/) | [Privacy](https://www.deepl.com/privacy/)
 
-3. Google Translate API  
+3. Google Translate (free website translator and Cloud Translation API)  
    - Links: [Terms](https://policies.google.com/terms) | [Privacy](https://policies.google.com/privacy)
 
 4. OpenRouter.ai  
    - Links: [Terms](https://openrouter.ai/terms) | [Privacy](https://openrouter.ai/privacy)
+
+5. Google AI Studio (Gemini API)  
+   - Links: [Terms](https://ai.google.dev/gemini-api/terms) | [Privacy](https://policies.google.com/privacy)
 
 **This is a third-party addon for Polylang - not affiliated with or endorsed by Polylang.**
 
@@ -136,7 +145,7 @@ PolyTranslate AI connects to third-party translation APIs when you trigger trans
 3. **Configure Translation API**
    - Go to **PolyTranslate AI → Settings**  
    - Choose your preferred translation service
-   - Add your API key (OpenAI, DeepL, Google, or OpenRouter)
+   - Add its API key if it needs one (Google Cloud Translation, DeepL, OpenAI, OpenRouter, or Google AI Studio)
    - Save settings
 
 4. **Start Translating**
@@ -156,7 +165,10 @@ PolyTranslate AI connects to third-party translation APIs when you trigger trans
 
 = Why do I need both Polylang and this addon? =
 **Polylang** handles the multilingual structure (language management, URL structure, language switcher, manual translations).
-**PolyTranslate AI** handles automatic content translation (AI-powered translation using OpenAI, DeepL, or Google).
+**PolyTranslate AI** handles automatic content translation (machine and AI translation with Google Translate, DeepL, OpenAI, OpenRouter or Google AI Studio).
+
+= Do I need an API key? =
+No. Google Translate (free) needs no account or API key and is the default on new sites. It runs in your browser, so keep the page open until the translation finishes. It is a basic machine translation engine: it does not use your site context or a custom prompt, Polylang strings bulk translation is not available with it, and it is not the best choice for quality. For higher quality and all features, choose DeepL, Google Cloud Translation, OpenAI, OpenRouter or Google AI Studio and add that service's API key.
 
 = Is this an official Polylang product? =
 No. This is an independent third-party addon created to work with Polylang. We are not affiliated with or endorsed by the Polylang team. We simply integrate with their excellent language management system.
@@ -168,7 +180,10 @@ Yes! This addon works with both the free Polylang and Polylang Pro. It extends e
 The core plugin is free with powerful translation features. Premium features (ACF fields, bulk translation, advanced SEO support) require a license, but you'll still save thousands compared to traditional translation methods.
 
 = Can I translate Advanced Custom Fields? =
-Yes! The premium version fully supports ACF fields including text, textarea, WYSIWYG, repeater fields, and more. Also supports Meta Box and other custom field plugins.
+Yes, in the premium version. Set a field to Translate in Advanced Settings. Text, textarea and WYSIWYG fields and the title of a link field are translated. Other ACF types (numbers, images, choices, dates) keep the original value. Meta Box and other custom field plugins work the same way.
+
+= Can I translate Polylang strings? =
+Yes, in the Premium version. Enable Bulk AI Translation of Polylang Strings in Translation Settings, then go to Languages → Translations, use the AI Bulk Translate toolbar and click Fill Empty Translations (or Overwrite existing). Every engine works except Google Translate (free). The fill keeps HTML, skips format, tag and placeholder-only strings, and continues with the other languages if one language fails.
 
 = Is there a restriction on how many languages I can translate? =
 No. You can translate to as many languages as you want. Polylang handles the language management, and this addon translates content between those languages.
@@ -177,13 +192,13 @@ No. You can translate to as many languages as you want. Polylang handles the lan
 All translations will still be there. This plugin only adds automatic translation capabilities. Once content is translated and saved, it becomes part of your WordPress database just like any other content.
 
 = Where do I start a translation? =
-Go to Pages, Posts, or Products. Make sure the original item has a language assigned in Polylang and the language columns are visible in Screen Options. On the row of the original item, click the PolyTranslate AI flag in the column of the language you want to create. The flag only appears when that translation does not exist yet. There is no Translate button inside the editor. If you already created an empty translation manually, remove it first so the flag reappears.
+Go to Pages, Posts, or Products. Make sure the original item has a language assigned in Polylang and the language columns are visible in Screen Options. On the row of the original item, click the PolyTranslate AI flag in the column of the language you want to create. The flag only appears when that translation does not exist yet. You can also click Polylang's "+" icon in that column: the new translation screen shows an "AI Translate" box with the same button. If you already created an empty translation manually, remove it first so the flag and the box reappear.
 
 = Does this plugin support the classic editor? =
-Yes. Translation is not tied to the editor: PolyTranslate AI translates the saved title, content and excerpt, so Gutenberg and the Classic Editor both work. Translation is started from the content list, not from a button inside the editor.
+Yes. Translation is not tied to the editor: PolyTranslate AI translates the saved title, content and excerpt, so Gutenberg and the Classic Editor both work. Translation is started from the content list or from the AI Translate box on Polylang's new translation screen.
 
 = Is my content secure? =
-Absolutely. Your content goes directly from your site to your chosen AI service using your API keys. We never see, store, or have access to your content or API keys.
+Your content goes only to the translation service you choose, and only when you start a translation. With an API key, it goes from your site to that service. With Google Translate (free), it goes from your browser to Google. We never see, store, or have access to your content or API keys.
 
 = Can I translate WooCommerce stores? =
 Yes! Both free and premium versions support WooCommerce products. The free version also includes categories, tags, attributes, and brands. Premium adds advanced WooCommerce SEO meta translation.
@@ -196,7 +211,7 @@ Go to **PolyTranslate AI → Settings → Menu Sync** and turn on the menu locat
 
 Two things worth knowing:
 * Page, archive and taxonomy items show the translated title from WordPress. Custom links keep the label from the reference menu. Once you edit a label in a translated menu, your text is kept and is not overwritten on later syncs.
-* Items without a translation, or whose translation is still a draft, are skipped and listed on the same screen as "waiting for translation" or "waiting for their translation to be published". After the translation is published, save the menu again (or click Sync now on the same screen) and the item appears.
+* Items without a translation, or whose translation is still a draft, are skipped and counted on the same screen as "waiting for translation" or "waiting for their translation to be published". After the translation is published, save the menu again (or click Sync now on the same screen) and the item appears.
 
 == Screenshots ==
 
@@ -206,6 +221,38 @@ Two things worth knowing:
 4. AI Bulk Translation.
 
 == Changelog ==
+
+= 7.0.0 =
+* **NEW**: Google Translate (free, no API key) engine. It runs Google's website translator in your browser and is the default on new sites. Bulk translation of Polylang strings needs another engine.
+* **NEW**: Google AI Studio (Gemini API) engine.
+* **NEW**: "AI Translate" box on Polylang's new translation screen, so a translation can start from the "+" icon too.
+* **NEW**: One progress dialog for every translation, with steps, results and a Stop button that really stops the work.
+* **NEW**: Long pages are translated in short steps, so host time limits no longer cut them off.
+* **NEW**: Slug Translation setting: use the translated title (Free), translate the original slug or keep it (Pro). A slug already taken gets the language code at the end.
+* **NEW**: Translated WooCommerce variable products get their variations, and linked products (upsells, cross-sells) point to the translations.
+* **NEW**: Elementor Pro templates, Theme Builder references and Elementor v4 atomic widgets are translated (Pro).
+* **NEW**: More Elementor addon fields: Premium Addons, ElementsKit, Exclusive Addons, Master Addons, UAEL, Happy Addons, Elementor Pro forms, multi-step buttons and Loop Grid pagination (Pro).
+* **NEW**: ACF fields set to Translate are translated by field type: text, textarea, WYSIWYG and link titles; other types keep the source value (Pro).
+* **NEW**: Custom fields kept in several rows (Meta Box clones, WordPress custom fields) are translated row by row and keep their order (Pro).
+* **NEW**: All in One SEO post texts are saved into AIOSEO's own table; Yoast, SEOPress and AIOSEO social titles and descriptions can be set to Translate in Advanced Settings (Pro).
+* **NEW**: Option to delete the plugin's data on uninstall (off by default).
+* **IMPROVED**: Menu Sync no longer deletes a translated menu item (and your edits to it) when its translation is unpublished: the item is hidden until the translation is published again. It also syncs on the first save and never creates duplicate items.
+* **IMPROVED**: A translation stops as soon as any part fails, instead of saving a half-translated page, and the error shows the service's own reason and HTTP code.
+* **IMPROVED**: Titles, excerpts, SEO texts and fields are sent with their context for more accurate AI translation.
+* **IMPROVED**: Block editor content stays valid after translation; block attributes and their copies are translated once and the same way.
+* **IMPROVED**: Placeholders, shortcodes, code samples, form fields and HTML attributes are kept intact on Google and DeepL.
+* **IMPROVED**: New translations keep visibility, password, parent and menu order, get every taxonomy, and default to Draft.
+* **IMPROVED**: Internal links point only to published translations.
+* **IMPROVED**: Polylang strings bulk fill keeps HTML, goes on after a failing language and skips format, tag and placeholder strings (Pro).
+* **IMPROVED**: The translate flag is shown only to users allowed to publish that content.
+* **IMPROVED**: "Update all translations" is shown under the title when the language column is hidden (Pro).
+* **IMPROVED**: The Advanced Settings tab loads faster on large sites.
+* **FIXED**: Elementor translations are flagged as outdated only when text changes, and only the translated page's Elementor cache is reset.
+* **FIXED**: Backslashes are kept in translated titles, excerpts, terms, SEO values and saved settings.
+* **FIXED**: Canonical URLs are no longer copied to new translations.
+* **FIXED**: Yoast term SEO data is rebuilt after the term is translated.
+* **FIXED**: The translation language comes from Polylang's language code, not the slug.
+* **FIXED**: Pages with no translatable text can be translated.
 
 = 6.0.1 =
 * **FIXED**: Term name and description changes are now detected when Polylang saves the translation group.

@@ -8,7 +8,7 @@ add_action('admin_print_footer_scripts', 'ptai_print_translation_filter_scripts'
 function ptai_is_outdated_filter_enabled()
 {
   return ptai_fs()->can_use_premium_code__premium_only()
-    && ptai_get_option('polytranslate_ai_options', 'automatic_retranslation_detection', 1);
+    && ptai_get_option('polytranslate_ai_options', 'automatic_retranslation_detection');
 }
 
 function ptai_get_filter_languages()

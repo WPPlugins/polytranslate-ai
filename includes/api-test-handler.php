@@ -32,7 +32,7 @@ class PTAI_Test_Api_Connection
 
     switch ($provider) {
       case 'OpenRouter':
-        $response = wp_remote_get('https://openrouter.ai/api/v1/models', [
+        $response = wp_remote_get('https://openrouter.ai/api/v1/key', [
           'headers' => [
             'Authorization' => 'Bearer ' . $api_key,
           ],
@@ -42,6 +42,15 @@ class PTAI_Test_Api_Connection
 
       case 'OpenAI':
         $response = wp_remote_get('https://api.openai.com/v1/models', [
+          'headers' => [
+            'Authorization' => 'Bearer ' . $api_key,
+          ],
+          'timeout' => 15,
+        ]);
+        break;
+
+      case 'AIStudio':
+        $response = wp_remote_get('https://generativelanguage.googleapis.com/v1beta/openai/models', [
           'headers' => [
             'Authorization' => 'Bearer ' . $api_key,
           ],

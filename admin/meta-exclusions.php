@@ -15,6 +15,11 @@ function ptai_get_meta_exclusions()
 
   if (null === $exclusions) {
     $exclusions = [
+      // Post types left out of the Advanced table; their fields keep the default.
+      'hidden_post_types' => [
+        'elementor_library',
+      ],
+
       // WordPress, SEO, builder and multilingual internals.
       'hidden_prefixes' => [
         '_wp_',
@@ -46,6 +51,9 @@ function ptai_get_meta_exclusions()
         'rank_math_title',
         'rank_math_contentai_score',
         'rank_math_seo_score',
+        'rank_math_canonical_url',
+        'rank_math_internal_links_processed',
+        'rank_math_robots',
         '_aioseo_description',
         '_seopress_titles_desc',
         '_genesis_description',
@@ -67,6 +75,37 @@ function ptai_get_meta_exclusions()
         '_aioseo_keywords',
         '_seopress_analysis_target_kw',
         'rank_math_focus_keyword',
+        // SEO social texts (B11): offered so a user can set them to Translate.
+        '_yoast_wpseo_opengraph-title',
+        '_yoast_wpseo_opengraph-description',
+        '_yoast_wpseo_twitter-title',
+        '_yoast_wpseo_twitter-description',
+        '_yoast_wpseo_bctitle',
+        '_seopress_social_fb_title',
+        '_seopress_social_fb_desc',
+        '_seopress_social_twitter_title',
+        '_seopress_social_twitter_desc',
+        // AIOSEO social texts and keyphrases (B12); its title and description stay with our SEO options.
+        '_aioseo_og_title',
+        '_aioseo_og_description',
+        '_aioseo_twitter_title',
+        '_aioseo_twitter_description',
+        '_aioseo_focus_keyword',
+        '_aioseo_additional_keywords',
+      ],
+
+      // WooCommerce's own product data is left to WooCommerce and Polylang for WooCommerce:
+      // WooCommerce's internal list, plus these keys.
+      'wc_product_hidden_keys' => [
+        '_children', // Grouped products keep their linked products here.
+      ],
+
+      // Product text from WooCommerce's list that stays in the Advanced table,
+      // so it can be translated (Polylang for WooCommerce treats it as text).
+      'wc_product_visible_keys' => [
+        '_purchase_note',
+        '_button_text',
+        '_product_url',
       ],
 
       // Hard blocks applied while copying meta values.
@@ -99,6 +138,12 @@ function ptai_get_meta_exclusions()
         'rank_math_seo_score',
         'rank_math_contentai_score',
         'rank_math_internal_links_processed',
+        'rank_math_robots',
+        // Canonical URLs point at the source page; a translation must use its own.
+        '_yoast_wpseo_canonical',
+        'rank_math_canonical_url',
+        '_seopress_robots_canonical',
+        '_genesis_canonical_uri',
       ],
     ];
   }
@@ -156,4 +201,29 @@ function ptai_should_skip_meta_key($meta_key)
   }
 
   return false;
+}
+
+/**
+ * WooCommerce's own product data keys (prices, stock, SKU, ...), left to WooCommerce.
+ * Edit the lists in ptai_get_meta_exclusions() to add or keep back a key.
+ */
+function ptai_get_wc_product_data_keys()
+{
+  static $keys = null;
+
+  // Not cached before WooCommerce has loaded.
+  if (null === $keys && class_exists('WC_Data_Store')) {
+    try {
+      $keys = WC_Data_Store::load('product')->get_internal_meta_keys();
+    } catch (Exception $e) {
+      $keys = [];
+    }
+    $exclusions = ptai_get_meta_exclusions();
+    $keys = array_values(array_diff(
+      array_merge($keys, $exclusions['wc_product_hidden_keys']),
+      $exclusions['wc_product_visible_keys']
+    ));
+  }
+
+  return $keys ?? [];
 }

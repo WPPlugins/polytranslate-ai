@@ -27,11 +27,11 @@ class PTAI_Row_Translations
 
     public function __construct()
     {
-        $this->translate_categories        = ptai_get_option('polytranslate_ai_options', 'translate_categories', 1);
-        $this->translate_tags              = ptai_get_option('polytranslate_ai_options', 'translate_tags', 1);
-        $this->translate_custom_taxonomies = ptai_get_option('polytranslate_ai_options', 'translate_custom_taxonomies', 1);
-        $this->show_meta_fields            = ptai_get_option('polytranslate_ai_advanced_options', 'show_meta_fields', 0);
-        $this->automatic_retranslation = ptai_get_option('polytranslate_ai_options', 'automatic_retranslation_detection', 1);
+        $this->translate_categories        = ptai_get_option('polytranslate_ai_options', 'translate_categories');
+        $this->translate_tags              = ptai_get_option('polytranslate_ai_options', 'translate_tags');
+        $this->translate_custom_taxonomies = ptai_get_option('polytranslate_ai_options', 'translate_custom_taxonomies');
+        $this->show_meta_fields            = ptai_get_option('polytranslate_ai_advanced_options', 'show_meta_fields');
+        $this->automatic_retranslation = ptai_get_option('polytranslate_ai_options', 'automatic_retranslation_detection');
         $this->premium = ptai_fs()->can_use_premium_code__premium_only() ? true : false;
 
         add_action('admin_init', [$this, 'register_column_hooks']);
@@ -46,16 +46,56 @@ class PTAI_Row_Translations
     public function register_column_hooks()
     {
         if (function_exists('pll_get_post')) {
+            add_action('add_meta_boxes', [$this, 'register_post_meta_box'], 20);
             foreach (get_post_types(['public' => true]) as $post_type) {
                 add_action("manage_{$post_type}_posts_custom_column", [$this, 'render_post_column'], 11, 2);
+            }
+            if ($this->premium && $this->automatic_retranslation) {
+                add_filter('post_row_actions', [$this, 'add_update_all_row_action'], 10, 2);
+                add_filter('page_row_actions', [$this, 'add_update_all_row_action'], 10, 2);
             }
         }
 
         if (function_exists('pll_get_term')) {
             foreach ($this->get_enabled_taxonomies() as $taxonomy) {
                 add_filter("manage_{$taxonomy}_custom_column", [$this, 'render_term_column'], 11, 3);
+                if ($this->premium && $this->automatic_retranslation) {
+                    add_filter("{$taxonomy}_row_actions", [$this, 'add_update_all_row_action'], 10, 2);
+                }
             }
         }
+    }
+
+    // Polylang's "+" link opens post-new.php with the source post, the new language and this nonce.
+    public function register_post_meta_box($post_type)
+    {
+        if (($GLOBALS['pagenow'] ?? '') !== 'post-new.php' || !pll_is_translated_post_type($post_type)
+            || !wp_verify_nonce(sanitize_key($_GET['_wpnonce'] ?? ''), 'new-post-translation')) {
+            return;
+        }
+
+        // Empty for an unknown post or language, a user who cannot translate, or a translation that exists.
+        $button = $this->get_post_flag_html(absint($_GET['from_post'] ?? 0), sanitize_key($_GET['new_lang'] ?? ''), pll_default_language(), true);
+        if ($button !== '') {
+            add_meta_box('ptai-editor-sidebar-box', __('AI Translate', 'polytranslate-ai'), static function () use ($button) {
+                // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by get_create_link().
+                echo $button;
+            }, $post_type, 'side', 'high');
+            add_filter("get_user_option_meta-box-order_{$post_type}", [$this, 'place_box_after_polylang']);
+        }
+    }
+
+    // A box order the user saved is shown before the boxes it does not list: keep ours right under Polylang's.
+    // With no saved order, the 'high' priority already puts it there.
+    public function place_box_after_polylang($order)
+    {
+        if (is_array($order)) {
+            foreach ($order as $context => $ids) {
+                $ids = array_diff(explode(',', $ids), ['ptai-editor-sidebar-box']);
+                $order[$context] = implode(',', array_map(fn($id) => $id === 'ml_box' ? 'ml_box,ptai-editor-sidebar-box' : $id, $ids));
+            }
+        }
+        return $order;
     }
 
     public function register_meta_field_hooks()
@@ -76,12 +116,31 @@ class PTAI_Row_Translations
         return $out . $this->get_translation_flag_html($column, $term_id, 'term');
     }
 
+    /** F14: Offer "update all" under the title when the row's language column is hidden. */
+    public function add_update_all_row_action($actions, $object)
+    {
+        $is_post = $object instanceof WP_Post;
+        $lang    = $is_post ? pll_get_post_language($object->ID) : pll_get_term_language($object->term_id);
+        $screen  = get_current_screen(); // null when Quick Edit redraws the row over AJAX
+        if (!$screen || $lang !== pll_default_language() || !in_array('language_' . $lang, get_hidden_columns($screen), true)) {
+            return $actions;
+        }
+
+        $link = $is_post
+            ? $this->get_retranslate_all_link($object->ID, $lang, true)
+            : $this->get_term_retranslate_all_link($object->term_id, $lang, $object->taxonomy, true);
+        if ($link !== '') {
+            $actions['ptai_update_all'] = $link;
+        }
+        return $actions;
+    }
+
     /**
      * Shared dispatcher for both post and term language columns.
      */
     private function get_translation_flag_html($column, $object_id, $type)
     {
-        if (strpos($column, 'language_') !== 0 || !current_user_can('edit_posts')) {
+        if (strpos($column, 'language_') !== 0) {
             return '';
         }
 
@@ -93,7 +152,7 @@ class PTAI_Row_Translations
             : $this->get_term_flag_html($object_id, $target_slug, $default_lang);
     }
 
-    private function get_post_flag_html($post_id, $target_slug, $default_lang)
+    private function get_post_flag_html($post_id, $target_slug, $default_lang, $button = false)
     {
         if (!function_exists('pll_get_post_language') || !function_exists('pll_get_post')) {
             return '';
@@ -125,7 +184,8 @@ class PTAI_Row_Translations
 
         if ($translated_id) {
             if (!$this->automatic_retranslation || !$this->premium) return '';
-            if ($source_lang === $default_lang && PTAI_Outdated_Handler::is_outdated($translated_id)) {
+            // Only users the handler accepts see the icons (E2).
+            if ($source_lang === $default_lang && PTAI_Outdated_Handler::is_outdated($translated_id) && ptai_user_can_translate('post', $default_id, $translated_id)) {
                 $lang = $this->get_language($target_slug);
                 return $lang ? $this->get_retranslate_link($default_id, $target_slug, $translated_id, $default_lang, $lang['name']) : '';
             }
@@ -133,7 +193,12 @@ class PTAI_Row_Translations
         }
 
         $lang = $this->get_language($target_slug);
-        return $lang ? $this->get_create_link('post_type=' . get_post_type($default_id) . '&id=' . $default_id, $source_slug, $lang) : '';
+        if (!$lang || !ptai_user_can_translate('post', $default_id)) return '';
+        // Free cannot translate Elementor data: a lock to the upgrade page instead of the flag (B4).
+        if (!$this->premium && get_post_meta($default_id, '_elementor_edit_mode', true) === 'builder') {
+            return '<a style="text-decoration: none;" href="' . esc_url(ptai_fs()->get_upgrade_url()) . '" title="' . esc_attr__('Elementor translation is a Pro feature.', 'polytranslate-ai') . '"><span class="dashicons dashicons-lock"></span></a>';
+        }
+        return $this->get_create_link('post_type=' . get_post_type($default_id) . '&id=' . $default_id, $source_slug, $lang, $button, $button ? get_the_title($default_id) : '');
     }
 
     private function get_term_flag_html($term_id, $target_slug, $default_lang)
@@ -173,7 +238,7 @@ class PTAI_Row_Translations
 
         if ($translated_id) {
             if (!$this->automatic_retranslation || !$this->premium) return '';
-            if ($source_lang === $default_lang && PTAI_Outdated_Handler::is_outdated($translated_id, 'term')) {
+            if ($source_lang === $default_lang && PTAI_Outdated_Handler::is_outdated($translated_id, 'term') && ptai_user_can_translate('term', $default_id, $translated_id)) {
                 $lang = $this->get_language($target_slug);
                 return $lang ? $this->get_term_retranslate_link($default_id, $target_slug, $translated_id, $default_lang, $lang['name'], $term->taxonomy) : '';
             }
@@ -181,11 +246,11 @@ class PTAI_Row_Translations
         }
 
         $lang = $this->get_language($target_slug);
-        return $lang ? $this->get_create_link("post_type={$term->taxonomy}&term_id={$default_id}", $source_slug, $lang) : '';
+        return $lang && ptai_user_can_translate('term', $default_id) ? $this->get_create_link("post_type={$term->taxonomy}&term_id={$default_id}", $source_slug, $lang) : '';
     }
 
     /** Create a missing translation — goes through the original create endpoint. */
-    private function get_create_link($item, $source_lang, $lang)
+    private function get_create_link($item, $source_lang, $lang, $button = false, $source_title = '')
     {
         $url = admin_url('admin-ajax.php?action=polytranslate_ai_translate_content&' . $item
             . '&source=' . rawurlencode($source_lang)
@@ -195,7 +260,11 @@ class PTAI_Row_Translations
         // translators: %s: Language name.
         $title = sprintf(__('Translate to %s', 'polytranslate-ai'), $lang['name']);
 
-        return '<a title="' . esc_attr($title) . '" href="' . esc_url($url) . '" class="ptai-ai-translate-link" id="ptai-ai-action-link">' . $lang['flag'] . '</a>';
+        if ($button) {
+            return '<a title="' . esc_attr($title) . '" href="' . esc_url($url) . '" data-ptai-lang="' . esc_attr($lang['name']) . '" data-ptai-from="' . esc_attr($this->get_language($source_lang)['name'] ?? $source_lang) . '" data-ptai-title="' . esc_attr($source_title) . '" class="ptai-ai-translate-link button button-primary ptai-editor-sidebar-button"><span class="ptai-editor-sidebar-flag">' . $lang['flag'] . '</span> ' . esc_html($title) . '</a>';
+        }
+
+        return '<a title="' . esc_attr($title) . '" href="' . esc_url($url) . '" data-ptai-lang="' . esc_attr($lang['name']) . '" data-ptai-from="' . esc_attr($this->get_language($source_lang)['name'] ?? $source_lang) . '" class="ptai-ai-translate-link" id="ptai-ai-action-link">' . $lang['flag'] . '</a>';
     }
 
     /** Refresh one stale translation — goes through the dedicated retranslate endpoint. */
@@ -213,11 +282,11 @@ class PTAI_Row_Translations
         // translators: %s: Language name.
         $title = sprintf(__('Update %s', 'polytranslate-ai'), $lang_name);
 
-        return '<a title="' . esc_attr($title) . '" href="' . esc_url($url) . '" class="ptai-ai-retranslate-link" id="ptai-ai-action-link" outdated-fields="' . esc_attr(implode(',', $outdated_fields)) . '"><span class="dashicons dashicons-update"></span></a>';
+        return '<a title="' . esc_attr($title) . '" href="' . esc_url($url) . '" data-ptai-lang="' . esc_attr($lang_name) . '" data-ptai-from="' . esc_attr($this->get_language($source_lang)['name'] ?? $source_lang) . '" class="ptai-ai-retranslate-link" id="ptai-ai-action-link" outdated-fields="' . esc_attr(implode(',', $outdated_fields)) . '"><span class="dashicons dashicons-update"></span></a>';
     }
 
     /** Refresh every stale translation of this post in one click. */
-    private function get_retranslate_all_link($source_id, $source_lang)
+    private function get_retranslate_all_link($source_id, $source_lang, $text = false)
     {
         if (!function_exists('pll_get_post_translations')) return '';
         
@@ -228,7 +297,7 @@ class PTAI_Row_Translations
             if ($slug === $source_lang || (int) $translated_id === (int) $source_id) {
                 continue;
             }
-            if (PTAI_Outdated_Handler::is_outdated((int) $translated_id)) {
+            if (PTAI_Outdated_Handler::is_outdated((int) $translated_id) && ptai_user_can_translate('post', $source_id, (int) $translated_id)) {
                 $any_outdated = true;
                 break;
             }
@@ -241,6 +310,10 @@ class PTAI_Row_Translations
             . '&type=post'
             . '&id=' . $source_id
             . '&_wpnonce=' . wp_create_nonce('polytranslate-ai-nonce'));
+
+        if ($text) {
+            return '<a href="' . esc_url($url) . '" class="ptai-ai-retranslate-all-link">' . esc_html__('Update all translations', 'polytranslate-ai') . '</a>';
+        }
 
         return '<a title="' . esc_attr__('Update all translations', 'polytranslate-ai') . '" href="' . esc_url($url) . '" class="ptai-ai-retranslate-all-link" id="ptai-ai-action-link"><span class="dashicons dashicons-controls-repeat"></span></a>';
     }
@@ -261,11 +334,11 @@ class PTAI_Row_Translations
         // translators: %s: Language name.
         $title = sprintf(__('Update %s', 'polytranslate-ai'), $lang_name);
 
-        return '<a title="' . esc_attr($title) . '" href="' . esc_url($url) . '" class="ptai-ai-retranslate-link" id="ptai-ai-action-link" outdated-fields="' . esc_attr(implode(',', $outdated_fields)) . '"><span class="dashicons dashicons-update"></span></a>';
+        return '<a title="' . esc_attr($title) . '" href="' . esc_url($url) . '" data-ptai-lang="' . esc_attr($lang_name) . '" data-ptai-from="' . esc_attr($this->get_language($source_lang)['name'] ?? $source_lang) . '" class="ptai-ai-retranslate-link" id="ptai-ai-action-link" outdated-fields="' . esc_attr(implode(',', $outdated_fields)) . '"><span class="dashicons dashicons-update"></span></a>';
     }
 
     /** Refresh every stale term translation in one click. */
-    private function get_term_retranslate_all_link($source_id, $source_lang, $taxonomy)
+    private function get_term_retranslate_all_link($source_id, $source_lang, $taxonomy, $text = false)
     {
         if (!function_exists('pll_get_term_translations')) return '';
         
@@ -275,7 +348,7 @@ class PTAI_Row_Translations
             if ($slug === $source_lang || (int) $translated_id === (int) $source_id) {
                 continue;
             }
-            if (PTAI_Outdated_Handler::is_outdated((int) $translated_id, 'term')) {
+            if (PTAI_Outdated_Handler::is_outdated((int) $translated_id, 'term') && ptai_user_can_translate('term', $source_id, (int) $translated_id)) {
                 $any_outdated = true;
                 break;
             }
@@ -289,6 +362,10 @@ class PTAI_Row_Translations
             . '&id=' . $source_id
             . '&taxonomy=' . rawurlencode($taxonomy)
             . '&_wpnonce=' . wp_create_nonce('polytranslate-ai-nonce'));
+
+        if ($text) {
+            return '<a href="' . esc_url($url) . '" class="ptai-ai-retranslate-all-link">' . esc_html__('Update all translations', 'polytranslate-ai') . '</a>';
+        }
 
         return '<a title="' . esc_attr__('Update all translations', 'polytranslate-ai') . '" href="' . esc_url($url) . '" class="ptai-ai-retranslate-all-link" id="ptai-ai-action-link"><span class="dashicons dashicons-controls-repeat"></span></a>';
     }

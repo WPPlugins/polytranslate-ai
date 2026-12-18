@@ -6,39 +6,199 @@
 [x-cloak] {
   display: none !important;
 }
-.polytranslate-ai-loader-overlay-container {
-  display: none;
+.ptai-inline-error.notice {
+  margin: 6px 0 0;
+  inline-size: fit-content;
+  white-space: pre-line;
+  .tablenav > & { clear: both; }
+  #ptai-toolbar > & { flex-basis: 100%; }
+}
+.tablenav:has(> .ptai-inline-error) { height: auto; }
+#ptai-run {
+  --accent: #2271b1;
+  --success: #00a32a;
+  --error: #d63638;
+  --muted: #646970;
+  --border: #dcdcde;
   position: fixed;
-  top: 0;
-  left: 0;
-  background: rgb(17 24 39 / 0.5);
-  width: 100%;
-  height: 100vh;
-  z-index: 10000;
-}
-.polytranslate-ai-loader-overlay-container .polytranslate-ai-loader-box {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  min-width: 220px;
-  padding: 28px 36px;
-  background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 10px 30px rgb(0 0 0 / 0.25);
-}
-.polytranslate-ai-loader-text {
+  inset-block: 0;
+  inset-inline: 0;
+  z-index: 100100;
+  display: grid;
+  place-items: center;
+  background: rgb(29 35 39 / 52%);
   color: #1d2327;
-  font-size: 14px;
-  font-weight: 600;
+  font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-align: start;
+
+  &[hidden] { display: none; }
+  & .ptai-panel {
+    display: flex;
+    flex-direction: column;
+    inline-size: min(720px, 92vw);
+    max-block-size: 85vh;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 12px 48px rgb(0 0 0 / 20%);
+  }
+  & header, & footer, & .ptai-progress-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  & header, & footer, & .ptai-progress { padding: 16px 20px; }
+  & header {
+    border-block-end: 1px solid var(--border);
+    & h2 { margin: 0; font-size: 17px; line-height: 1.4; overflow-wrap: anywhere; }
+  }
+  & .ptai-dismiss {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 32px;
+    block-size: 32px;
+    border: 0;
+    border-radius: 3px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    &:hover { background: #f0f0f1; color: #1d2327; }
+    &:focus-visible { outline: 2px solid var(--accent); }
+  }
+  & .ptai-progress-line { flex-wrap: wrap; gap: 2px 12px; }
+  & .ptai-clock, & .ptai-seconds { font-variant-numeric: tabular-nums; color: var(--muted); }
+  & progress {
+    appearance: none;
+    display: block;
+    inline-size: 100%;
+    block-size: 4px;
+    margin-block-start: 10px;
+    overflow: hidden;
+    border: 0;
+    border-radius: 2px;
+    background: #f0f0f1;
+    &::-webkit-progress-bar { background: #f0f0f1; }
+    &::-webkit-progress-value { background: var(--accent); }
+    &::-moz-progress-bar { background: var(--accent); }
+  }
+  & .ptai-scroll { overflow: auto; overscroll-behavior: contain; }
+  & table { inline-size: 100%; border-spacing: 0; table-layout: fixed; }
+  & th, & td {
+    box-sizing: border-box;
+    padding-block: 10px;
+    padding-inline: 8px;
+    text-align: start;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+    &:first-child { padding-inline-start: 20px; }
+    &:last-child { padding-inline-end: 20px; }
+  }
+  & th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    background: #f6f7f7;
+    color: #50575e;
+    font-size: 12px;
+    &:nth-child(1) { inline-size: 44%; }
+    &:nth-child(2) { inline-size: 22%; }
+    &:nth-child(3) { inline-size: 10%; }
+  }
+  & td { border-block-start: 1px solid var(--border); }
+  & small, & .ptai-translation { color: var(--muted); }
+  & small { display: block; font-size: 12px; }
+  & .ptai-translation:not(:empty) { margin-block-start: 3px; }
+  & .ptai-translation a { font-weight: 600; }
+  & a { color: var(--accent); }
+  & .ptai-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 12px;
+    background: #f0f0f1;
+    color: #50575e;
+    font-size: 12px;
+    font-weight: 600;
+    &[data-state="running"] {
+      background: #eaf4fb;
+      color: var(--accent);
+      & .dashicons { animation: ptai-run-spin 1.2s linear infinite; }
+    }
+    &[data-state="completed"] { background: #edfaef; color: #006b1b; & .dashicons { color: var(--success); } }
+    &[data-state="error"] { background: #fcf0f1; color: #a4262c; & .dashicons { color: var(--error); } }
+  }
+  & .ptai-badge .dashicons, & .ptai-review .dashicons {
+    inline-size: 15px;
+    block-size: 15px;
+    font-size: 15px;
+  }
+  & .ptai-review {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    & button { display: inline-flex; align-items: center; gap: 4px; }
+  }
+  & .ptai-error-line td { padding-block: 0 10px; border: 0; color: #b32d2e; font-size: 12px; }
+  & footer { border-block-start: 1px solid var(--border); }
+  & .ptai-note { color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) {
+    & .ptai-badge[data-state="running"] .dashicons { animation: none; }
+  }
+  @media (max-width: 599px) {
+    & thead { position: absolute; clip-path: inset(50%); inline-size: 1px; block-size: 1px; overflow: hidden; }
+    & table, & tbody { display: block; }
+    & tbody tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, .5fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 6px;
+      padding-block: 10px;
+      padding-inline: 16px;
+      border-block-start: 1px solid var(--border);
+    }
+    & tbody td { padding: 0; border: 0; &:first-child { grid-column: 1 / -1; padding: 0; } &:last-child { padding: 0; } }
+    & .ptai-error-line { padding-block-start: 0; border: 0; }
+  }
+  &.is-compact {
+    & .ptai-panel { inline-size: min(440px, 92vw); }
+    & .ptai-scroll, & .ptai-progress-line, & .ptai-translation:empty,
+    & .ptai-note:empty, & .ptai-compact-review:empty, & progress:not(:indeterminate) { display: none; }
+    & .ptai-progress { overflow: auto; overscroll-behavior: contain; }
+    & .ptai-compact-item {
+      display: grid;
+      gap: 8px;
+      overflow-wrap: anywhere;
+    }
+    & .ptai-compact-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    & .ptai-error-line { color: #b32d2e; font-size: 12px; }
+    & .ptai-action { margin-inline-start: auto; }
+    & progress:indeterminate {
+      background: linear-gradient(var(--accent), var(--accent)) left center / 30% 100% no-repeat #f0f0f1;
+      animation: ptai-run-stripe 1.4s linear infinite;
+      &:dir(rtl) { background-position: right center; animation-direction: reverse; }
+      &::-webkit-progress-bar { background: transparent; }
+      &::-moz-progress-bar { background: transparent; }
+      @media (prefers-reduced-motion: reduce) {
+        & { animation: none; }
+      }
+    }
+  }
 }
-.polytranslate-ai-loader-timer {
-  color: #646970;
-  font-size: 12px;
+@keyframes ptai-run-spin { to { transform: rotate(1turn); } }
+@keyframes ptai-run-stripe {
+  from { background-position: -45% center; }
+  to { background-position: 145% center; }
 }
 
 form.polytranslate-ai-settings-form .description {
@@ -187,6 +347,21 @@ button.ptai-test-connections {
     line-height: 1 !important;
   }
 }
+/* Google Translate (free): its frame stays inside the window (Google translates only what is in it), invisible and inert. */
+.ptai-google-free-frame {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 1000px;
+  height: 600px;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.01);
+  transform-origin: 0 0;
+}
+.ptai-google-free-notes { margin: 0 0 10px; padding-inline-start: 18px; list-style: disc; }
 .ptai-test-key-result {
   margin-left: 8px;
 }
@@ -238,6 +413,19 @@ a.pll_column_flag {
   }
   &.ptai-ai-translate-link{
     margin:5px 0 0 3px;
+  }
+}
+/* Editor box (F1): Polylang's flag fills its parent, so the span sets its size. */
+#ptai-editor-sidebar-box .ptai-editor-sidebar-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  .ptai-editor-sidebar-flag {
+    display: inline-block;
+    width: 16px;
+    height: 11px;
   }
 }
 
@@ -810,6 +998,14 @@ body.toplevel_page_polytranslate-ai .ptai-behavior-cell {
 body.toplevel_page_polytranslate-ai .polytranslate-ai-table-wrapper {
   max-width: 100%;
   overflow-x: auto;
+}
+
+body.toplevel_page_polytranslate-ai {
+  .ptai-slug-mode {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
 }
 
 body.toplevel_page_polytranslate-ai .ptai-behavior-segments {

@@ -6,7 +6,7 @@ if (!defined('ABSPATH')) exit;
  *
  * A trigger never syncs by itself, it only marks. The reconcile runs once per dirty source
  * menu on shutdown, so saving a 50 item menu costs one sync per target language instead of
- * fifty. Nothing is registered on front end requests.
+ * fifty. On front end requests only the rendered-items filter is registered.
  */
 class PTAI_Menu_Sync_Hooks
 {
@@ -18,7 +18,7 @@ class PTAI_Menu_Sync_Hooks
   private static $is_syncing = 0;
 
   /**
-   * Source menus waiting for a reconcile.
+   * Menus touched during the request.
    *
    * @var array<int, bool>
    */
@@ -36,6 +36,9 @@ class PTAI_Menu_Sync_Hooks
    */
   public function __construct()
   {
+    // Rendered menus are filtered everywhere (AJAX previews run in the admin too).
+    add_filter('wp_nav_menu_objects', [$this, 'hide_unavailable_items']);
+
     if (!self::should_register()) {
       return;
     }
@@ -45,7 +48,22 @@ class PTAI_Menu_Sync_Hooks
     add_action('wp_update_nav_menu', [$this, 'on_update_nav_menu'], 20, 2);
     add_action('delete_post', [$this, 'on_delete_post'], 10, 2);
     add_action('wp_delete_nav_menu', [$this, 'on_delete_nav_menu'], 10, 1);
-    add_action('shutdown', [$this, 'flush'], 99);
+    // Polylang persists menu assignments at priority 1000.
+    add_action('shutdown', [$this, 'flush'], 1001);
+  }
+
+  /**
+   * Hides synced items whose translations are unavailable from the rendered menu.
+   */
+  public function hide_unavailable_items($items)
+  {
+    foreach ($items as $key => $item) {
+      if (PTAI_Menu_Sync_Engine::is_hidden($item->ID)) {
+        unset($items[$key]);
+      }
+    }
+
+    return $items;
   }
 
   /**
@@ -92,7 +110,7 @@ class PTAI_Menu_Sync_Hooks
   }
 
   /**
-   * Marks a source menu dirty.
+   * Records a touched menu for the shutdown flush.
    *
    * @param int $menu_id Menu id.
    * @return void
@@ -102,11 +120,6 @@ class PTAI_Menu_Sync_Hooks
     $menu_id = absint($menu_id);
 
     if (!$menu_id || self::is_syncing()) {
-      return;
-    }
-
-    // Only a reference menu of an enabled location is ever a source.
-    if (!PTAI_Menu_Sync_State::is_reference_menu($menu_id)) {
       return;
     }
 
@@ -125,6 +138,7 @@ class PTAI_Menu_Sync_Hooks
     }
 
     self::$flushed = true;
+    PTAI_Menu_Sync_State::flush();
 
     self::begin_sync();
 

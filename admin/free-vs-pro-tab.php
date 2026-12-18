@@ -19,7 +19,7 @@ function polytranslate_ai_free_vs_pro_page()
   $free_features = [
     __('Posts & Pages Translation', 'polytranslate-ai'),
     __('Custom Post Types Translation', 'polytranslate-ai'),
-    __('WooCommerce Products Translation', 'polytranslate-ai'),
+    __('WooCommerce Products & Variable Products Translation', 'polytranslate-ai'),
     __('WooCommerce Categories, Tags, Attributes & Brands', 'polytranslate-ai'),
     __('Categories, Tags & Custom Taxonomies Translation', 'polytranslate-ai'),
     __('Gutenberg Block Content Translation', 'polytranslate-ai'),
@@ -29,7 +29,7 @@ function polytranslate_ai_free_vs_pro_page()
     __('Preserve Original Author', 'polytranslate-ai'),
     __('Register Polylang Strings', 'polytranslate-ai'),
     __('Unlimited Translations', 'polytranslate-ai'),
-    __('Multiple AI Services (OpenAI, DeepL, Google, OpenRouter)', 'polytranslate-ai'),
+    __('Multiple AI Services (OpenAI, DeepL, Google, OpenRouter, Google AI Studio)', 'polytranslate-ai'),
     __('Language Auto-Detection', 'polytranslate-ai'),
   ];
 
@@ -38,7 +38,8 @@ function polytranslate_ai_free_vs_pro_page()
     __('Bulk AI Translation of Polylang Strings', 'polytranslate-ai'),
     __('AI Custom Fields Translation (ACF, Meta Box, etc.)', 'polytranslate-ai'),
     __('AI SEO Meta Translation', 'polytranslate-ai'),
-    __('Elementor Page Translation', 'polytranslate-ai'),
+    __('Elementor Pages, Pro Templates & Atomic Widgets Translation', 'polytranslate-ai'),
+    __('Slug Translation Options (translate or keep the original slug)', 'polytranslate-ai'),
     __('Automatic Retranslation Detection', 'polytranslate-ai'),
     __('Priority Support', 'polytranslate-ai'),
     
